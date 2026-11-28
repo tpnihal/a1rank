@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { CSSProperties, MouseEvent } from "react";
-import { SERVICES, TOOLS } from "@/lib/site";
+import { SERVICES, TOOLS, serviceHref } from "@/lib/site";
 import { ArrowUpRight, ServiceIcon } from "./Icons";
 import { Reveal } from "./Reveal";
 
@@ -105,7 +105,7 @@ export function Services() {
               return (
                 <Reveal as="li" key={s.slug} delay={(i % 4) * 0.05} y={18} className={`[perspective:900px] ${(i % 4) % 2 ? "lg:relative lg:top-10" : ""}`}>
                   <Link
-                    href={`/services#${s.slug}`}
+                    href={serviceHref(s)}
                     onMouseMove={tilt}
                     onMouseLeave={reset}
                     style={shape.style}

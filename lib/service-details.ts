@@ -118,10 +118,11 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     industries: ["real-estate", "healthcare-clinics", "construction-contracting"],
   },
   "web-app-development": {
-    headline: "Web apps that run your business online.",
+    headline: "Management systems and web apps built for your business.",
     intro:
-      "When a brochure website is not enough, we build the web application: a customer portal, booking system, quotation tool, member area or internal dashboard. It is designed around how your team and customers actually work, and built to be fast, secure and easy to grow.",
+      "We build web apps and management systems that run your daily work: HR, real estate, supermarket and retail, inventory, CRM, booking, school and clinic management. Each is designed around how your team actually works, and built to be fast, secure and easy to grow.",
     deliverables: [
+      "Management systems: HR, real estate, supermarket, inventory, CRM, school and clinic",
       "Custom web apps, client portals and admin dashboards",
       "Booking, quotation, order and membership systems",
       "Secure login, user roles and permissions",
@@ -141,7 +142,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { q: "Do we own the code?", a: "Ownership and handover of the code and documentation are agreed in the quotation before work starts, so there are no surprises." },
     ],
     packages: ["grox"],
-    industries: ["ecommerce-retail", "education-training", "healthcare-clinics"],
+    industries: ["real-estate", "ecommerce-retail", "education-training"],
   },
   "software-development": {
     headline: "Custom software built around your process.",

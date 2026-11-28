@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import type { ReactNode } from "react";
-import type { Service } from "@/lib/site";
+import { serviceHref, type Service } from "@/lib/site";
 import { ArrowUpRight, ServiceIcon } from "./Icons";
 
 const glass = "rounded-xl border border-white/15 bg-white/[0.08] backdrop-blur-sm";
@@ -187,7 +187,7 @@ const SCENES: Record<string, ReactNode> = {
 export function MenuPreview({ service, onNavigate }: { service: Service; onNavigate: () => void }) {
   return (
     <a
-      href={`/services#${service.slug}`}
+      href={serviceHref(service)}
       onClick={onNavigate}
       className="group/card relative flex min-h-[17rem] flex-col overflow-hidden rounded-3xl border border-white/12 bg-a1-coal text-white"
       tabIndex={-1}
