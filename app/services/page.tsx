@@ -14,7 +14,7 @@ import { SERVICES, TOOLS } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Digital Marketing Services in Dubai",
   description:
-    "Ten services from one Dubai team: strategy, social media, branding, websites, SEO, Meta and Google Ads, photo and video, AI video, AI automation and analytics.",
+    "Twelve services from one Dubai team: strategy, social media, branding, websites, web apps, software, SEO, Meta and Google Ads, photo and video, AI video, AI automation and analytics.",
   alternates: { canonical: "/services" },
 };
 
@@ -24,6 +24,8 @@ const SERVICE_TAGS: Record<string, string[]> = {
   "social-media-management": ["Content calendar", "Posts & carousels", "Reels", "Captions", "Community replies", "Monthly report"],
   "graphic-design-branding": ["Logo design", "Brand guidelines", "Social templates", "Company profiles", "Brochures & menus", "Packaging"],
   "website-design-development": ["Landing pages", "Business websites", "Ecommerce stores", "WordPress", "Next.js", "Arabic & English"],
+  "web-app-development": ["Client portals", "Booking systems", "Dashboards", "Admin panels", "Payments", "Next.js & React"],
+  "software-development": ["Custom software", "API integrations", "CRM & ERP tools", "Mobile apps", "Workflow automation", "Maintenance"],
   "seo-google-business-profile": ["Technical SEO", "Keyword research", "On-page SEO", "Google Business Profile", "AI search (GEO)", "Ranking reports"],
   "meta-google-ads": ["Meta Ads", "Google Ads", "Ad creatives", "Retargeting", "Conversion tracking", "Weekly optimisation"],
   "photography-videography": ["Product shoots", "Food photography", "Property & interiors", "Team portraits", "Reels & ad video", "Editing & retouching"],
@@ -37,6 +39,8 @@ const SERVICE_CTA: Record<string, string> = {
   "social-media-management": "Start my social media",
   "graphic-design-branding": "Start a brand project",
   "website-design-development": "Scope my website",
+  "web-app-development": "Plan my web app",
+  "software-development": "Discuss my software",
   "seo-google-business-profile": "Improve my rankings",
   "meta-google-ads": "Scope a campaign",
   "photography-videography": "Book a shoot",
@@ -57,7 +61,7 @@ export default function ServicesPage() {
             Everything your brand needs to <span className="grad-text">grow online.</span>
           </>
         }
-        lede="Ten disciplines, one accountable team in Dubai. Take a single service or a complete monthly package."
+        lede="Twelve disciplines, one accountable team in Dubai. Take a single service or a complete monthly package."
       >
         <Link href="/contact" className="btn-primary">
           Get a Quote

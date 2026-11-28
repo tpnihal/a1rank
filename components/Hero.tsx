@@ -49,7 +49,7 @@ function HeroVisual() {
 }
 
 const FACTS = [
-  { k: "10", v: "services under one roof" },
+  { k: "12", v: "services under one roof" },
   { k: "4", v: "growth packages, from AED 999" },
   { k: "AI", v: "powered content and automation" },
 ];

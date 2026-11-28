@@ -24,6 +24,8 @@ export type IconKey =
   | "social"
   | "brand"
   | "web"
+  | "app"
+  | "code"
   | "seo"
   | "ads"
   | "camera"
@@ -88,6 +90,28 @@ export const SERVICES: Service[] = [
     title: "Website Design & Development",
     blurb: "Fast, mobile-first websites and online stores built to turn visitors into enquiries.",
     icon: "web",
+    span: "base",
+  },
+  {
+    slug: "web-app-development",
+    image: "/images/stock/code-laptop.jpg",
+    menuTitle: "Web App Development",
+    menuLine: "Portals, booking and dashboards",
+    label: "Web Apps",
+    title: "Web App Development",
+    blurb: "Custom web apps, client portals, booking systems and dashboards that run your business online.",
+    icon: "app",
+    span: "base",
+  },
+  {
+    slug: "software-development",
+    image: "/images/stock/ai-abstract.jpg",
+    menuTitle: "Software Development",
+    menuLine: "Custom tools built around your process",
+    label: "Software",
+    title: "Custom Software Development",
+    blurb: "Custom software, APIs and integrations that replace spreadsheets and manual work.",
+    icon: "code",
     span: "base",
   },
   {

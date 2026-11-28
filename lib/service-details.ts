@@ -117,6 +117,58 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     packages: ["pro", "pro-max", "grox"],
     industries: ["real-estate", "healthcare-clinics", "construction-contracting"],
   },
+  "web-app-development": {
+    headline: "Web apps that run your business online.",
+    intro:
+      "When a brochure website is not enough, we build the web application: a customer portal, booking system, quotation tool, member area or internal dashboard. It is designed around how your team and customers actually work, and built to be fast, secure and easy to grow.",
+    deliverables: [
+      "Custom web apps, client portals and admin dashboards",
+      "Booking, quotation, order and membership systems",
+      "Secure login, user roles and permissions",
+      "Online payments and WhatsApp or email notifications",
+      "Integrations with your CRM, accounting and delivery tools",
+      "Modern stack (Next.js, React, Node.js) hosted and monitored for you",
+    ],
+    steps: [
+      { title: "Scope", text: "We map who uses the app, what they need to do and what must be in the first release." },
+      { title: "Design", text: "You approve clickable screens for mobile and desktop before development starts." },
+      { title: "Build", text: "The app is developed in short stages, so you can test real features early." },
+      { title: "Launch and support", text: "We deploy, train your team and stay on hand for fixes and new features." },
+    ],
+    faqs: [
+      { q: "What is the difference between a website and a web app?", a: "A website presents your business. A web app lets users do something: log in, book, order, track or manage data. Many projects combine both." },
+      { q: "How long does a web app take?", a: "It depends on the features. We start with a focused first version and agree the scope and timeline in writing before we begin." },
+      { q: "Do we own the code?", a: "Ownership and handover of the code and documentation are agreed in the quotation before work starts, so there are no surprises." },
+    ],
+    packages: ["grox"],
+    industries: ["ecommerce-retail", "education-training", "healthcare-clinics"],
+  },
+  "software-development": {
+    headline: "Custom software built around your process.",
+    intro:
+      "If your team lives in spreadsheets, chats and repeated manual work, custom software can take it over. We build internal tools, integrations and mobile apps that fit your process, connect your existing systems and give you a clear view of your operations.",
+    deliverables: [
+      "Internal tools and business management software",
+      "APIs and integrations between your existing systems",
+      "Mobile apps for iOS and Android",
+      "Automated workflows, reports and notifications",
+      "AI features such as document reading and smart replies",
+      "Testing, documentation and ongoing maintenance",
+    ],
+    steps: [
+      { title: "Understand", text: "We follow your current process and find the work that costs the most time or causes the most errors." },
+      { title: "Plan", text: "You receive a clear scope, a fixed first-release plan and a quotation before development begins." },
+      { title: "Develop", text: "We build and test in short cycles, with demos so you can steer as we go." },
+      { title: "Deploy and support", text: "We release, train your team and provide maintenance and improvements after launch." },
+    ],
+    faqs: [
+      { q: "What kind of software can you build?", a: "Internal tools, dashboards, quotation and invoicing tools, customer apps, integrations and automations. Tell us the problem and we will say what is realistic." },
+      { q: "Can you connect software we already use?", a: "Yes. We build integrations with tools such as CRMs, accounting software, payment gateways and WhatsApp." },
+      { q: "How is software priced?", a: "Each project is quoted after a short scoping call, based on features and timeline. There is no obligation." },
+    ],
+    packages: ["grox"],
+    industries: ["construction-contracting", "real-estate", "ecommerce-retail"],
+  },
   "seo-google-business-profile": {
     headline: "Be the business people find first.",
     intro:

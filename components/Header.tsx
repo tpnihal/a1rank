@@ -18,10 +18,13 @@ const SERVICE_GROUPS: { heading: string; slugs: string[] }[] = [
     slugs: ["digital-marketing-strategy", "social-media-management", "seo-google-business-profile", "meta-google-ads"],
   },
   {
-    heading: "Create",
-    slugs: ["graphic-design-branding", "website-design-development", "photography-videography", "ai-video-creative-content"],
+    heading: "Build & automate",
+    slugs: ["website-design-development", "web-app-development", "software-development", "ai-agents-automation"],
   },
-  { heading: "Automate & measure", slugs: ["ai-agents-automation", "analytics-reporting-lead-generation"] },
+  {
+    heading: "Create & measure",
+    slugs: ["graphic-design-branding", "photography-videography", "ai-video-creative-content", "analytics-reporting-lead-generation"],
+  },
 ];
 
 const hasMenu = (href: string): href is MenuKey => href === "/services" || href === "/industries";

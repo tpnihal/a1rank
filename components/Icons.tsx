@@ -21,6 +21,13 @@ const PATHS: Record<IconKey, React.ReactNode> = {
       <path d="M3 9h18M7 6.5h.01M10 6.5h.01" />
     </>
   ),
+  app: (
+    <>
+      <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
+      <path d="M11 18.5h2M10 7h4M10 11h4" />
+    </>
+  ),
+  code: <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />,
   seo: (
     <>
       <circle cx="11" cy="11" r="6" />
