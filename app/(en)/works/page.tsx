@@ -8,9 +8,10 @@ import { WorksGrid } from "@/components/Works";
 import { SERVICES } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Our Works",
-  description: "Websites, social media campaigns, SEO programmes, ad campaigns, branding and AI automation by A1 Rank, Dubai.",
+  title: "Our Works: Websites & Campaigns in Dubai",
+  description: "See websites, social media campaigns, SEO programmes, Meta and Google ad campaigns, branding and AI automation delivered by the A1 Rank team in Dubai, UAE.",
   alternates: { canonical: "/works" },
+  openGraph: { type: "website", url: "/works", title: "Our Works | A1 Rank", description: "Websites and campaigns built by A1 Rank in Dubai.", images: [{ url: "/images/works/alrawabidairy.jpg", alt: "Al Rawabi Dairy website by A1 Rank" }] },
 };
 
 const CAPABILITIES: { label: string; text: string; slug: string }[] = [
