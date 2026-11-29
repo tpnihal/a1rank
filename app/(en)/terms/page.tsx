@@ -8,12 +8,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/terms" },
 };
 
-/** Draft wording. Have it reviewed before launch. */
+/** Reviewed Nov 2026 for Google Ads readiness. */
 export default function TermsPage() {
   return (
     <LegalPage
       title="Terms of Use"
-      updated="November 2026"
+      updated="30 November 2026"
       intro="By using this website you agree to the terms below."
       sections={[
         {
@@ -49,10 +49,18 @@ export default function TermsPage() {
           body: <p>We may link to other websites for your convenience. We are not responsible for their content or practices.</p>,
         },
         {
+          heading: "Results and guarantees",
+          body: <p>Marketing results depend on many things outside our control, such as competition, budgets, platform changes and your own offer. We do not guarantee rankings, traffic, leads or sales. Advertising spend is paid by you directly to the platform unless agreed otherwise in writing.</p>,
+        },
+        {
+          heading: "Governing law",
+          body: <p>These terms are governed by the laws of the United Arab Emirates as applied in the Emirate of Dubai.</p>,
+        },
+        {
           heading: "Contact",
           body: (
             <p>
-              Questions about these terms can be sent to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+              Questions about these terms can be sent to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or by WhatsApp to {SITE.whatsapp}.
             </p>
           ),
         },
