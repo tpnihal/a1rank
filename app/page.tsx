@@ -7,6 +7,7 @@ import { Industries } from "@/components/Industries";
 import { Marquee } from "@/components/Marquee";
 import { Packages } from "@/components/Packages";
 import { Process } from "@/components/Process";
+import { ReviewCta } from "@/components/ReviewCta";
 import { Services } from "@/components/Services";
 import { Statement } from "@/components/Statement";
 import { WebsitePlansTeaser } from "@/components/WebsitePlans";
@@ -27,6 +28,7 @@ export default function HomePage() {
       <Process />
       <AuditTeaser />
       <BlogTeaser />
+      <ReviewCta />
       <LensCta />
     </>
   );

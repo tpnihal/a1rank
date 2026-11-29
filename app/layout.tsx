@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@/components/Analytics";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { SITE } from "@/lib/site";
@@ -20,6 +21,8 @@ export const metadata: Metadata = {
   description: SITE.description,
   applicationName: SITE.name,
   alternates: { canonical: "/" },
+  // Search Console HTML-tag verification (public token). GOOGLE_SITE_VERIFICATION overrides it.
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || "OyP9NkFKUoCzAm0M2Os-SD1h6f9N0UKBVRXjR-aVa6A" },
   openGraph: {
     type: "website",
     siteName: SITE.name,
@@ -63,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <Analytics />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation) }} />
       </body>
     </html>
