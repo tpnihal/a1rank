@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import { INDUSTRIES, NAV, SERVICES, serviceHref } from "@/lib/site";
+import { LangSwitch } from "./LangSwitch";
 import { Logo } from "./Logo";
 import { MenuPreview } from "./MenuPreview";
 import { ArrowRight, ArrowUpRight, ServiceIcon } from "./Icons";
@@ -237,6 +238,7 @@ export function Header() {
             </span>
             Free Audit
           </Link>
+          <LangSwitch />
           <Link href="/contact" className="hidden rounded-full bg-a1-gradient whitespace-nowrap px-5 py-2.5 text-[0.88rem] font-bold text-white shadow-glow transition hover:-translate-y-0.5 md:inline-flex">
             Get a Quote
           </Link>

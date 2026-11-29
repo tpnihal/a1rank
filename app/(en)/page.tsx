@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/i18n";
 import { AuditTeaser } from "@/components/AuditTeaser";
 import { BlogTeaser } from "@/components/BlogTeaser";
 import { LensCta } from "@/components/LensCta";
@@ -12,6 +14,8 @@ import { Services } from "@/components/Services";
 import { Statement } from "@/components/Statement";
 import { WebsitePlansTeaser } from "@/components/WebsitePlans";
 import { Works } from "@/components/Works";
+
+export const metadata: Metadata = { alternates: pageAlternates("") };
 
 export default function HomePage() {
   return (
