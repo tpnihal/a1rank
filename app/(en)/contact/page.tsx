@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/i18n";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { InstagramIcon } from "@/components/Icons";
 import { PACKAGE_MINIMUM, SITE, formatAed, packageBySlug, websitePlanBySlug } from "@/lib/site";
@@ -7,7 +8,7 @@ import { normaliseUrl } from "@/lib/url";
 export const metadata: Metadata = {
   title: "Contact A1 Rank: Digital Marketing Agency in Dubai",
   description: "Send A1 Rank an enquiry about digital marketing, websites, SEO, Meta and Google ads or AI automation in Dubai and the UAE. We reply with a clear plan and the package that fits.",
-  alternates: { canonical: "/contact" },
+  alternates: pageAlternates("/contact"),
 };
 
 type Props = { searchParams: { package?: string | string[]; plan?: string | string[]; website?: string | string[]; topic?: string | string[] } };

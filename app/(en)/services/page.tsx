@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/i18n";
 import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { ArrowUpRight, Check } from "@/components/Icons";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   title: "Digital Marketing Services in Dubai",
   description:
     "Twelve services from one Dubai team: strategy, social media, branding, websites, web apps, software, SEO, Meta and Google Ads, photo and video, AI video, AI automation and analytics.",
-  alternates: { canonical: "/services" },
+  alternates: pageAlternates("/services"),
 };
 
 /** Short sub-service tags shown as pills on each block. */

@@ -1,6 +1,8 @@
 import { Faq, faqJsonLd } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
+import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/i18n";
 import { AuditTeaser } from "@/components/AuditTeaser";
 import { BlogTeaser } from "@/components/BlogTeaser";
 import { LensCta } from "@/components/LensCta";
@@ -32,6 +34,7 @@ const websiteJsonLd = {
   inLanguage: "en-AE",
   publisher: { "@id": `${SITE.url}/#organization` },
 };
+export const metadata: Metadata = { alternates: pageAlternates("") };
 
 export default function HomePage() {
   return (
