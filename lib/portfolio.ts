@@ -10,10 +10,13 @@ export type Project = {
   category: string;
   /** Domain shown in the browser bar. */
   display: string;
-  url: string;
+  /** Leave out while a site is offline: the card then renders without a link. */
+  url?: string;
   summary: string;
   desktop: string;
   mobile?: string;
+  /** Optional brand posters (portrait). Used when there is no mobile screenshot. First shows by default, second on hover. */
+  visuals?: { src: string; alt: string }[];
   /** Shown only in the Our Works page when the homepage already features it elsewhere. */
   homeElsewhere?: boolean;
 };
@@ -61,6 +64,18 @@ export const PROJECTS: Project[] = [
     summary: "Website for a telesurgery initiative, with a launch-event banner, live-stream and invitation calls to action and a clean dark hero.",
     desktop: `${P}/globalsurge-desktop.webp`,
     mobile: `${P}/globalsurge-mobile.webp`,
+  },
+  {
+    slug: "again-perfumes",
+    name: "Again Perfumes",
+    category: "Perfumes & brands",
+    display: "againperfumes.com",
+    summary: "Online store for a UAE perfume brand: black-and-gold branding, a Most loved perfume carousel with product cards, prices in AED and a shop, story and blog menu.",
+    desktop: `${P}/againperfumes-desktop.webp`,
+    visuals: [
+      { src: `${P}/againperfumes-visual-1.webp`, alt: "Again Perfumes Sunday fragrance brand visual with a gold-capped black bottle and water splash" },
+      { src: `${P}/againperfumes-visual-2.webp`, alt: "Again Perfumes teaser visual: black bottle on dark marble with the words Almost Time" },
+    ],
   },
   {
     slug: "al-rawabi-dairy",
