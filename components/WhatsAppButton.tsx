@@ -5,11 +5,13 @@ import { useEffect, useState } from "react";
 
 const NUMBER = "971503307246";
 const MESSAGE = "Hi A1 Rank, I'd like to know more about your services";
-const HREF = `https://wa.me/${NUMBER}?text=${encodeURIComponent(MESSAGE)}`;
+const MESSAGE_AR = "مرحبًا A1 Rank، أود معرفة المزيد عن خدماتكم";
+const hrefFor = (m: string) => `https://wa.me/${NUMBER}?text=${encodeURIComponent(m)}`;
 
 // Floating WhatsApp chat button, shown on every page. Sits bottom-right with a safe-area
 // offset so it clears the footer and phone home bars; the label appears after a short delay.
-export function WhatsAppButton() {
+export function WhatsAppButton({ lang = "en" }: { lang?: "en" | "ar" }) {
+  const ar = lang === "ar";
   const reduce = useReducedMotion();
   const [showLabel, setShowLabel] = useState(false);
 
@@ -39,16 +41,16 @@ export function WhatsAppButton() {
             transition={{ duration: 0.25 }}
             className="pointer-events-none whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-semibold text-a1-ink shadow-lg"
           >
-            Chat with us
+            {ar ? "تحدث معنا" : "Chat with us"}
           </motion.span>
         )}
       </AnimatePresence>
       <a
-        href={HREF}
+        href={hrefFor(ar ? MESSAGE_AR : MESSAGE)}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat with A1 Rank on WhatsApp"
-        title="Chat with us on WhatsApp"
+        aria-label={ar ? "تواصل مع A1 Rank عبر واتساب" : "Chat with A1 Rank on WhatsApp"}
+        title={ar ? "تحدث معنا عبر واتساب" : "Chat with us on WhatsApp"}
         onMouseEnter={() => setShowLabel(true)}
         onFocus={() => setShowLabel(true)}
         className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(37,211,102,0.45)] transition-transform duration-200 hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white active:scale-95"
