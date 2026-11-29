@@ -82,14 +82,14 @@ export function EcommerceShowcase() {
           </div>
         </Reveal>
 
-        <div ref={stage} className="relative mx-auto w-full max-w-[760px] aspect-[1/0.9]">
+        <div ref={stage} className="relative order-first mx-auto w-full lg:order-none max-w-[760px] aspect-[1/0.9]">
           <Browser label="souqonlinestore.com" className="left-0 top-0 w-[86%]">
             <div className="aspect-[16/10] overflow-hidden">
               <Scrolling src="/images/works/souq/home-desktop.webp" alt="Souq Online Store homepage on desktop: hero banners, category row and deals carousels" w={1200} h={1384} shift={46} progress={scrollYProgress} sizes="(min-width: 1024px) 45vw, 90vw" />
             </div>
           </Browser>
-          <Browser label="souqonlinestore.com/product/samsung-galaxy-s26-ultra-5g" className="bottom-0 right-0 w-[56%]">
-            <Image src="/images/works/souq/product-desktop.webp" alt="Souq Online Store product detail page: gallery, price, add to cart and WhatsApp price check" width={1200} height={591} sizes="(min-width: 1024px) 28vw, 56vw" className="block h-auto w-full" />
+          <Browser label="souqonlinestore.com/product/apple-iphone-18-pro-max-256gb" className="bottom-0 right-0 w-[56%]">
+            <Image src="/images/works/souq/product-desktop.webp" alt="Souq Online Store product page for the Apple iPhone 18 Pro Max: gallery, price, colour and memory options" width={1200} height={591} sizes="(min-width: 1024px) 28vw, 56vw" className="block h-auto w-full" />
           </Browser>
           <motion.div
             whileHover={{ y: -8, rotate: -1.5 }}
