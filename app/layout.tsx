@@ -21,8 +21,8 @@ export const metadata: Metadata = {
   description: SITE.description,
   applicationName: SITE.name,
   alternates: { canonical: "/" },
-  // Search Console HTML-tag verification. Set GOOGLE_SITE_VERIFICATION (the token only) before the build.
-  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
+  // Search Console HTML-tag verification (public token). GOOGLE_SITE_VERIFICATION overrides it.
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || "OyP9NkFKUoCzAm0M2Os-SD1h6f9N0UKBVRXjR-aVa6A" },
   openGraph: {
     type: "website",
     siteName: SITE.name,
