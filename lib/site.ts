@@ -24,6 +24,8 @@ export type IconKey =
   | "social"
   | "brand"
   | "web"
+  | "app"
+  | "code"
   | "seo"
   | "ads"
   | "camera"
@@ -43,9 +45,25 @@ export type Service = {
   icon: IconKey;
   /** Bento size on large screens */
   span: "wide" | "base";
+  /** Own page, when the service has one. Defaults to its block on /services. */
+  href?: string;
 };
 
+export const serviceHref = (s: { slug: string; href?: string }) => s.href ?? `/services#${s.slug}`;
+
 export const SERVICES: Service[] = [
+  {
+    slug: "web-app-development",
+    image: "/images/stock/code-laptop.jpg",
+    menuTitle: "Web Apps & Management Systems",
+    menuLine: "HR, real estate, supermarket and more",
+    label: "Web Apps",
+    title: "Web App & Management System Development",
+    blurb: "Management systems built for your business: HR, real estate, supermarket, inventory, CRM, booking and more.",
+    icon: "app",
+    span: "base",
+    href: "/web-apps",
+  },
   {
     slug: "digital-marketing-strategy",
     image: "/images/stock/strategy-desk.jpg",
@@ -88,6 +106,17 @@ export const SERVICES: Service[] = [
     title: "Website Design & Development",
     blurb: "Fast, mobile-first websites and online stores built to turn visitors into enquiries.",
     icon: "web",
+    span: "base",
+  },
+  {
+    slug: "software-development",
+    image: "/images/stock/ai-abstract.jpg",
+    menuTitle: "Software Development",
+    menuLine: "Custom tools built around your process",
+    label: "Software",
+    title: "Custom Software Development",
+    blurb: "Custom software, APIs and integrations that replace spreadsheets and manual work.",
+    icon: "code",
     span: "base",
   },
   {
@@ -155,6 +184,57 @@ export const SERVICES: Service[] = [
     blurb: "GA4, pixel and conversion tracking with a monthly report you can actually read.",
     icon: "chart",
     span: "base",
+  },
+];
+
+export type AppType = { slug: string; name: string; tagline: string; text: string; features: string[]; popular?: boolean };
+
+/** The six app types shown on /web-apps. */
+export const APP_TYPES: AppType[] = [
+  {
+    slug: "hr-management",
+    name: "HR Management System",
+    tagline: "People, attendance and payroll",
+    text: "One system for your employees: records, documents, attendance, leave and payroll, with self-service for staff.",
+    features: ["Employee profiles and documents", "Attendance and leave tracking", "Payroll and payslips", "Visa and document expiry alerts", "Role-based access for managers"],
+    popular: true,
+  },
+  {
+    slug: "real-estate-management",
+    name: "Real Estate Management",
+    tagline: "Listings, tenants and rent",
+    text: "Manage properties, leads, tenants and contracts from one dashboard, from first enquiry to rent collection.",
+    features: ["Property and unit listings", "Lead and viewing tracking", "Tenant contracts and renewals", "Rent and cheque reminders", "Owner and agent reports"],
+    popular: true,
+  },
+  {
+    slug: "supermarket-management",
+    name: "Supermarket Management",
+    tagline: "Billing, stock and offers",
+    text: "Run a supermarket or grocery from one system: fast billing, live stock, suppliers, offers and daily sales reports.",
+    features: ["POS billing with barcode scanning", "Live stock and low-stock alerts", "Supplier and purchase orders", "Offers, discounts and loyalty", "Daily sales and VAT reports"],
+    popular: true,
+  },
+  {
+    slug: "inventory-warehouse",
+    name: "Inventory & Warehouse",
+    tagline: "Know what you have, always",
+    text: "Track products across stores and warehouses so you never run out or over-order.",
+    features: ["Multi-location stock", "Barcode and batch tracking", "Purchase and transfer orders", "Reorder alerts", "Stock valuation reports"],
+  },
+  {
+    slug: "crm-sales",
+    name: "CRM & Sales Pipeline",
+    tagline: "Never lose a lead again",
+    text: "Capture every enquiry, follow up on time and see which deals are moving, with WhatsApp built in.",
+    features: ["Lead capture from website and ads", "Pipeline and follow-up reminders", "WhatsApp click-to-chat", "Quotations and deal tracking", "Team performance dashboard"],
+  },
+  {
+    slug: "booking-appointments",
+    name: "Booking & Appointments",
+    tagline: "Fill your calendar automatically",
+    text: "Let customers book online for clinics, salons, schools and services, with reminders to cut no-shows.",
+    features: ["Online booking pages", "Staff and service calendars", "WhatsApp and email reminders", "Online payments where needed", "Customer history"],
   },
 ];
 

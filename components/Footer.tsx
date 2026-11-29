@@ -16,6 +16,7 @@ const COMPANY = [
 const SERVICE_LINKS = [
   { label: "Social Media", href: "/services#social-media-management" },
   { label: "Website Design", href: "/services#website-design-development" },
+  { label: "Web Apps & Management Systems", href: "/web-apps" },
   { label: "SEO & Google Maps", href: "/services#seo-google-business-profile" },
   { label: "Meta & Google Ads", href: "/services#meta-google-ads" },
   { label: "Branding & Design", href: "/services#graphic-design-branding" },

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { CSSProperties, MouseEvent } from "react";
-import { SERVICES, TOOLS } from "@/lib/site";
+import { SERVICES, TOOLS, serviceHref } from "@/lib/site";
 import { ArrowUpRight, ServiceIcon } from "./Icons";
 import { Reveal } from "./Reveal";
 
@@ -55,6 +55,8 @@ const SHAPES: Shape[] = [
   { tone: "gradient", style: { borderRadius: "999px 999px 1.6rem 1.6rem" }, center: true },
   { tone: "soft", style: { clipPath: "polygon(30px 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%, 0 30px)" } },
   { tone: "ink", style: { clipPath: zigzagBottom }, pad: "pb-8 sm:pb-9" },
+  { tone: "gradient", style: { clipPath: "polygon(26px 0, calc(100% - 26px) 0, 100% 26px, 100% calc(100% - 26px), calc(100% - 26px) 100%, 26px 100%, 0 calc(100% - 26px), 0 26px)" } },
+  { tone: "soft", style: { borderRadius: "0.35rem 3.25rem 3.25rem 3.25rem" } },
   { tone: "outline", style: { borderRadius: "3.5rem 0.9rem 3.5rem 0.9rem" } },
   { tone: "soft", style: { borderRadius: "0.9rem 3.5rem 0.9rem 3.5rem" } },
   { tone: "ink", style: { WebkitMaskImage: ticket, maskImage: ticket, WebkitMaskComposite: "source-in", maskComposite: "intersect", borderRadius: "1.4rem" } },
@@ -76,7 +78,7 @@ const TONE: Record<Tone, { card: string; icon: string; arrow: string; num: strin
   soft: { card: "bg-[#F1EDEE] text-a1-ink", icon: "bg-a1-ink text-white", arrow: "bg-white text-a1-ink", num: "text-a1-pink", line: "text-a1-stone" },
 };
 
-/** Services grid on a plain white panel: ten 3D tilt cards, each with its own shape, staggered in a zigzag on desktop. */
+/** Services grid on a plain white panel: twelve 3D tilt cards, each with its own shape, staggered in a zigzag on desktop. */
 export function Services() {
   return (
     <section id="services" className="bg-a1-ink px-2 py-3 md:px-4">
@@ -96,14 +98,14 @@ export function Services() {
             </Reveal>
           </div>
 
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 lg:pb-10">
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:pb-10">
             {SERVICES.map((s, i) => {
               const shape = SHAPES[i % SHAPES.length];
               const t = TONE[shape.tone];
               return (
-                <Reveal as="li" key={s.slug} delay={(i % 5) * 0.05} y={18} className={`[perspective:900px] ${(i % 5) % 2 ? "lg:relative lg:top-10" : ""}`}>
+                <Reveal as="li" key={s.slug} delay={(i % 4) * 0.05} y={18} className={`[perspective:900px] ${(i % 4) % 2 ? "lg:relative lg:top-10" : ""}`}>
                   <Link
-                    href={`/services#${s.slug}`}
+                    href={serviceHref(s)}
                     onMouseMove={tilt}
                     onMouseLeave={reset}
                     style={shape.style}
