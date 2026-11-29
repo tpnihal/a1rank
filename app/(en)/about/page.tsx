@@ -11,8 +11,8 @@ import { Reveal } from "@/components/Reveal";
 import { SERVICES, SITE, TOOLS } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About A1 Rank",
-  description: "A1 Rank is a next-generation digital marketing agency in Dubai, combining strategy, creative, technology and AI to help UAE brands grow.",
+  title: "About Us: Digital Marketing Agency in Dubai",
+  description: "A1 Rank is a next-generation digital marketing agency in Dubai, combining strategy, creative, technology and AI to help UAE brands get more leads, bookings and sales.",
   alternates: { canonical: "/about" },
 };
 

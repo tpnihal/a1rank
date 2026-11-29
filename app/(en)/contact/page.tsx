@@ -6,8 +6,8 @@ import { PACKAGE_MINIMUM, SITE, formatAed, packageBySlug, websitePlanBySlug } fr
 import { normaliseUrl } from "@/lib/url";
 
 export const metadata: Metadata = {
-  title: "Contact & Enquiries",
-  description: "Send A1 Rank an enquiry about digital marketing, websites, SEO, ads or AI automation in Dubai and the UAE.",
+  title: "Contact A1 Rank: Digital Marketing Agency in Dubai",
+  description: "Send A1 Rank an enquiry about digital marketing, websites, SEO, Meta and Google ads or AI automation in Dubai and the UAE. We reply with a clear plan and the package that fits.",
   alternates: pageAlternates("/contact"),
 };
 
@@ -87,7 +87,8 @@ export default function ContactPage({ searchParams }: Props) {
             </div>
           ) : null}
 
-          <dl className="mt-9 divide-y divide-white/10 border-y border-white/10">
+          <h2 className="mt-10 font-display text-xl font-extrabold">Contact details</h2>
+          <dl className="mt-4 divide-y divide-white/10 border-y border-white/10">
             <div className="grid grid-cols-[7rem_1fr] gap-3 py-4">
               <dt className="eyebrow pt-1 text-a1-stone">Email</dt>
               <dd>
