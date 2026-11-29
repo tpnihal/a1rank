@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/analytics";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import type { AuditError, AuditResult, Strategy } from "@/lib/audit/types";
@@ -87,6 +88,7 @@ export function AuditTool({ initialUrl = "" }: { initialUrl?: string }) {
     }
     flushLead();
     pending.current = { email: mail, phone: rawPhone.trim(), url, hp: trap };
+    if (!trap) track("generate_lead", { lead_source: "website_audit" });
     setSummary(null);
     controller.current?.abort();
     const ac = new AbortController();

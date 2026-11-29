@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/analytics";
 import { useState, type FormEvent } from "react";
 import { INTERESTS, PACKAGES, SITE, WEBSITE_INTEREST, WEBSITE_PLANS } from "@/lib/site";
 import { ArrowRight, Check } from "./Icons";
@@ -103,6 +104,7 @@ export function EnquiryForm({ defaultPackage = "", defaultPlan = "", defaultWebs
       const body = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) throw new Error((!ar && body.error) || t.fail);
       setStatus({ kind: "sent" });
+      track("generate_lead", { lead_source: "enquiry_form" });
       form.reset();
       setInterests([]);
       setPkg("");
