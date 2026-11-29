@@ -2,9 +2,21 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { PROJECTS, type Project } from "@/lib/portfolio";
 import { ArrowUpRight } from "./Icons";
+
+const CARD = "block overflow-hidden rounded-[1.6rem] border border-white/10 bg-a1-smoke transition duration-500 hover:-translate-y-1.5 hover:border-a1-coral/60 hover:shadow-[0_30px_80px_-30px_rgba(240,70,81,0.55)]";
+
+function Wrapper({ p, children }: { p: Project; children: ReactNode }) {
+  return p.url ? (
+    <a href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${p.name}: visit the live site (opens in a new tab)`} className={CARD}>
+      {children}
+    </a>
+  ) : (
+    <div className={CARD}>{children}</div>
+  );
+}
 
 function ProjectCard({ p, i }: { p: Project; i: number }) {
   const reduce = useReducedMotion();
@@ -17,13 +29,7 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
       transition={{ duration: 0.55, delay: Math.min(i, 5) * 0.06, ease: [0.21, 0.6, 0.35, 1] }}
       className="group"
     >
-      <a
-        href={p.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${p.name}: visit the live site (opens in a new tab)`}
-        className="block overflow-hidden rounded-[1.6rem] border border-white/10 bg-a1-smoke transition duration-500 hover:-translate-y-1.5 hover:border-a1-coral/60 hover:shadow-[0_30px_80px_-30px_rgba(240,70,81,0.55)]"
-      >
+      <Wrapper p={p}>
         <div className="relative overflow-hidden bg-[radial-gradient(120%_90%_at_20%_0%,rgba(239,82,69,0.28),transparent_60%),radial-gradient(90%_80%_at_100%_100%,rgba(236,37,99,0.25),transparent_60%)] px-5 pb-0 pt-6 sm:px-7 sm:pt-8">
           <div className="relative overflow-hidden rounded-t-xl border border-b-0 border-white/15 bg-a1-coal shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)]">
             <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2" aria-hidden>
@@ -48,6 +54,14 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
                 <Image src={p.mobile} alt={`${p.name} website on a phone`} fill sizes="(min-width: 1024px) 8vw, 18vw" className="object-cover object-top" />
               </div>
             </div>
+          ) : p.visuals?.length ? (
+            <div className="absolute bottom-0 right-6 w-[19%] translate-y-6 overflow-hidden rounded-t-xl border border-b-0 border-white/25 shadow-[0_20px_40px_-12px_rgba(0,0,0,0.8)] transition duration-500 group-hover:-translate-y-0 sm:right-9">
+              <div className="relative aspect-[2/3]">
+                {p.visuals.map((v, k) => (
+                  <Image key={v.src} src={v.src} alt={v.alt} fill sizes="(min-width: 1024px) 8vw, 18vw" className={`object-cover transition-opacity duration-700 ${k === 0 ? "opacity-100 group-hover:opacity-0" : "opacity-0 group-hover:opacity-100"}`} />
+                ))}
+              </div>
+            </div>
           ) : null}
         </div>
         <div className="flex items-start justify-between gap-4 border-t border-white/10 p-5 sm:p-6">
@@ -56,11 +70,13 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
             <h3 className="mt-1.5 text-[1.25rem] font-extrabold leading-tight text-white">{p.name}</h3>
             <p className="mt-2 text-[0.9rem] leading-relaxed text-a1-ash">{p.summary}</p>
           </div>
-          <span className="mt-1 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-a1-ink transition group-hover:bg-a1-gradient group-hover:text-white" aria-hidden>
-            <ArrowUpRight />
-          </span>
+          {p.url ? (
+            <span className="mt-1 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-a1-ink transition group-hover:bg-a1-gradient group-hover:text-white" aria-hidden>
+              <ArrowUpRight />
+            </span>
+          ) : null}
         </div>
-      </a>
+      </Wrapper>
     </motion.li>
   );
 }
