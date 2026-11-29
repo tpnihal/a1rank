@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import type { ReactNode } from "react";
-import type { Service } from "@/lib/site";
+import { serviceHref, type Service } from "@/lib/site";
 import { ArrowUpRight, ServiceIcon } from "./Icons";
 
 const glass = "rounded-xl border border-white/15 bg-white/[0.08] backdrop-blur-sm";
@@ -63,6 +63,43 @@ const SCENES: Record<string, ReactNode> = {
       </div>
       <div className="relative flex-1">
         <Image src="/images/works/alrawabidairy.jpg" alt="" fill sizes="260px" className="object-cover object-top" />
+      </div>
+    </div>
+  ),
+  "web-app-development": (
+    <div className="flex h-full overflow-hidden rounded-xl border border-white/20 bg-a1-coal">
+      <div className="flex w-[22%] flex-col gap-2 border-r border-white/10 p-2">
+        <i className="block h-5 w-5 rounded-md bg-a1-gradient" />
+        {["bg-white/40", "bg-white/15", "bg-white/15", "bg-white/15"].map((c, i) => (
+          <i key={i} className={`block h-1.5 rounded-full ${c}`} />
+        ))}
+      </div>
+      <div className="flex flex-1 flex-col gap-2 p-2.5">
+        <div className="grid grid-cols-3 gap-1.5">
+          {["24", "9", "86%"].map((v, i) => (
+            <span key={v} className={`rounded-lg px-1.5 py-1.5 text-center font-mono text-[0.62rem] font-bold ${i === 0 ? "bg-a1-gradient" : "bg-white/10"}`}>{v}</span>
+          ))}
+        </div>
+        <div className="flex flex-1 items-end gap-1.5 rounded-lg bg-white/[0.06] p-2">
+          {[30, 52, 40, 72, 58, 90].map((h, i) => (
+            <i key={i} className={`block flex-1 rounded-t-md ${i === 5 ? "bg-a1-gradient" : "bg-white/25"}`} style={{ height: `${h}%` }} />
+          ))}
+        </div>
+      </div>
+    </div>
+  ),
+  "software-development": (
+    <div className="flex h-full flex-col overflow-hidden rounded-xl border border-white/20 bg-a1-coal font-mono text-[0.66rem] leading-relaxed">
+      <div className="flex items-center gap-1 border-b border-white/10 px-2.5 py-1.5">
+        <i className="h-1.5 w-1.5 rounded-full bg-a1-coral" /><i className="h-1.5 w-1.5 rounded-full bg-white/30" /><i className="h-1.5 w-1.5 rounded-full bg-white/30" />
+        <span className="ml-2 text-white/50">app.ts</span>
+      </div>
+      <div className="space-y-0.5 p-3">
+        <p><span className="text-a1-pink">const</span> lead = <span className="text-a1-pink">await</span> crm.<span className="text-a1-coral">create</span>(form)</p>
+        <p><span className="text-a1-pink">if</span> (lead.ready) {"{"}</p>
+        <p className="pl-4">whatsapp.<span className="text-a1-coral">notify</span>(team)</p>
+        <p className="pl-4">invoice.<span className="text-a1-coral">draft</span>(lead)</p>
+        <p>{"}"}<i className="ml-1 inline-block h-3 w-1.5 animate-pulse bg-white align-middle" /></p>
       </div>
     </div>
   ),
@@ -150,7 +187,7 @@ const SCENES: Record<string, ReactNode> = {
 export function MenuPreview({ service, onNavigate }: { service: Service; onNavigate: () => void }) {
   return (
     <a
-      href={`/services#${service.slug}`}
+      href={serviceHref(service)}
       onClick={onNavigate}
       className="group/card relative flex min-h-[17rem] flex-col overflow-hidden rounded-3xl border border-white/12 bg-a1-coal text-white"
       tabIndex={-1}

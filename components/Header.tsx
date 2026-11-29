@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
-import { INDUSTRIES, NAV, SERVICES } from "@/lib/site";
+import { INDUSTRIES, NAV, SERVICES, serviceHref } from "@/lib/site";
 import { Logo } from "./Logo";
 import { MenuPreview } from "./MenuPreview";
 import { ArrowRight, ArrowUpRight, ServiceIcon } from "./Icons";
@@ -18,10 +18,13 @@ const SERVICE_GROUPS: { heading: string; slugs: string[] }[] = [
     slugs: ["digital-marketing-strategy", "social-media-management", "seo-google-business-profile", "meta-google-ads"],
   },
   {
-    heading: "Create",
-    slugs: ["graphic-design-branding", "website-design-development", "photography-videography", "ai-video-creative-content"],
+    heading: "Build & automate",
+    slugs: ["web-app-development", "website-design-development", "software-development", "ai-agents-automation"],
   },
-  { heading: "Automate & measure", slugs: ["ai-agents-automation", "analytics-reporting-lead-generation"] },
+  {
+    heading: "Create & measure",
+    slugs: ["graphic-design-branding", "photography-videography", "ai-video-creative-content", "analytics-reporting-lead-generation"],
+  },
 ];
 
 const hasMenu = (href: string): href is MenuKey => href === "/services" || href === "/industries";
@@ -49,7 +52,7 @@ function ServicesMenu({ close }: { close: () => void }) {
                 return (
                   <li key={slug}>
                     <Link
-                      href={`/services#${slug}`}
+                      href={serviceHref(s)}
                       onClick={close}
                       onMouseEnter={() => setPreview(slug)}
                       onFocus={() => setPreview(slug)}
@@ -317,7 +320,7 @@ export function Header() {
                   {sub === item.href ? (
                     <ul className="grid gap-x-4 pb-4 sm:grid-cols-2">
                       {(item.href === "/services"
-                        ? SERVICES.map((s) => ({ href: `/services#${s.slug}`, label: s.menuTitle }))
+                        ? SERVICES.map((s) => ({ href: serviceHref(s), label: s.menuTitle }))
                         : INDUSTRIES.map((x) => ({ href: `/industries/${x.slug}`, label: x.name }))
                       ).map((l) => (
                         <li key={l.href}>

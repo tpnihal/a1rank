@@ -14,7 +14,7 @@ import { SERVICES, TOOLS } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Digital Marketing Services in Dubai",
   description:
-    "Ten services from one Dubai team: strategy, social media, branding, websites, SEO, Meta and Google Ads, photo and video, AI video, AI automation and analytics.",
+    "Twelve services from one Dubai team: strategy, social media, branding, websites, web apps, software, SEO, Meta and Google Ads, photo and video, AI video, AI automation and analytics.",
   alternates: { canonical: "/services" },
 };
 
@@ -24,6 +24,8 @@ const SERVICE_TAGS: Record<string, string[]> = {
   "social-media-management": ["Content calendar", "Posts & carousels", "Reels", "Captions", "Community replies", "Monthly report"],
   "graphic-design-branding": ["Logo design", "Brand guidelines", "Social templates", "Company profiles", "Brochures & menus", "Packaging"],
   "website-design-development": ["Landing pages", "Business websites", "Ecommerce stores", "WordPress", "Next.js", "Arabic & English"],
+  "web-app-development": ["HR management", "Real estate management", "Supermarket & POS", "Inventory", "CRM", "Booking systems"],
+  "software-development": ["Custom software", "API integrations", "CRM & ERP tools", "Mobile apps", "Workflow automation", "Maintenance"],
   "seo-google-business-profile": ["Technical SEO", "Keyword research", "On-page SEO", "Google Business Profile", "AI search (GEO)", "Ranking reports"],
   "meta-google-ads": ["Meta Ads", "Google Ads", "Ad creatives", "Retargeting", "Conversion tracking", "Weekly optimisation"],
   "photography-videography": ["Product shoots", "Food photography", "Property & interiors", "Team portraits", "Reels & ad video", "Editing & retouching"],
@@ -37,6 +39,8 @@ const SERVICE_CTA: Record<string, string> = {
   "social-media-management": "Start my social media",
   "graphic-design-branding": "Start a brand project",
   "website-design-development": "Scope my website",
+  "web-app-development": "Plan my management system",
+  "software-development": "Discuss my software",
   "seo-google-business-profile": "Improve my rankings",
   "meta-google-ads": "Scope a campaign",
   "photography-videography": "Book a shoot",
@@ -57,7 +61,7 @@ export default function ServicesPage() {
             Everything your brand needs to <span className="grad-text">grow online.</span>
           </>
         }
-        lede="Ten disciplines, one accountable team in Dubai. Take a single service or a complete monthly package."
+        lede="Twelve disciplines, one accountable team in Dubai. Take a single service or a complete monthly package."
       >
         <Link href="/contact" className="btn-primary">
           Get a Quote
@@ -82,6 +86,7 @@ export default function ServicesPage() {
               const d = SERVICE_DETAILS[s.slug];
               const tags = SERVICE_TAGS[s.slug] ?? [];
               const web = s.slug === "website-design-development";
+              const apps = s.slug === "web-app-development";
               return (
                 <article key={s.slug} id={s.slug} className="grid scroll-mt-24 items-start gap-9 py-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-20 lg:py-20">
                   <div className="lg:py-2">
@@ -110,6 +115,11 @@ export default function ServicesPage() {
                       >
                         {SERVICE_CTA[s.slug] ?? "Enquire about this service"} <ArrowUpRight />
                       </Link>
+                      {apps ? (
+                        <Link href="/web-apps" className="inline-flex items-center gap-2.5 rounded-full bg-a1-gradient px-6 py-3.5 text-[1rem] font-semibold text-white shadow-glow transition hover:-translate-y-0.5">
+                          See the 6 apps we build <ArrowUpRight />
+                        </Link>
+                      ) : null}
                       {web ? (
                         <Link href="/website-plans" className="inline-flex items-center gap-2.5 rounded-full bg-a1-gradient px-6 py-3.5 text-[1rem] font-semibold text-white shadow-glow transition hover:-translate-y-0.5">
                           Website plans from AED 699 <ArrowUpRight />
