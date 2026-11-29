@@ -45,14 +45,30 @@ export const viewport: Viewport = {
 
 const organisation = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": ["ProfessionalService", "LocalBusiness"],
   name: SITE.name,
   url: SITE.url,
   email: SITE.email,
   description: SITE.description,
   logo: `${SITE.url}/logo-mark.svg`,
+  "@id": `${SITE.url}/#organization`,
   address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" },
-  areaServed: "AE",
+  areaServed: [
+    { "@type": "City", name: "Dubai" },
+    { "@type": "Country", name: "United Arab Emirates" },
+  ],
+  knowsAbout: [
+    "Digital marketing",
+    "Social media management",
+    "Search engine optimisation",
+    "Google Business Profile optimisation",
+    "Meta Ads and Google Ads",
+    "Website design and development",
+    "Branding and graphic design",
+    "Photography and videography",
+    "AI automation",
+  ],
+  slogan: SITE.tagline,
   sameAs: [SITE.instagramUrl],
 };
 

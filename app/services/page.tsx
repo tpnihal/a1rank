@@ -9,7 +9,7 @@ import { Process } from "@/components/Process";
 import { Reveal } from "@/components/Reveal";
 import { ServiceVisual } from "@/components/ServiceVisual";
 import { SERVICE_DETAILS } from "@/lib/service-details";
-import { SERVICES, TOOLS } from "@/lib/site";
+import { SERVICES, SITE, TOOLS, serviceHref } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Digital Marketing Services in Dubai",
@@ -49,9 +49,29 @@ const SERVICE_CTA: Record<string, string> = {
   "analytics-reporting-lead-generation": "Set up my tracking",
 };
 
+const servicesJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "A1 Rank digital marketing services in Dubai",
+  itemListElement: SERVICES.map((s, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: {
+      "@type": "Service",
+      name: s.title,
+      description: s.blurb,
+      url: `${SITE.url}${serviceHref(s)}`,
+      serviceType: s.menuTitle,
+      provider: { "@id": `${SITE.url}/#organization` },
+      areaServed: [{ "@type": "City", name: "Dubai" }, { "@type": "Country", name: "United Arab Emirates" }],
+    },
+  })),
+};
+
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={servicesJsonLd} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Services", path: "/services" }])} />
       <PageHero
         eyebrow="Services"

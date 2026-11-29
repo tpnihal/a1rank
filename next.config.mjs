@@ -11,6 +11,10 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"] },
+  // One canonical host: send the bare domain to www with a permanent redirect.
+  async redirects() {
+    return [{ source: "/:path*", has: [{ type: "host", value: "a1rank.com" }], destination: "https://www.a1rank.com/:path*", permanent: true }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
