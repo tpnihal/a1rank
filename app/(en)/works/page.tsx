@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ClientPortfolio } from "@/components/ClientPortfolio";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd, breadcrumbJsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
@@ -42,6 +43,8 @@ export default function WorksPage() {
           Start your project
         </Link>
       </PageHero>
+
+      <ClientPortfolio id="portfolio" />
 
       <WorksGrid />
 

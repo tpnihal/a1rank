@@ -8,6 +8,8 @@ import { BlogTeaser } from "@/components/BlogTeaser";
 import { LensCta } from "@/components/LensCta";
 import { Hero } from "@/components/Hero";
 import { Launches } from "@/components/Launches";
+import { EcommerceShowcase } from "@/components/EcommerceShowcase";
+import { ClientPortfolio } from "@/components/ClientPortfolio";
 import { Industries } from "@/components/Industries";
 import { Marquee } from "@/components/Marquee";
 import { Packages } from "@/components/Packages";
@@ -45,6 +47,8 @@ export default function HomePage() {
       <Marquee />
       <Services />
       <Launches />
+      <EcommerceShowcase />
+      <ClientPortfolio onlyNew />
       <WebsitePlansTeaser />
       <Statement />
       <Works />

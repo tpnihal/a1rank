@@ -1,0 +1,20 @@
+import { PortfolioGrid } from "./PortfolioGrid";
+import { Reveal } from "./Reveal";
+
+/** Homepage block: more client websites, filterable by category. */
+export function ClientPortfolio({ onlyNew = false, id = "client-websites" }: { onlyNew?: boolean; id?: string }) {
+  return (
+    <section id={id} className="relative overflow-x-clip bg-a1-ink py-16 md:py-24">
+      <div className="wrap">
+        <Reveal className="mx-auto mb-10 max-w-[44rem] text-center md:mb-12">
+          <p className="eyebrow text-a1-coral">Client websites</p>
+          <h2 className="mt-3 text-[clamp(1.9rem,4vw,3rem)] font-extrabold">
+            Websites we have <span className="grad-text">built and launched.</span>
+          </h2>
+          <p className="mt-4 text-a1-ash">Real client projects across auto parts, healthcare technology, ecommerce and more. Tap one to visit the live site.</p>
+        </Reveal>
+        <PortfolioGrid onlyNew={onlyNew} />
+      </div>
+    </section>
+  );
+}
