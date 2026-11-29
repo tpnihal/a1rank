@@ -98,6 +98,14 @@ export default function ContactPage({ searchParams }: Props) {
               </dd>
             </div>
             <div className="grid grid-cols-[7rem_1fr] gap-3 py-4">
+              <dt className="eyebrow pt-1 text-a1-stone">WhatsApp</dt>
+              <dd>
+                <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-a1-coral">
+                  {SITE.whatsapp}
+                </a>
+              </dd>
+            </div>
+            <div className="grid grid-cols-[7rem_1fr] gap-3 py-4">
               <dt className="eyebrow pt-1 text-a1-stone">Instagram</dt>
               <dd>
                 <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold hover:text-a1-coral">

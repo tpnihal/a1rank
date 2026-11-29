@@ -38,6 +38,7 @@ export function ArFooter() {
           <p className="text-[0.82rem] font-bold text-a1-stone">تواصل</p>
           <ul className="mt-5 space-y-3">
             <li><a href={`mailto:${SITE.email}`} dir="ltr" className={`${link} inline-block break-all`}>{SITE.email}</a></li>
+            <li><a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" dir="ltr" className={`${link} inline-block`}>WhatsApp {SITE.whatsapp}</a></li>
             <li><a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" dir="ltr" className={`${link} inline-block`}>{SITE.instagram}</a></li>
             <li className="text-a1-stone">دبي، الإمارات العربية المتحدة</li>
           </ul>

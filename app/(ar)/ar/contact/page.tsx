@@ -32,6 +32,10 @@ export default function ArabicContact() {
               البريد الإلكتروني:{" "}
               <a href={`mailto:${SITE.email}`} dir="ltr" className="inline-block font-semibold text-white underline-offset-4 hover:underline">{SITE.email}</a>
             </li>
+            <li>
+              واتساب:{" "}
+              <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" dir="ltr" className="inline-block font-semibold text-white underline-offset-4 hover:underline">{SITE.whatsapp}</a>
+            </li>
             <li className="flex items-center gap-2">
               <InstagramIcon className="h-4 w-4" />
               <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" dir="ltr" className="font-semibold text-white underline-offset-4 hover:underline">{SITE.instagram}</a>

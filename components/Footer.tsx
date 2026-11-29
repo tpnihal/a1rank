@@ -107,6 +107,11 @@ export function Footer() {
               </a>
             </li>
             <li>
+              <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" className={link}>
+                WhatsApp {SITE.whatsapp}
+              </a>
+            </li>
+            <li>
               <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" className={link}>
                 {SITE.instagram}
               </a>

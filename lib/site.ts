@@ -8,6 +8,8 @@ export const SITE = {
   email: "admin@a1rank.com",
   instagram: "@a1rank.co",
   instagramUrl: "https://www.instagram.com/a1rank.co/",
+  whatsapp: "+971 50 330 7246",
+  whatsappUrl: "https://wa.me/971503307246",
   location: "Dubai, UAE",
   googleReviewUrl: "https://g.page/r/CR5se6aOjFZxEBM/review",
 } as const;
