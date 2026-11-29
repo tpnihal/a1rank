@@ -9,6 +9,7 @@ export const SITE = {
   instagram: "@a1rank.co",
   instagramUrl: "https://www.instagram.com/a1rank.co/",
   location: "Dubai, UAE",
+  googleReviewUrl: "https://g.page/r/CR5se6aOjFZxEBM/review",
 } as const;
 
 export const NAV = [

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { INDUSTRIES, SITE } from "@/lib/site";
-import { InstagramIcon } from "./Icons";
+import { InstagramIcon, StarIcon } from "./Icons";
 import { Logo } from "./Logo";
 
 const COMPANY = [
@@ -56,6 +56,14 @@ export function Footer() {
             className="mt-6 grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white transition hover:border-transparent hover:bg-a1-gradient"
           >
             <InstagramIcon className="h-[1.1rem] w-[1.1rem]" />
+          </a>
+          <a
+            href={SITE.googleReviewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 flex w-fit items-center gap-2 rounded-full bg-a1-gradient px-5 py-2.5 text-[0.88rem] font-bold text-white transition hover:brightness-110"
+          >
+            <StarIcon className="h-4 w-4" /> Leave us a Google review
           </a>
         </div>
 

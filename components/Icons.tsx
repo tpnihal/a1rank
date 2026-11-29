@@ -107,3 +107,11 @@ export function InstagramIcon({ className = "h-5 w-5" }: { className?: string })
     </svg>
   );
 }
+
+export function StarIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path d="m12 2.8 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 2.8Z" />
+    </svg>
+  );
+}
