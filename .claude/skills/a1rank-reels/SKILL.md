@@ -107,6 +107,15 @@ With an ElevenLabs key you may generate SFX, music and voice-over instead; keep 
 - Sound design: `video-shotcraft` (SFX picker and alignment). Audio checks: `ffmpeg-skill`.
 - Remotion APIs: `remotion-best-practices`.
 
+## Keep usage low (person's Claude limit is tight)
+
+- One reel per fresh thread; do not continue in a long old thread.
+- Copy an existing template (`GbpReel.tsx`) and change content; do not write a new engine each time.
+- Load only the skills needed for this reel. Check with one contact sheet, not many stills.
+- Render once, fix, render once more at most. Keep replies short.
+- If the ElevenLabs connector is connected, use it for music, SFX and voice-over (spends the person's
+  credits: one take per generation, never retry by calling again).
+
 ## How to build a reel
 
 1. Pick the topic and the one offer it sells from `lib/site.ts`. Write the script as scenes:
