@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { INDUSTRIES, SITE } from "@/lib/site";
-import { InstagramIcon, StarIcon } from "./Icons";
+import { StarIcon } from "./Icons";
+import { SocialLinks } from "./SocialLinks";
 import { Logo } from "./Logo";
 
 const COMPANY = [
@@ -48,15 +49,7 @@ export function Footer() {
           <p className="mt-5 max-w-[21rem] text-[0.98rem] leading-relaxed">
             Digital marketing, websites and AI automation for brands that want to grow smarter and rank higher.
           </p>
-          <a
-            href={SITE.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`A1 Rank on Instagram (${SITE.instagram})`}
-            className="mt-6 grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white transition hover:border-transparent hover:bg-a1-gradient"
-          >
-            <InstagramIcon className="h-[1.1rem] w-[1.1rem]" />
-          </a>
+          <SocialLinks />
           <a
             href={SITE.googleReviewUrl}
             target="_blank"
