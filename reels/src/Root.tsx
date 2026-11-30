@@ -6,6 +6,7 @@ import {
   KineticWordsReelProps,
   reelDuration,
 } from "./KineticWordsReel";
+import { GbpReel, gbpDuration } from "./GbpReel";
 import { PromoReel, PromoReelProps, promoDuration } from "./PromoReel";
 
 const base = {
@@ -124,5 +125,6 @@ export const Root: React.FC = () => (
       calculateMetadata={({ props }) => ({ durationInFrames: promoDuration(props) })}
       {...reel}
     />
+    <Composition id="A1GbpReel" component={GbpReel} durationInFrames={gbpDuration} {...reel} />
   </>
 );
