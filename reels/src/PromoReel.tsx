@@ -43,7 +43,19 @@ export type CtaScene = {
   keyword: string;
   theme?: Theme;
 };
-export type Scene = HookScene | StatementScene | ListScene | PriceScene | CtaScene;
+export type TipScene = {
+  type: "tip";
+  /** Tip number shown as 01, 02 ... */
+  n: number;
+  /** Platform tag, e.g. "GOOGLE ADS" */
+  tag: string;
+  headline: string;
+  detail: string;
+  /** Optional big metric pill, e.g. "LCP < 2.5 s" */
+  metric?: string;
+  theme?: Theme;
+};
+export type Scene = HookScene | StatementScene | ListScene | PriceScene | CtaScene | TipScene;
 
 export type PromoReelProps = {
   scenes: Scene[];
@@ -71,6 +83,8 @@ export const sceneFrames = (s: Scene): number => {
       return 60 + s.chips.length * 7 + 24;
     case "cta":
       return 72;
+    case "tip":
+      return 108;
   }
 };
 export const promoDuration = (p: PromoReelProps) =>
@@ -462,6 +476,121 @@ const Cta: React.FC<{ s: CtaScene; theme: Theme }> = ({ s, theme }) => {
   );
 };
 
+const tagColor: Record<string, string> = {
+  "GOOGLE ADS": "#1A73E8",
+  "META ADS": "#0866FF",
+  SEO: "#0F9D58",
+};
+
+const Tip: React.FC<{ s: TipScene; theme: Theme }> = ({ s, theme }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = themes[theme];
+  const num = spring({ frame, fps, config: { damping: 12, stiffness: 200 } });
+  const tag = useEnter(4);
+  const head = useEnter(10, 13);
+  const words = s.detail.split(" ");
+  const detailStart = 26;
+  const shown = Math.floor(
+    interpolate(frame, [detailStart, detailStart + words.length * 2.2], [0, words.length], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    }),
+  );
+  const metricAt = detailStart + Math.ceil(words.length * 2.2) + 6;
+  const metric = spring({ frame: frame - metricAt, fps, config: { damping: 11, stiffness: 190 } });
+  const bar = interpolate(frame, [10, 60], [0, 100], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const color = tagColor[s.tag] ?? brand.coral;
+  return (
+    <AbsoluteFill style={{ justifyContent: "center", padding: "0 130px" }}>
+      <div style={{ display: "flex", alignItems: "flex-end", gap: 26 }}>
+        <div
+          style={{
+            fontFamily: display,
+            fontSize: 250,
+            lineHeight: 0.85,
+            color: brand.coral,
+            transform: `scale(${num}) translateY(${(1 - num) * 80}px)`,
+          }}
+        >
+          {String(s.n).padStart(2, "0")}
+        </div>
+        <div style={{ ...tag.style, marginBottom: 22 }}>
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 12,
+              padding: "12px 24px",
+              borderRadius: 999,
+              background: color,
+              color: brand.white,
+              fontFamily: body,
+              fontWeight: 800,
+              fontSize: 30,
+              letterSpacing: 2,
+            }}
+          >
+            <span style={{ width: 14, height: 14, borderRadius: 7, background: brand.white }} />
+            {s.tag}
+          </div>
+        </div>
+      </div>
+      <div style={{ height: 6, width: `${bar}%`, background: brand.gradient, marginTop: 30, borderRadius: 3 }} />
+      <div
+        style={{
+          ...head.style,
+          marginTop: 36,
+          fontFamily: display,
+          fontSize: 118,
+          lineHeight: 1.02,
+          color: t.text,
+          textTransform: "uppercase",
+        }}
+      >
+        {s.headline}
+      </div>
+      <div style={{ marginTop: 30, fontFamily: body, fontWeight: 500, fontSize: 44, lineHeight: 1.3, color: t.text, opacity: 0.82 }}>
+        {words.map((w, i) => (
+          <span key={i} style={{ opacity: i < shown ? 1 : 0.08 }}>
+            {w}{" "}
+          </span>
+        ))}
+      </div>
+      {s.metric ? (
+        <div
+          style={{
+            marginTop: 40,
+            alignSelf: "flex-start",
+            transform: `scale(${metric})`,
+            transformOrigin: "left center",
+            padding: "18px 34px",
+            borderRadius: 24,
+            border: `3px solid ${brand.coral}`,
+            fontFamily: display,
+            fontSize: 64,
+            color: brand.coral,
+            background: theme === "dark" ? "#ffffff0d" : brand.white,
+          }}
+        >
+          {s.metric}
+        </div>
+      ) : null}
+      <Sfx name="whoosh" at={0} volume={0.65} />
+      <Sfx name="impact" at={3} volume={0.55} />
+      <Sfx name="pop" at={6} volume={0.6} />
+      <Sfx name="swoosh" at={10} volume={0.45} />
+      {words
+        .map((_, i) => Math.round(detailStart + i * 2.2))
+        .filter((_, i) => i % 2 === 0)
+        .map((at, i) => (
+          <Sfx key={i} name="type" at={at} volume={0.35} />
+        ))}
+      {s.metric ? <Sfx name="notify" at={metricAt} volume={0.7} /> : null}
+    </AbsoluteFill>
+  );
+};
+
 const Outro: React.FC<{ handle: string; website: string }> = ({ handle, website }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -507,6 +636,7 @@ export const PromoReel: React.FC<PromoReelProps> = (p) => {
               {s.type === "list" ? <List s={s} theme={theme} /> : null}
               {s.type === "price" ? <Price s={s} theme={theme} /> : null}
               {s.type === "cta" ? <Cta s={s} theme={theme} /> : null}
+              {s.type === "tip" ? <Tip s={s} theme={theme} /> : null}
             </Exit>
           </Sequence>
         );

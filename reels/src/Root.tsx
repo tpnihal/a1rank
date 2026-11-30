@@ -72,6 +72,24 @@ const websitePlanProps: PromoReelProps = {
   ],
 };
 
+// Expert tips reel: insider checks that senior marketers make (educational, no invented stats)
+const tipsProps: PromoReelProps = {
+  handle: brand.handle,
+  website: brand.website,
+  music: "music/a1-upbeat-corporate.mp3",
+  scenes: [
+    { type: "hook", pre: "Your ad money is", big: "LEAKING." },
+    { type: "statement", kicker: "6 checks senior marketers do", big: "before spending more", theme: "dark" },
+    { type: "tip", n: 1, tag: "GOOGLE ADS", headline: "Add negative keywords", detail: "Open the search terms report every week and block searches that never buy." },
+    { type: "tip", n: 2, tag: "GOOGLE ADS", headline: "Track leads, not clicks", detail: "Count calls and form leads as conversions so Google bids for real customers.", theme: "dark" },
+    { type: "tip", n: 3, tag: "META ADS", headline: "Creative is your targeting", detail: "Go broad, test 3 to 5 new creatives and refresh them before people tire of them." },
+    { type: "tip", n: 4, tag: "META ADS", headline: "Pixel plus Conversions API", detail: "Send events from your server too, or Meta misses many of your sales.", theme: "dark" },
+    { type: "tip", n: 5, tag: "SEO", headline: "Speed is a ranking signal", detail: "Google rates the largest element loading within 2.5 seconds as good.", metric: "LCP < 2.5 s" },
+    { type: "tip", n: 6, tag: "SEO", headline: "One page, one intent", detail: "Each page answers one search, with internal links from your strongest pages.", theme: "dark" },
+    { type: "cta", lead: "Free website audit on a1rank.com", action: "Comment", keyword: "AUDIT", theme: "coral" },
+  ],
+};
+
 export const Root: React.FC = () => (
   <>
     <Composition
@@ -95,6 +113,14 @@ export const Root: React.FC = () => (
       component={PromoReel}
       durationInFrames={promoDuration(websitePlanProps)}
       defaultProps={websitePlanProps}
+      calculateMetadata={({ props }) => ({ durationInFrames: promoDuration(props) })}
+      {...reel}
+    />
+    <Composition
+      id="A1AdsSeoTipsReel"
+      component={PromoReel}
+      durationInFrames={promoDuration(tipsProps)}
+      defaultProps={tipsProps}
       calculateMetadata={({ props }) => ({ durationInFrames: promoDuration(props) })}
       {...reel}
     />
