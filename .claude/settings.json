@@ -1,0 +1,8 @@
+{
+  "env": {
+    "DO_NOT_TRACK": "1",
+    "HYPERFRAMES_NO_TELEMETRY": "1",
+    "DISABLE_TELEMETRY": "true",
+    "BLENDER_MCP_DISABLE_TELEMETRY": "true"
+  }
+}

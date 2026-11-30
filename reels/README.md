@@ -50,3 +50,16 @@ The map/3D-flyover sub-skills were removed as unneeded.
 
 Remotion is free for individuals and companies with up to 3 employees. Larger companies need a
 company licence from remotion.pro. Font: Outfit (SIL Open Font License), bundled in `public/fonts`.
+
+## Agent skills in `.claude/skills` (security-checked Dec 2026)
+
+| Skill | Source | Licence | Notes |
+|---|---|---|---|
+| remotion-best-practices | remotion-dev/skills (official) | Remotion licence | Docs only; map sub-skills removed |
+| hyperframes, hyperframes-cli | heygen-com/hyperframes (HeyGen) | Apache-2.0 | HTML-to-video engine. Its CLI sends usage analytics; turned off with `DO_NOT_TRACK` / `HYPERFRAMES_NO_TELEMETRY` in `.claude/settings.json`. Skip the skill's "usage note" (`hyperframes events`) step. |
+| video-shotcraft | Vincentwei1021/video-shotcraft | Apache-2.0 | 124 shot recipe cards + Freesound SFX picker (`assets/scripts/sfx-source.py`). Demo videos, gallery and template left out (see the GitHub repo). |
+| a1rank-reels | ours | - | Brand rules, sound map, workflow |
+
+None of them read passwords, keys or browser data. Not installed: Blender MCP (ahujasid/mcp-for-blender, GPL-3.0):
+it needs Blender on a desktop computer, runs any Python inside Blender by design, and sends anonymous usage data
+unless `DISABLE_TELEMETRY=true`. Add it only for 3D work, on a computer with Blender.
