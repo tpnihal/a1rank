@@ -46,7 +46,7 @@ const reel = { fps: 30, width: 1080, height: 1920 };
 const websitePlanProps: PromoReelProps = {
   handle: brand.handle,
   website: brand.website,
-  music: "music/a1-pulse-120bpm.mp3",
+  music: "music/a1-upbeat-corporate.mp3",
   scenes: [
     { type: "hook", pre: "Your business is", big: "INVISIBLE." },
     {

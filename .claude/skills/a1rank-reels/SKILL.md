@@ -39,7 +39,7 @@ Load `remotion-best-practices` too when you write new Remotion code.
   screenshots from `public/images/works` of the website when a scene needs a mock-up.
 - Outro: everything dims to black, the Instagram logo pops, handle underneath.
 
-## Sound map (files in `reels/public/sfx/`, all CC0 or self-made)
+## Sound map (files in `reels/public/sfx/`, all CC0 from Freesound, credits in `public/CREDITS.txt`)
 
 | Visual event | Sound | Volume |
 |---|---|---|
@@ -51,10 +51,10 @@ Load `remotion-best-practices` too when you write new Remotion code.
 | List/drum item changes | `tick` | 0.5 to 0.55 |
 | Build-up before a reveal | `riser` | 0.5 |
 | Comment keyword typed in | `notify` | 0.8 |
-| Logo on outro | `ding` | 0.8 |
+| Logo on outro (riser into cinematic hit, never a bell) | `logo` | 0.85 |
 
 Music bed: `public/music/*.mp3` at 0.35, or 0.18 under a voice-over, faded in and out.
-New sounds: `node scripts/openverse.mjs audio "<search>"` (CC0 only for SFX; log credits).
+New sounds: search freesound.org with the CC0 filter (search pages work without a key; previews are `cdn.freesound.org/previews/...-hq.mp3`), trim to the hit, normalise to -1 dB, log credits. Never use ffmpeg-synthesised SFX: the person rejected them.
 With an ElevenLabs key you may generate SFX, music and voice-over instead; keep the same map.
 
 ## How to build a reel

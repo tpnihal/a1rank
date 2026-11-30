@@ -88,7 +88,7 @@ export type SfxName =
   | "tick"
   | "riser"
   | "notify"
-  | "ding";
+  | "logo";
 
 const Sfx: React.FC<{ name: SfxName; at?: number; volume?: number }> = ({
   name,
@@ -274,7 +274,7 @@ const Hook: React.FC<{ s: HookScene; theme: Theme }> = ({ s, theme }) => {
       {words.map((_, i) => (
         <Sfx key={i} name="type" at={i * WORD} volume={0.5} />
       ))}
-      <Sfx name="impact" at={slamAt} volume={1} />
+      <Sfx name="impact" at={slamAt} volume={0.8} />
       <Sfx name="swoosh" at={slamAt + 10} volume={0.6} />
     </AbsoluteFill>
   );
@@ -411,7 +411,7 @@ const Price: React.FC<{ s: PriceScene; theme: Theme }> = ({ s, theme }) => {
       </div>
       <Sfx name="riser" at={0} volume={0.5} />
       <Sfx name="whoosh" at={18} volume={0.7} />
-      <Sfx name="impact" at={46} volume={0.9} />
+      <Sfx name="impact" at={46} volume={0.75} />
       {s.chips.map((_, i) => (
         <Sfx key={i} name="pop" at={54 + i * 7} volume={0.6} />
       ))}
@@ -479,8 +479,7 @@ const Outro: React.FC<{ handle: string; website: string }> = ({ handle, website 
         </div>
         <div style={{ ...txt.style, fontFamily: body, fontSize: 36, opacity: 0.7 }}>{website}</div>
       </AbsoluteFill>
-      <Sfx name="swoosh" at={0} volume={0.7} />
-      <Sfx name="ding" at={6} volume={0.8} />
+      <Sfx name="logo" at={0} volume={0.85} />
     </AbsoluteFill>
   );
 };

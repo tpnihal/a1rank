@@ -215,7 +215,7 @@ export const KineticWordsReel: React.FC<KineticWordsReelProps> = (props) => {
       <Sequence from={from} durationInFrames={props.outroFrames}>
         <Outro handle={props.handle} website={props.website} />
         {props.sfx ? (
-          <Audio src={staticFile("sfx/ding.mp3")} volume={0.9} />
+          <Audio src={staticFile("sfx/logo.mp3")} volume={0.9} />
         ) : null}
       </Sequence>
       {props.music ? (
