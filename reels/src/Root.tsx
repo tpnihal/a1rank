@@ -12,6 +12,7 @@ const base = {
   outroFrames: 75,
   handle: brand.handle,
   website: brand.website,
+  sfx: true,
 };
 
 // Blank template: duplicate this and change the words for each new reel.

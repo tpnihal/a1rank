@@ -1,6 +1,7 @@
 import React from "react";
 import {
   AbsoluteFill,
+  Audio,
   Img,
   Sequence,
   interpolate,
@@ -43,6 +44,10 @@ export type KineticWordsReelProps = {
   outroFrames: number;
   handle: string;
   website: string;
+  /** Sound effects: whoosh on each word, ding on the outro */
+  sfx: boolean;
+  /** Optional background music file in public/, e.g. "music/track.mp3" */
+  music?: string;
 };
 
 export const reelDuration = (p: KineticWordsReelProps) =>
@@ -217,6 +222,9 @@ export const KineticWordsReel: React.FC<KineticWordsReelProps> = (props) => {
         const seq = (
           <Sequence key={i} from={from} durationInFrames={frames}>
             <WordScene word={w} handle={props.handle} frames={frames} />
+            {props.sfx ? (
+              <Audio src={staticFile("sfx/whoosh.wav")} volume={0.8} />
+            ) : null}
           </Sequence>
         );
         from += frames;
@@ -224,7 +232,13 @@ export const KineticWordsReel: React.FC<KineticWordsReelProps> = (props) => {
       })}
       <Sequence from={from} durationInFrames={props.outroFrames}>
         <Outro handle={props.handle} website={props.website} />
+        {props.sfx ? (
+          <Audio src={staticFile("sfx/ding.wav")} volume={0.9} />
+        ) : null}
       </Sequence>
+      {props.music ? (
+        <Audio src={staticFile(props.music)} volume={0.35} />
+      ) : null}
     </AbsoluteFill>
   );
 };

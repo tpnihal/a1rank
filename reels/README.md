@@ -19,7 +19,26 @@ A trailing `.` `!` or `?` is coloured as a brand accent.
 4. Render: `npx remotion render <CompositionId> out/<name>.mp4`
    (sample: `npm run render:sample`).
 
-Add music in Instagram or CapCut after rendering, or drop an mp3 in `public/` and use `<Audio>`.
+## Sound
+
+- `sfx: true` plays `public/sfx/whoosh.wav` on every word and `public/sfx/ding.wav` on the outro.
+  Both were generated with ffmpeg for this project, so there is no licence issue.
+- Background music: put an mp3 in `public/music/` and set `music: "music/your-track.mp3"` in the props.
+  Or add trending audio inside Instagram after uploading.
+
+## Free sounds and images (Openverse)
+
+`scripts/openverse.mjs` searches Openverse (WordPress's official Creative Commons media search) with no API key
+and no extra packages. Only commercial-use licences are searched; credits go to `public/CREDITS.txt`.
+
+```
+node scripts/openverse.mjs audio "whoosh"      # list
+node scripts/openverse.mjs audio "whoosh" 2    # download #2 to public/sfx/
+node scripts/openverse.mjs image "dubai" 1     # download to public/images/
+```
+
+For CC BY or BY-SA files, put the credit line in the post caption.
+Remotion also hosts free effects at `https://remotion.media/<name>.wav` (list in the Remotion skill's `sfx.md`).
 
 ## Agent skill
 
