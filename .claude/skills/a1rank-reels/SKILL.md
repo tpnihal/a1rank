@@ -22,13 +22,17 @@ Load `remotion-best-practices` too when you write new Remotion code.
    its matching sound (table below). Music bed under everything; voice-over when a person presents.
 5. **Brand:** coral #F04651, gradient #EF5245 to #EC2563, white/paper #F8F4F5, black #0B0B0D.
    Fonts: Anton for punch words, Outfit for everything else. Handle `@a1rank.co`, site `www.a1rank.com`.
-6. **End the same way every time:** CTA with a comment keyword (for example Comment "WEBSITE"),
+6. **Full-bleed reel only.** No frame, grid lines, corner brackets, scene counter or Instagram
+   icon/handle on the scenes (the person rejected this HUD). The handle appears only in the outro.
+7. **Every new topic gets a different look.** Take a fresh reference style for each reel; never
+   reuse the same layout reel after reel. Bring in a presenter character and a voice-over now and
+   then (free tools first: Kokoro TTS for voice; Canva AI video for a presenter, which uses the
+   Canva AI limit, so ask first).
+8. **End the same way every time:** CTA with a comment keyword (for example Comment "WEBSITE"),
    then the dimmed outro with the A1 logo, `@A1RANK.CO` and the website.
 
 ## What the reference reels do (learned Dec 2026)
 
-- Editorial paper background with faint grid lines, corner brackets, a small mono scene counter
-  top left and the Instagram glyph + handle top right on every scene.
 - Words build one at a time (typing or rise + unblur), then one huge condensed word slams in with a
   short screen shake and a strike or underline swipe.
 - Problem then solution: "Your content is INVISIBLE" -> "It's not an editing problem" ->

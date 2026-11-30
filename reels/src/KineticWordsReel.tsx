@@ -68,33 +68,6 @@ const Background: React.FC<{ theme: Theme }> = ({ theme }) => {
   );
 };
 
-const HandleTag: React.FC<{ handle: string; color: string }> = ({
-  handle,
-  color,
-}) => (
-  <div
-    style={{
-      position: "absolute",
-      top: 250,
-      right: 90,
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "flex-end",
-      gap: 12,
-      color,
-      fontFamily,
-      fontWeight: 500,
-      fontSize: 30,
-      letterSpacing: 1,
-      textTransform: "uppercase",
-      opacity: 0.9,
-    }}
-  >
-    <InstaGlyph size={52} color={color} />
-    {handle}
-  </div>
-);
-
 const WordScene: React.FC<{ word: ReelWord; handle: string; frames: number }> = ({
   word,
   handle,
@@ -121,7 +94,6 @@ const WordScene: React.FC<{ word: ReelWord; handle: string; frames: number }> = 
   return (
     <AbsoluteFill>
       <Background theme={word.theme} />
-      <HandleTag handle={handle} color={t.text} />
       <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
         <div
           style={{

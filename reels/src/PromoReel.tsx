@@ -137,73 +137,6 @@ const Bg: React.FC<{ theme: Theme }> = ({ theme }) => {
   );
 };
 
-/** Editorial HUD: faint grid, corner brackets, scene counter, IG handle */
-const Hud: React.FC<{ theme: Theme; handle: string; index: number; total: number }> = ({
-  theme,
-  handle,
-  index,
-  total,
-}) => {
-  const c = themes[theme].text;
-  const line = { position: "absolute" as const, background: c, opacity: 0.07 };
-  const corner = (pos: React.CSSProperties) => (
-    <div
-      style={{
-        position: "absolute",
-        width: 46,
-        height: 46,
-        borderColor: c,
-        opacity: 0.35,
-        ...pos,
-      }}
-    />
-  );
-  return (
-    <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <div style={{ ...line, left: 90, top: 0, bottom: 0, width: 2 }} />
-      <div style={{ ...line, right: 90, top: 0, bottom: 0, width: 2 }} />
-      <div style={{ ...line, top: 380, left: 0, right: 0, height: 2 }} />
-      <div style={{ ...line, bottom: 380, left: 0, right: 0, height: 2 }} />
-      {corner({ left: 120, top: 410, borderLeft: "3px solid", borderTop: "3px solid" })}
-      {corner({ right: 120, bottom: 410, borderRight: "3px solid", borderBottom: "3px solid" })}
-      <div
-        style={{
-          position: "absolute",
-          top: 250,
-          left: 90,
-          fontFamily: "monospace",
-          fontSize: 26,
-          color: c,
-          opacity: 0.55,
-          letterSpacing: 2,
-        }}
-      >
-        A1 / {String(index + 1).padStart(2, "0")} — {String(total).padStart(2, "0")}
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          top: 236,
-          right: 90,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "flex-end",
-          gap: 10,
-          color: c,
-          fontFamily: body,
-          fontWeight: 600,
-          fontSize: 26,
-          letterSpacing: 1.5,
-          textTransform: "uppercase",
-        }}
-      >
-        <Insta size={46} color={c} />
-        {handle}
-      </div>
-    </AbsoluteFill>
-  );
-};
-
 /** Fast entry used by every element: rise, unblur, settle */
 const useEnter = (delay = 0, damping = 15) => {
   const frame = useCurrentFrame();
@@ -629,7 +562,6 @@ export const PromoReel: React.FC<PromoReelProps> = (p) => {
         const el = (
           <Sequence key={i} from={from} durationInFrames={frames}>
             <Bg theme={theme} />
-            <Hud theme={theme} handle={p.handle} index={i} total={p.scenes.length} />
             <Exit frames={frames}>
               {s.type === "hook" ? <Hook s={s} theme={theme} /> : null}
               {s.type === "statement" ? <Statement s={s} theme={theme} /> : null}
