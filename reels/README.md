@@ -21,8 +21,11 @@ A trailing `.` `!` or `?` is coloured as a brand accent.
 
 ## Sound
 
-- `sfx: true` plays `public/sfx/whoosh.wav` on every word and `public/sfx/ding.wav` on the outro.
-  Both were generated with ffmpeg for this project, so there is no licence issue.
+- `public/sfx/`: whoosh, swoosh, swipe (CC0 from Freesound via Openverse: sounds 351256, 60026, 60007)
+  and impact, riser, pop, tick, type, notify, ding (made with ffmpeg for this project). Credits in `public/CREDITS.txt`.
+- `PromoReel` (scene engine in `src/PromoReel.tsx`) puts a matching sound on every visual event.
+  See `.claude/skills/a1rank-reels/SKILL.md` for the sound map and timing rules.
+- `public/music/a1-pulse-120bpm.mp3` is a simple self-made beat bed; replace it with a real track for client work.
 - Background music: put an mp3 in `public/music/` and set `music: "music/your-track.mp3"` in the props.
   Or add trending audio inside Instagram after uploading.
 

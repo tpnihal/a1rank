@@ -10,26 +10,8 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { continueRender, delayRender } from "remotion";
 import { brand, Theme, themes } from "./brand";
-
-// Outfit (SIL OFL) variable font, bundled locally so renders work offline
-const fontFamily = "Outfit";
-if (typeof document !== "undefined") {
-  const handle = delayRender("Loading Outfit font");
-  const face = new FontFace(
-    fontFamily,
-    `url(${staticFile("fonts/Outfit-latin.woff2")}) format("woff2")`,
-    { weight: "100 900" },
-  );
-  face
-    .load()
-    .then(() => {
-      document.fonts.add(face);
-      continueRender(handle);
-    })
-    .catch(() => continueRender(handle));
-}
+import { body as fontFamily } from "./fonts";
 
 export type ReelWord = {
   text: string;
@@ -223,7 +205,7 @@ export const KineticWordsReel: React.FC<KineticWordsReelProps> = (props) => {
           <Sequence key={i} from={from} durationInFrames={frames}>
             <WordScene word={w} handle={props.handle} frames={frames} />
             {props.sfx ? (
-              <Audio src={staticFile("sfx/whoosh.wav")} volume={0.8} />
+              <Audio src={staticFile("sfx/whoosh.mp3")} volume={0.8} />
             ) : null}
           </Sequence>
         );
@@ -233,7 +215,7 @@ export const KineticWordsReel: React.FC<KineticWordsReelProps> = (props) => {
       <Sequence from={from} durationInFrames={props.outroFrames}>
         <Outro handle={props.handle} website={props.website} />
         {props.sfx ? (
-          <Audio src={staticFile("sfx/ding.wav")} volume={0.9} />
+          <Audio src={staticFile("sfx/ding.mp3")} volume={0.9} />
         ) : null}
       </Sequence>
       {props.music ? (

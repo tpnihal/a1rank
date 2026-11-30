@@ -1,0 +1,4 @@
+public/sfx/whoosh.mp3: "Deep Whoosh #1", Freesound sound 351256, CC0 - https://freesound.org/s/351256/
+public/sfx/swoosh.mp3: "Swosh swoosh whoosh air sound", Freesound sound 60026, CC0 - https://freesound.org/s/60026/
+public/sfx/swipe.mp3: "Swipe Whoosh", Freesound sound 60007, CC0 - https://freesound.org/s/60007/
+Other sfx and music/a1-pulse-120bpm.mp3: generated with ffmpeg for A1 Rank (no third-party rights).

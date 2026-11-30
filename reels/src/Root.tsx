@@ -6,6 +6,7 @@ import {
   KineticWordsReelProps,
   reelDuration,
 } from "./KineticWordsReel";
+import { PromoReel, PromoReelProps, promoDuration } from "./PromoReel";
 
 const base = {
   framesPerWord: 24,
@@ -41,6 +42,36 @@ const sampleProps: KineticWordsReelProps = {
 
 const reel = { fps: 30, width: 1080, height: 1920 };
 
+// Promo reel: content comes from the real offers on a1rank.com (lib/site.ts)
+const websitePlanProps: PromoReelProps = {
+  handle: brand.handle,
+  website: brand.website,
+  music: "music/a1-pulse-120bpm.mp3",
+  scenes: [
+    { type: "hook", pre: "Your business is", big: "INVISIBLE." },
+    {
+      type: "statement",
+      kicker: "It's not your product.",
+      big: "It's your website",
+      note: "If Google can't find you, your customers can't either.",
+    },
+    {
+      type: "list",
+      lead: "We build",
+      items: ["Landing pages", "Business websites", "SEO websites", "Online stores", "Web apps"],
+    },
+    {
+      type: "price",
+      label: "Business website · 3 to 5 pages",
+      price: 1299,
+      currency: "AED",
+      note: "One-time",
+      chips: ["Custom design", "Fast on mobile", "On-page SEO", "WhatsApp button"],
+    },
+    { type: "cta", lead: "Ready to get found on Google?", action: "Comment", keyword: "WEBSITE", theme: "coral" },
+  ],
+};
+
 export const Root: React.FC = () => (
   <>
     <Composition
@@ -57,6 +88,14 @@ export const Root: React.FC = () => (
       durationInFrames={reelDuration(sampleProps)}
       defaultProps={sampleProps}
       calculateMetadata={({ props }) => ({ durationInFrames: reelDuration(props) })}
+      {...reel}
+    />
+    <Composition
+      id="A1WebsitePlanReel"
+      component={PromoReel}
+      durationInFrames={promoDuration(websitePlanProps)}
+      defaultProps={websitePlanProps}
+      calculateMetadata={({ props }) => ({ durationInFrames: promoDuration(props) })}
       {...reel}
     />
   </>

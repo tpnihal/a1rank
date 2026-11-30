@@ -26,6 +26,7 @@ url.searchParams.set("page_size", "10");
 if (type === "audio") url.searchParams.set("category", "sound_effect,music");
 
 const res = await fetch(url, { headers: { "User-Agent": "reels-openverse-script" } });
+if (res.status === 429) throw new Error("Openverse rate limit reached (anonymous use is limited per day). Try again later.");
 if (!res.ok) throw new Error(`Openverse ${res.status}`);
 const { results } = await res.json();
 
