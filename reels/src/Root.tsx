@@ -1,3 +1,4 @@
+import { UiKitDemo } from "./UiKitDemo";
 import React from "react";
 import { Composition } from "remotion";
 import { brand } from "./brand";
@@ -126,5 +127,6 @@ export const Root: React.FC = () => (
       {...reel}
     />
     <Composition id="A1GbpReel" component={GbpReel} durationInFrames={gbpDuration} {...reel} />
+      <Composition id="A1UiKitDemo" component={UiKitDemo} durationInFrames={120} {...reel} />
   </>
 );

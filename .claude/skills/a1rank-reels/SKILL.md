@@ -30,7 +30,12 @@ their `style-library/`, `style-templates/` and `scripts/` paths live under `reel
    reuse the same layout reel after reel. Bring in a presenter character and a voice-over now and
    then (free tools first: Kokoro TTS for voice; Canva AI video for a presenter, which uses the
    Canva AI limit, so ask first).
-8. **End the same way every time:** CTA with a comment keyword (for example Comment "WEBSITE"),
+8. **Realistic, never dummy.** When a reel talks about a platform, show that platform's real look:
+   Google Business / Maps / Search -> Google-style UI, Instagram -> Instagram-style post or profile,
+   with real photos inside (see "Realism layer"). No grey boxes, placeholder icons or lorem text.
+9. **Fresh music and sound per reel.** Never reuse the same music track reel after reel; pick a track
+   that fits the topic's mood, and vary the SFX set (see "Sound map").
+10. **End the same way every time:** CTA with a comment keyword (for example Comment "WEBSITE"),
    then the dimmed outro with the A1 logo, `@A1RANK.CO` and the website.
 
 ## What the reference reels do (learned Dec 2026)
@@ -44,6 +49,34 @@ their `style-library/`, `style-templates/` and `scripts/` paths live under `reel
 - Real objects or mock-ups (phone, laptop, magnifier, key) carry the metaphor. Use real A1 Rank work
   screenshots from `public/images/works` of the website when a scene needs a mock-up.
 - Outro: everything dims to black, the Instagram logo pops, handle underneath.
+
+## Realism layer (platform UI + real photos)
+
+**UI kit:** `reels/src/ui/PlatformUI.tsx` (preview: composition `A1UiKitDemo`, file `src/UiKitDemo.tsx`).
+
+| Component | Use when the reel talks about | Animate with |
+|---|---|---|
+| `GbpCard` | Google Business Profile: photos, rating, category, Call/Directions/Website | `starFill` 0..1, `highlight` = category / photos / reviews |
+| `MapsLocalPack` | "near me" searches, the top 3 on Google Maps | `typed` (characters), `shown` (results), `highlightIndex` |
+| `GoogleSearchAd` | Google Ads | slide/scale in, then underline the headline |
+| `InstaPost` | Instagram content, Meta Ads (`sponsored`), engagement | `liked`, `burst` 0..1 (double-tap heart), `dark` |
+| `InstaProfile` | bio, grid, profile optimisation | stagger the grid tiles |
+| `Phone` | wrap any of the above or a real screenshot in a phone | push-in, tilt, parallax |
+
+Rules: use them at real scale (900 to 940 px wide on 1080) and animate *inside* them (typing, stars
+filling, heart burst) so it feels like a screen recording. Example businesses must be clearly
+fictional ("Bright Smile Dental") or A1 Rank's own; never show a real third-party business, never fake
+A1 Rank numbers (reviews, followers, results). Glyph icons only: no official Google/Meta logo files.
+
+**Real photos:**
+- First look in `reels/public/images/stock/` (copied from the website's `public/images/stock`) and the
+  client works in `reels/public/images/*.jpg` (Al Rawabi Dairy, Regal Sky Gold, Rogers Denim).
+- New photos: `NODE_USE_ENV_PROXY=1 node scripts/images.mjs "dental clinic interior"` lists results from
+  Unsplash (needs `UNSPLASH_ACCESS_KEY`), Pexels (`PEXELS_API_KEY`), Openverse (no key, works) and
+  Wikimedia Commons (no key, often rate limited). Add a number to download to `public/images/stock/`;
+  credits go to `public/CREDITS.txt`. CC BY / BY-SA photos need the credit line in the caption.
+- Pick photos that match the niche and Dubai/UAE where possible; portrait or square; no visible
+  third-party logos or faces in close-up unless the licence covers it.
 
 ## Sound map (files in `reels/public/sfx/`, all CC0 from Freesound, credits in `public/CREDITS.txt`)
 
@@ -59,15 +92,27 @@ their `style-library/`, `style-templates/` and `scripts/` paths live under `reel
 | Comment keyword typed in | `notify` | 0.8 |
 | Logo on outro (riser into cinematic hit, never a bell) | `logo` | 0.85 |
 
-Music bed: `public/music/*.mp3` at 0.35, or 0.18 under a voice-over, faded in and out.
+Music bed: choose per topic mood (cinematic, deep house, trap, corporate tech, lo-fi), never the same
+track as the last reel. Current library: `public/music/a1-upbeat-corporate.mp3` (128 BPM, used in the
+tips and GBP reels; do not use it again until new tracks are added). Measure the grid with
+`.claude/skills/motion-showreel/scripts/music-grid.mjs` and cut on it. Level: 0.35, or 0.18 under a voice-over, faded in and out.
 New sounds: search freesound.org with the CC0 filter (search pages work without a key; previews are `cdn.freesound.org/previews/...-hq.mp3`), trim to the hit, normalise to -1 dB, log credits. Never use ffmpeg-synthesised SFX: the person rejected them.
 With an ElevenLabs key you may generate SFX, music and voice-over instead; keep the same map.
+
+## Which skills to combine
+
+- Script and hook: `ig-reel` (26 hook formulas). Captions: `ig-caption`. Humanise text: `ig-human`.
+- Motion style: `motion-showreel` (one motif, beat-grid cuts, value flip per chapter, flurry, logo
+  lockup) was used for the Google Business reel (`src/GbpReel.tsx`) and is the current best template.
+- Sound design: `video-shotcraft` (SFX picker and alignment). Audio checks: `ffmpeg-skill`.
+- Remotion APIs: `remotion-best-practices`.
 
 ## How to build a reel
 
 1. Pick the topic and the one offer it sells from `lib/site.ts`. Write the script as scenes:
    `hook` -> `statement` (problem/solution) -> `list` or proof -> `price` (real price only) -> `cta`.
-2. Add a props object and a `<Composition>` in `reels/src/Root.tsx` using `PromoReel`
+2. For a beat-synced motion reel, copy `src/GbpReel.tsx` as the starting point and swap motif, chapters, UI kit
+   components and music. For a quick text promo, add a props object and a `<Composition>` in `reels/src/Root.tsx` using `PromoReel`
    (scene types: hook, statement, list, price, cta; optional `music` and `voiceover`).
    Scene timing is automatic from `sceneFrames()` in `src/PromoReel.tsx`; keep it inside the rules above.
 3. If the reference has a move the engine lacks, add a new scene type to `PromoReel.tsx`
