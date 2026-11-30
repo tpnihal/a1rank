@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Analytics } from "@/components/Analytics";
 import { ArFooter } from "@/components/ar/ArFooter";
 import { ArHeader } from "@/components/ar/ArHeader";
+import { PackagesDock } from "@/components/PackagesDock";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { arabic, body, display, mono } from "@/lib/fonts";
 import { SITE } from "@/lib/site";
@@ -42,6 +43,7 @@ export default function ArabicRootLayout({ children }: { children: React.ReactNo
         <ArHeader />
         <main id="main">{children}</main>
         <ArFooter />
+        <PackagesDock lang="ar" />
         <WhatsAppButton lang="ar" />
         <Analytics />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation) }} />

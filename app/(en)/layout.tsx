@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Analytics } from "@/components/Analytics";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { PackagesDock } from "@/components/PackagesDock";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { body, display, mono } from "@/lib/fonts";
 import { SITE } from "@/lib/site";
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <PackagesDock />
         <WhatsAppButton />
         <Analytics />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation) }} />

@@ -40,12 +40,18 @@ const config: Config = {
         "marquee-rev": { from: { transform: "translateX(-50%)" }, to: { transform: "translateX(0)" } },
         floaty: { "50%": { transform: "translateY(-10px)" } },
         pulsebar: { "0%,100%": { opacity: "0.35" }, "50%": { opacity: "1" } },
+        "dock-label": {
+          "0%,100%": { maxWidth: "0", opacity: "0" },
+          "8%,42%": { maxWidth: "16rem", opacity: "1" },
+          "50%": { maxWidth: "0", opacity: "0" },
+        },
       },
       animation: {
         marquee: "marquee 38s linear infinite",
         "marquee-rev": "marquee-rev 44s linear infinite",
         floaty: "floaty 6s ease-in-out infinite",
         pulsebar: "pulsebar 1.6s ease-in-out infinite",
+        "dock-label": "dock-label 8s ease-in-out infinite",
       },
     },
   },
