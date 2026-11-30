@@ -58,8 +58,11 @@ company licence from remotion.pro. Font: Outfit (SIL Open Font License), bundled
 | remotion-best-practices | remotion-dev/skills (official) | Remotion licence | Docs only; map sub-skills removed |
 | hyperframes, hyperframes-cli | heygen-com/hyperframes (HeyGen) | Apache-2.0 | HTML-to-video engine. Its CLI sends usage analytics; turned off with `DO_NOT_TRACK` / `HYPERFRAMES_NO_TELEMETRY` in `.claude/settings.json`. Skip the skill's "usage note" (`hyperframes events`) step. |
 | video-shotcraft | Vincentwei1021/video-shotcraft | Apache-2.0 | 124 shot recipe cards + Freesound SFX picker (`assets/scripts/sfx-source.py`). Demo videos, gallery and template left out (see the GitHub repo). |
+| ig-* (13 skills) | Jakeschincariol/instagram-agent-skill | MIT | Hooks (26 scored formulas), reel scripts, captions, carousels, viral research. Plain Python, no network. |
+| make-a-video, motion-showreel, short-form-*, video-storytelling, cut-*, edit-video, style-library, gsap, website-to-hyperframes, hyperframes-video-beats | nateherkai/herk-edit-kit | MIT | Editing + storytelling + motion style library (`reels/style-library`, `reels/style-templates`, scripts in `reels/scripts`; run from `reels/`). Only calls ElevenLabs or kie.ai when you give it that key. 400 MB of example videos left out. |
 | a1rank-reels | ours | - | Brand rules, sound map, workflow |
 
+Rejected: anything2explainer (PolyForm Noncommercial licence: commercial use needs the author's permission).
 None of them read passwords, keys or browser data. Not installed: Blender MCP (ahujasid/mcp-for-blender, GPL-3.0):
 it needs Blender on a desktop computer, runs any Python inside Blender by design, and sends anonymous usage data
 unless `DISABLE_TELEMETRY=true`. Add it only for 3D work, on a computer with Blender.

@@ -7,7 +7,9 @@ description: Make scroll-stopping A1 Rank Instagram marketing reels (Remotion, 1
 
 Use this whenever the person asks for a reel, short, Instagram video or motion graphic for A1 Rank,
 or sends a reference video to copy the style of. The project lives in `reels/` of `tpnihal/a1rank`.
-Load `remotion-best-practices` too when you write new Remotion code.
+Load `remotion-best-practices` too when you write new Remotion code. Use `ig-reel` for hooks and scripts,
+and herk-edit-kit skills (`short-form-video`, `motion-showreel`, `video-storytelling`) for style and editing;
+their `style-library/`, `style-templates/` and `scripts/` paths live under `reels/`, so run them from `reels/`.
 
 ## Golden rules (from the person)
 
