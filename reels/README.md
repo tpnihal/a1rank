@@ -60,8 +60,11 @@ company licence from remotion.pro. Font: Outfit (SIL Open Font License), bundled
 | video-shotcraft | Vincentwei1021/video-shotcraft | Apache-2.0 | 124 shot recipe cards + Freesound SFX picker (`assets/scripts/sfx-source.py`). Demo videos, gallery and template left out (see the GitHub repo). |
 | ig-* (13 skills) | Jakeschincariol/instagram-agent-skill | MIT | Hooks (26 scored formulas), reel scripts, captions, carousels, viral research. Plain Python, no network. |
 | make-a-video, motion-showreel, short-form-*, video-storytelling, cut-*, edit-video, style-library, gsap, website-to-hyperframes, hyperframes-video-beats | nateherkai/herk-edit-kit | MIT | Editing + storytelling + motion style library (`reels/style-library`, `reels/style-templates`, scripts in `reels/scripts`; run from `reels/`). Only calls ElevenLabs or kie.ai when you give it that key. 400 MB of example videos left out. |
+| yt-* (11 skills) | Jakeschincariol/youtube-agent-skill | MIT | Scripts with 21 scored hook formulas, Shorts, retention, SEO, titles. Plain Python, no network. |
+| ffmpeg-skill | kajisho5/ffmpeg-skill | MIT | 42 local FFmpeg tools (cut, captions, loudness, platform exports, checks). No telemetry, no network (see its PRIVACY.md). |
 | a1rank-reels | ours | - | Brand rules, sound map, workflow |
 
+Not installed: nexu-io/openmotion (Apache-2.0) is a cloud service: it needs an OpenMotion account and OAuth sign-in, and your videos are uploaded to their servers. Add it later as a custom connector in claude.ai if wanted.
 Rejected: anything2explainer (PolyForm Noncommercial licence: commercial use needs the author's permission).
 None of them read passwords, keys or browser data. Not installed: Blender MCP (ahujasid/mcp-for-blender, GPL-3.0):
 it needs Blender on a desktop computer, runs any Python inside Blender by design, and sends anonymous usage data
