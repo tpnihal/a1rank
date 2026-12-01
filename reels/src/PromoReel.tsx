@@ -104,7 +104,7 @@ export type SfxName =
   | "notify"
   | "logo";
 
-const Sfx: React.FC<{ name: SfxName; at?: number; volume?: number }> = ({
+export const Sfx: React.FC<{ name: SfxName; at?: number; volume?: number }> = ({
   name,
   at = 0,
   volume = 0.8,
@@ -124,7 +124,7 @@ const Insta: React.FC<{ size: number; color: string }> = ({ size, color }) => (
   </svg>
 );
 
-const Bg: React.FC<{ theme: Theme }> = ({ theme }) => {
+export const Bg: React.FC<{ theme: Theme }> = ({ theme }) => {
   const frame = useCurrentFrame();
   const t = themes[theme];
   const x = 30 + Math.sin(frame / 35) * 14;
@@ -138,7 +138,7 @@ const Bg: React.FC<{ theme: Theme }> = ({ theme }) => {
 };
 
 /** Fast entry used by every element: rise, unblur, settle */
-const useEnter = (delay = 0, damping = 15) => {
+export const useEnter = (delay = 0, damping = 15) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = spring({ frame: frame - delay, fps, config: { damping, stiffness: 180 } });
@@ -153,7 +153,7 @@ const useEnter = (delay = 0, damping = 15) => {
 };
 
 /** Scene exit: quick whip up with blur in the last 5 frames */
-const Exit: React.FC<{ frames: number; children: React.ReactNode }> = ({ frames, children }) => {
+export const Exit: React.FC<{ frames: number; children: React.ReactNode }> = ({ frames, children }) => {
   const frame = useCurrentFrame();
   const e = interpolate(frame, [frames - 5, frames], [0, 1], {
     extrapolateLeft: "clamp",
@@ -168,7 +168,7 @@ const Exit: React.FC<{ frames: number; children: React.ReactNode }> = ({ frames,
   );
 };
 
-const center: React.CSSProperties = {
+export const center: React.CSSProperties = {
   justifyContent: "center",
   alignItems: "center",
   flexDirection: "column",
@@ -178,7 +178,7 @@ const center: React.CSSProperties = {
 
 /* -------------------------------- Scenes --------------------------- */
 
-const Hook: React.FC<{ s: HookScene; theme: Theme }> = ({ s, theme }) => {
+export const Hook: React.FC<{ s: HookScene; theme: Theme }> = ({ s, theme }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = themes[theme];
@@ -227,7 +227,7 @@ const Hook: React.FC<{ s: HookScene; theme: Theme }> = ({ s, theme }) => {
   );
 };
 
-const Statement: React.FC<{ s: StatementScene; theme: Theme }> = ({ s, theme }) => {
+export const Statement: React.FC<{ s: StatementScene; theme: Theme }> = ({ s, theme }) => {
   const t = themes[theme];
   const k = useEnter(0);
   const b = useEnter(8, 13);
@@ -366,7 +366,7 @@ const Price: React.FC<{ s: PriceScene; theme: Theme }> = ({ s, theme }) => {
   );
 };
 
-const Cta: React.FC<{ s: CtaScene; theme: Theme }> = ({ s, theme }) => {
+export const Cta: React.FC<{ s: CtaScene; theme: Theme }> = ({ s, theme }) => {
   const frame = useCurrentFrame();
   const t = themes[theme];
   const lead = useEnter(0);
@@ -524,7 +524,7 @@ const Tip: React.FC<{ s: TipScene; theme: Theme }> = ({ s, theme }) => {
   );
 };
 
-const Outro: React.FC<{ handle: string; website: string }> = ({ handle, website }) => {
+export const Outro: React.FC<{ handle: string; website: string }> = ({ handle, website }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const pop = spring({ frame: frame - 4, fps, config: { damping: 10 } });
