@@ -9,3 +9,8 @@ public/sfx/tick.mp3     Freesound 253168 "SFX UI Button Click" by suntemple     
 public/sfx/type.mp3     Freesound 378085 "mechanical key hard" by bigmonmulgrew   https://freesound.org/s/378085/
 public/sfx/notify.mp3   Freesound 760369 "Message Receive" by Froey_              https://freesound.org/s/760369/
 public/music/a1-upbeat-corporate.mp3  Freesound 561190 "Tropicorp Advertisement" by code_box https://freesound.org/s/561190/
+public/images/stock/marina-walk-skyline.jpg: "Marina walk skyline" by AnandKhatri, BY 2.0 (openverse) - https://www.flickr.com/photos/98673627@N02/12411049174
+public/images/stock/vishay-intertechnology-adds-industry-s-f.jpg: "Vishay Intertechnology Adds Industry’s First Ferrite Bead Impedance Calculator to Website" by Vishay Intertechnology, BY 2.0 (openverse) - https://www.flickr.com/photos/43093990@N05/28411418314
+
+A1NoWebsiteReelV2: voice-over (voice "Liam"), music bed and hook photo generated with ElevenLabs (free plan: check licence/attribution terms before paid ads).
+images/stock/marina-walk-skyline.jpg: "Marina walk skyline" by AnandKhatri, CC BY 2.0 (openverse) - https://www.flickr.com/photos/98673627@N02/12411049174 (not used in a reel yet)
