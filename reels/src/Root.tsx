@@ -1,3 +1,4 @@
+import { EidEtihadReel, eidDuration } from "./EidEtihadReel";
 import { UiKitDemo } from "./UiKitDemo";
 import React from "react";
 import { Composition } from "remotion";
@@ -127,6 +128,7 @@ export const Root: React.FC = () => (
       {...reel}
     />
     <Composition id="A1GbpReel" component={GbpReel} durationInFrames={gbpDuration} {...reel} />
+    <Composition id="AmeratEidEtihad" component={EidEtihadReel} durationInFrames={eidDuration} {...reel} />
       <Composition id="A1UiKitDemo" component={UiKitDemo} durationInFrames={120} {...reel} />
   </>
 );
