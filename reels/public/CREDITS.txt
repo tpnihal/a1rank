@@ -1,0 +1,11 @@
+All sounds below are Creative Commons 0 (public domain) from Freesound.org. No attribution required; listed for our records.
+public/sfx/logo.mp3     Freesound 715353 "Riser Hit sfx 062" by AudioPapkin      https://freesound.org/s/715353/
+public/sfx/impact.mp3   Freesound 222517 "Dramatic Hit" by qubodup                https://freesound.org/s/222517/
+public/sfx/riser.mp3    Freesound 685256 "Riser sound effect short" by syntheffects https://freesound.org/s/685256/
+public/sfx/whoosh.mp3   Freesound 683101 "quick woosh" by florianreichelt        https://freesound.org/s/683101/
+public/sfx/swoosh.mp3   Freesound 169867 "swoosh" by Halgrimm                     https://freesound.org/s/169867/
+public/sfx/pop.mp3      Freesound 698818 "bubble pops synth singular" by Funky_Audio https://freesound.org/s/698818/
+public/sfx/tick.mp3     Freesound 253168 "SFX UI Button Click" by suntemple       https://freesound.org/s/253168/
+public/sfx/type.mp3     Freesound 378085 "mechanical key hard" by bigmonmulgrew   https://freesound.org/s/378085/
+public/sfx/notify.mp3   Freesound 760369 "Message Receive" by Froey_              https://freesound.org/s/760369/
+public/music/a1-upbeat-corporate.mp3  Freesound 561190 "Tropicorp Advertisement" by code_box https://freesound.org/s/561190/
