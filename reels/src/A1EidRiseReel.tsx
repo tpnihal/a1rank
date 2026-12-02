@@ -19,11 +19,11 @@ import { OutroScene, Sfx, clamp } from "./A1EidWhiteReel";
 const C = { morph: 0, oil: 150, flag: 246, metro: 360, burj: 432, mars: 504, museum: 576, fire: 648, outro: 777, end: 888 };
 export const a1EidRiseDuration = C.end;
 
-const GRAD = "linear-gradient(135deg, #EF5245 0%, #EC2563 100%)";
-const shadow = "0 4px 30px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.5)";
+export const GRAD = "linear-gradient(135deg, #EF5245 0%, #EC2563 100%)";
+export const shadow = "0 4px 30px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.5)";
 
 /* one clip with a punch-in at the start and a flash on entry */
-const Clip: React.FC<{ src: string; from: number; dur: number; rate?: number; zoom?: [number, number]; flash?: boolean }> = ({
+export const Clip: React.FC<{ src: string; from: number; dur: number; rate?: number; zoom?: [number, number]; flash?: boolean }> = ({
   src,
   from,
   dur,
@@ -49,14 +49,14 @@ const Clip: React.FC<{ src: string; from: number; dur: number; rate?: number; zo
   );
 };
 
-const Up: React.FC<{ at: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ at, children, style }) => {
+export const Up: React.FC<{ at: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ at, children, style }) => {
   const f = useCurrentFrame();
   const p = interpolate(f - at, [0, 8], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   return <div style={{ opacity: p, transform: `translateY(${(1 - p) * 36}px)`, filter: `blur(${(1 - p) * 8}px)`, ...style }}>{children}</div>;
 };
 
 /* big year at the top, fact at the bottom */
-const Beat: React.FC<{ year: string; small: string; big: string; sub?: string; yearAt?: number }> = ({ year, small, big, sub, yearAt = 0 }) => {
+export const Beat: React.FC<{ year: string; small: string; big: string; sub?: string; yearAt?: number }> = ({ year, small, big, sub, yearAt = 0 }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const y = spring({ frame: f - yearAt, fps, config: { damping: 11, mass: 0.5 } });
@@ -82,13 +82,13 @@ const Beat: React.FC<{ year: string; small: string; big: string; sub?: string; y
   );
 };
 
-const HookText: React.FC = () => {
+export const HookText: React.FC<{ swapAt?: number }> = ({ swapAt = 92 }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const a = spring({ frame: f - 2, fps, config: { damping: 11, mass: 0.6 } });
   const b = spring({ frame: f - 10, fps, config: { damping: 11, mass: 0.6 } });
   const arrow = interpolate(f, [6, 14], [0, 1], clamp);
-  const swap = interpolate(f, [92, 100], [0, 1], clamp);
+  const swap = interpolate(f, [swapAt, swapAt + 8], [0, 1], clamp);
   return (
     <AbsoluteFill style={{ alignItems: "center" }}>
       <div style={{ position: "absolute", top: 260, display: "flex", alignItems: "center", gap: 24, fontFamily: "Anton", fontSize: 170, color: "#fff", textShadow: shadow }}>
@@ -110,7 +110,7 @@ const HookText: React.FC = () => {
   );
 };
 
-const FinalText: React.FC = () => {
+export const FinalText: React.FC = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const l = spring({ frame: f - 30, fps, config: { damping: 14, mass: 0.7 } });
@@ -130,7 +130,7 @@ const FinalText: React.FC = () => {
   );
 };
 
-const S: React.FC<{ a: number; b: number; children: React.ReactNode }> = ({ a, b, children }) => (
+export const S: React.FC<{ a: number; b: number; children: React.ReactNode }> = ({ a, b, children }) => (
   <Sequence from={a} durationInFrames={b - a}>
     {children}
   </Sequence>
