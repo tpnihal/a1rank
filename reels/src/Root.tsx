@@ -1,6 +1,7 @@
 import { EidEtihadReel, eidDuration } from "./EidEtihadReel";
 import { A1EidEtihadReel, a1EidDuration } from "./A1EidEtihadReel";
 import { A1EidWhiteReel, a1EidWhiteDuration } from "./A1EidWhiteReel";
+import { A1EidFactsReel, a1EidFactsDuration } from "./A1EidFactsReel";
 import { UiKitDemo } from "./UiKitDemo";
 import React from "react";
 import { Composition } from "remotion";
@@ -130,6 +131,7 @@ export const Root: React.FC = () => (
       {...reel}
     />
     <Composition id="A1GbpReel" component={GbpReel} durationInFrames={gbpDuration} {...reel} />
+    <Composition id="A1EidFacts" component={A1EidFactsReel} durationInFrames={a1EidFactsDuration} {...reel} />
     <Composition id="A1EidWhite" component={A1EidWhiteReel} durationInFrames={a1EidWhiteDuration} {...reel} />
     <Composition id="A1EidEtihad" component={A1EidEtihadReel} durationInFrames={a1EidDuration} {...reel} />
     <Composition id="AmeratEidEtihad" component={EidEtihadReel} durationInFrames={eidDuration} {...reel} />

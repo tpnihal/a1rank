@@ -22,12 +22,12 @@ import {
 const B = { palm: 0, dallah: 80, falcon: 119, camel: 158, dhow: 198, logo: 246, burj: 360, flag: 416, greet: 472, a1: 623, services: 699, outro: 777, end: 888 };
 export const a1EidWhiteDuration = B.end;
 
-const CORAL = "#F04651";
-const PINK = "#EC2563";
-const INK = "#0B0B0D";
-const PAPER = "#FCFAFA";
-const RED = "#EF3340";
-const GREEN = "#00843D";
+export const CORAL = "#F04651";
+export const PINK = "#EC2563";
+export const INK = "#0B0B0D";
+export const PAPER = "#FCFAFA";
+export const RED = "#EF3340";
+export const GREEN = "#00843D";
 
 const loadFont = (family: string, file: string, weight: string, style = "normal") => {
   if (typeof document === "undefined") return;
@@ -40,16 +40,16 @@ loadFont("Outfit", "fonts/Outfit-latin.woff2", "100 900");
 loadFont("Kufi", "fonts/NotoKufiArabic.woff2", "100 900");
 loadFont("Cormorant", "fonts/Cormorant-italic-latin.woff2", "500", "italic");
 
-const grad: React.CSSProperties = {
+export const grad: React.CSSProperties = {
   background: `linear-gradient(135deg, #EF5245 0%, ${PINK} 100%)`,
   WebkitBackgroundClip: "text",
   backgroundClip: "text",
   color: "transparent",
 };
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-type SfxName = "impact" | "logo" | "notify" | "pop" | "riser" | "swoosh" | "tick" | "type" | "whoosh";
-const Sfx: React.FC<{ name: SfxName; at: number; volume?: number }> = ({ name, at, volume = 0.4 }) => (
+export type SfxName = "impact" | "logo" | "notify" | "pop" | "riser" | "swoosh" | "tick" | "type" | "whoosh";
+export const Sfx: React.FC<{ name: SfxName; at: number; volume?: number }> = ({ name, at, volume = 0.4 }) => (
   <Sequence from={at} durationInFrames={90} layout="none">
     <Audio src={staticFile(`sfx/${name}.mp3`)} volume={volume} />
   </Sequence>
@@ -59,7 +59,7 @@ const Sfx: React.FC<{ name: SfxName; at: number; volume?: number }> = ({ name, a
 type Part = { d: string; fill?: string; w?: number };
 const flagStripe = (y0: number, y1: number) =>
   `M80 ${y0} C110 ${y0 + 4} 130 ${y0 - 6} 162 ${y0 - 2} L162 ${y1 - 2} C130 ${y1 - 6} 110 ${y1 + 4} 80 ${y1} Z`;
-const SYMBOLS: Record<string, Part[]> = {
+export const SYMBOLS: Record<string, Part[]> = {
   palm: [
     { d: "M96 186 C98 150 97 120 100 90 L106 90 C104 120 106 150 109 186 Z", fill: "#8B5E3C" },
     { d: "M103 88 C80 70 55 72 33 92 C60 80 80 82 103 88 Z", fill: "#3E8E4E" },
@@ -110,6 +110,27 @@ const SYMBOLS: Record<string, Part[]> = {
     { d: "M100 186 L100 24 M90 186 L94 120 M110 186 L106 120" },
     { d: "M40 186 L160 186", w: 3 },
   ],
+  coin: [
+    { d: "M100 18 a82 82 0 1 0 0.1 0", fill: "#D8D8D2", w: 3 },
+    { d: "M100 30 a70 70 0 1 0 0.1 0" },
+    { d: "M80 150 L120 150 L116 134 C127 120 126 104 112 98 L112 88 L88 88 L88 98 C74 104 73 120 84 134 Z", fill: "#B9B9B2" },
+    { d: "M88 88 C88 74 112 74 112 88 Z", fill: "#C9C9C2" },
+    { d: "M115 104 C132 98 138 84 148 74 M84 104 C66 104 63 128 82 134", w: 2.4 },
+  ],
+  mars: [
+    { d: "M120 40 a62 62 0 1 0 0.1 0", fill: "#E27B4E", w: 2 },
+    { d: "M84 92 C96 86 110 96 122 90 M76 120 C92 128 112 116 132 124 M100 146 C110 150 120 146 128 150" , w: 1.4},
+    { d: "M30 150 L56 124 L70 138 L44 164 Z", fill: "#F2F2F2" },
+    { d: "M16 136 L36 156 M44 116 L64 136 M56 124 L84 100", w: 2 },
+    { d: "M36 100 a3 3 0 1 0 0.1 0 M170 30 a2 2 0 1 0 0.1 0 M24 40 a2.5 2.5 0 1 0 0.1 0", fill: INK },
+  ],
+  notes: [
+    { d: "M70 150 a16 12 -20 1 0 0.1 0", fill: INK },
+    { d: "M140 130 a16 12 -20 1 0 0.1 0", fill: INK },
+    { d: "M84 146 L84 52 L154 36 L154 126", w: 4 },
+    { d: "M84 72 L154 56", w: 8 },
+    { d: "M40 70 C30 90 30 110 40 130 M168 160 C180 150 186 136 184 120", w: 2 },
+  ],
   flag: [
     { d: "M50 188 L50 18", w: 5 },
     { d: "M52 30 C62 27 72 31 80 30 L80 110 C70 111 62 107 52 110 Z", fill: RED },
@@ -128,7 +149,7 @@ const CAPTIONS: Record<string, [string, string]> = {
   flag: ["Seven emirates,", "ONE NATION"],
 };
 
-const Drawing: React.FC<{ name: string; size?: number }> = ({ name, size = 720 }) => {
+export const Drawing: React.FC<{ name: string; size?: number }> = ({ name, size = 720 }) => {
   const f = useCurrentFrame();
   const parts = SYMBOLS[name];
   const draw = interpolate(f, [0, 16], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
@@ -157,14 +178,14 @@ const Drawing: React.FC<{ name: string; size?: number }> = ({ name, size = 720 }
 };
 
 /** fade + light flash between symbols */
-const Shot: React.FC<{ dur: number; children: React.ReactNode }> = ({ dur, children }) => {
+export const Shot: React.FC<{ dur: number; children: React.ReactNode }> = ({ dur, children }) => {
   const f = useCurrentFrame();
   const o = interpolate(f, [0, 3, dur - 5, dur], [0, 1, 1, 0], clamp);
   const s = interpolate(f, [0, dur], [0.96, 1.04]);
   return <AbsoluteFill style={{ opacity: o, transform: `scale(${s})` }}>{children}</AbsoluteFill>;
 };
 
-const Rise: React.FC<{ at: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ at, children, style }) => {
+export const Rise: React.FC<{ at: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ at, children, style }) => {
   const f = useCurrentFrame();
   const p = interpolate(f - at, [0, 8], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   return (
@@ -185,7 +206,7 @@ const SymbolScene: React.FC<{ dur: number; name: string }> = ({ dur, name }) => 
   );
 };
 
-const LogoScene: React.FC<{ dur: number }> = ({ dur }) => {
+export const LogoScene: React.FC<{ dur: number }> = ({ dur }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = spring({ frame: f, fps, config: { damping: 16, mass: 0.9 } });
@@ -204,7 +225,7 @@ const LogoScene: React.FC<{ dur: number }> = ({ dur }) => {
 };
 
 /* fireworks in flag colours */
-const Fireworks: React.FC<{ start?: number }> = ({ start = 0 }) => {
+export const Fireworks: React.FC<{ start?: number }> = ({ start = 0 }) => {
   const f = useCurrentFrame();
   const bursts = [
     { x: 540, y: 1180, at: 0, c: CORAL, r: 210 },
@@ -269,7 +290,7 @@ const GreetScene: React.FC<{ dur: number }> = ({ dur }) => {
   );
 };
 
-const A1Scene: React.FC<{ dur: number }> = ({ dur }) => {
+export const A1Scene: React.FC<{ dur: number }> = ({ dur }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = spring({ frame: f - 4, fps, config: { damping: 12, mass: 0.7 } });
@@ -289,9 +310,9 @@ const A1Scene: React.FC<{ dur: number }> = ({ dur }) => {
   );
 };
 
-const SERVICES = ["Websites", "SEO", "Social Media", "Meta & Google Ads", "AI Automation"];
-const SERVICE_AT = [10, 19, 28, 37, 46];
-const ServicesScene: React.FC<{ dur: number }> = ({ dur }) => {
+export const SERVICES = ["Websites", "SEO", "Social Media", "Meta & Google Ads", "AI Automation"];
+export const SERVICE_AT = [10, 19, 28, 37, 46];
+export const ServicesScene: React.FC<{ dur: number }> = ({ dur }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   return (
@@ -330,7 +351,7 @@ const ServicesScene: React.FC<{ dur: number }> = ({ dur }) => {
   );
 };
 
-const OutroScene: React.FC = () => {
+export const OutroScene: React.FC = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const dim = interpolate(f, [0, 8], [0, 1], clamp);

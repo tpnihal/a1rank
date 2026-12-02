@@ -6,6 +6,7 @@
 //   node scripts/images.mjs "dentist clinic" 3 --name=clinic   (custom file name)
 //
 // Sources, in order (each one is skipped quietly if it is blocked or has no key):
+//   pixabay   - pixabay.com/api, needs env PIXABAY_API_KEY (free). Pixabay licence: free commercial use. --type=illustration|vector|photo
 //   unsplash  - api.unsplash.com, needs env UNSPLASH_ACCESS_KEY (free). Unsplash licence: free commercial use.
 //   pexels    - api.pexels.com, needs env PEXELS_API_KEY (free). Pexels licence: free commercial use.
 //   openverse - api.openverse.org, no key (anonymous limit per day). CC0 / PDM / CC BY / CC BY-SA only.
@@ -43,6 +44,15 @@ const sources = {
     const j = await (await fetch(u, { headers: { ...UA, Authorization: key } })).json();
     return (j.photos ?? []).map((r) => ({ title: r.alt || query, url: r.src.large2x, licence: "Pexels License", creator: r.photographer, page: r.url }));
   },
+  async pixabay() {
+    // --type=illustration|vector|photo (default all). Pixabay Content License: free commercial use, no credit needed.
+    const key = process.env.PIXABAY_API_KEY;
+    if (!key) return [];
+    const type = flags.type ?? "all";
+    const u = `https://pixabay.com/api/?key=${key}&q=${encodeURIComponent(query)}&image_type=${type}&per_page=20&safesearch=true`;
+    const j = await (await fetch(u, { headers: UA })).json();
+    return (j.hits ?? []).map((r) => ({ title: r.tags, url: r.largeImageURL, licence: "Pixabay Content License", creator: r.user, page: r.pageURL }));
+  },
   async openverse() {
     const u = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(query)}&license=cc0,pdm,by,by-sa&page_size=10`;
     const res = await fetch(u, { headers: UA });
@@ -64,7 +74,7 @@ const sources = {
   },
 };
 
-const order = flags.source ? [flags.source] : ["unsplash", "pexels", "openverse", "commons"];
+const order = flags.source ? [flags.source] : ["pixabay", "unsplash", "pexels", "openverse", "commons"];
 const results = [];
 for (const name of order) {
   try {
