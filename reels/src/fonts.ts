@@ -19,3 +19,6 @@ const load = (family: string, file: string, weight: string) => {
 
 load(body, "fonts/Outfit-latin.woff2", "100 900");
 load(display, "fonts/Anton-latin.woff2", "400");
+
+export const mont = "Montserrat";
+load(mont, "fonts/Montserrat-latin.woff2", "100 900");

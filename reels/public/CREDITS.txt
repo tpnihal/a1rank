@@ -14,3 +14,6 @@ public/images/stock/vishay-intertechnology-adds-industry-s-f.jpg: "Vishay Intert
 
 A1NoWebsiteReelV2: voice-over (voice "Liam"), music bed and hook photo generated with ElevenLabs (free plan: check licence/attribution terms before paid ads).
 images/stock/marina-walk-skyline.jpg: "Marina walk skyline" by AnandKhatri, CC BY 2.0 (openverse) - https://www.flickr.com/photos/98673627@N02/12411049174 (not used in a reel yet)
+
+A1Ad799 (Dec 2026): music public/music/ad799-techhouse.mp3 = Freesound 666287 "techlife.wav" by ddabs, CC0  https://freesound.org/s/666287/
+Voice-over public/vo/ad799.mp3 = Kokoro TTS (Apache 2.0), voice af_heart, speed 1.3. Font Montserrat (SIL OFL).
