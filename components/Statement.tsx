@@ -8,10 +8,12 @@ const TEXT =
 const ACCENT = new Set(["found", "followed", "chosen"]);
 
 function Word({ word, range, progress, still }: { word: string; range: [number, number]; progress: MotionValue<number>; still: boolean }) {
-  const opacity = useTransform(progress, range, [0.22, 1]);
   const clean = word.replace(/[.,]/g, "");
+  const accent = ACCENT.has(clean);
+  // The dim state stays above 3:1 contrast on white (large text), so the copy is readable before it lights up.
+  const opacity = useTransform(progress, range, [accent ? 0.8 : 0.48, 1]);
   return (
-    <motion.span style={still ? undefined : { opacity }} className={ACCENT.has(clean) ? "text-a1-pink" : undefined}>
+    <motion.span style={still ? undefined : { opacity }} className={accent ? "text-a1-pink" : undefined}>
       {word}{" "}
     </motion.span>
   );
