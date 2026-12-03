@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
-import { InstagramIcon } from "../Icons";
+import { SocialLinks } from "../SocialLinks";
 import { Logo } from "../Logo";
 
 const link = "transition-colors hover:text-white";
@@ -14,15 +14,7 @@ export function ArFooter() {
             <Logo />
           </Link>
           <p className="mt-5 max-w-[24rem] leading-loose">تسويق رقمي ومواقع وأتمتة بالذكاء الاصطناعي للعلامات التي تريد أن تنمو بذكاء وتتصدّر النتائج.</p>
-          <a
-            href={SITE.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`A1 Rank على إنستغرام (${SITE.instagram})`}
-            className="mt-6 grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white transition hover:border-transparent hover:bg-a1-gradient"
-          >
-            <InstagramIcon className="h-[1.1rem] w-[1.1rem]" />
-          </a>
+          <SocialLinks on="على" />
         </div>
         <nav aria-label="روابط التذييل">
           <p className="text-[0.82rem] font-bold text-a1-stone">الصفحات</p>

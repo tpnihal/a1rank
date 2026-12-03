@@ -2,13 +2,12 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { ArrowRight } from "./Icons";
 import { LogoMark } from "./Logo";
 
 const StaticMark = () => (
-  <div className="pointer-events-none absolute inset-x-0 top-28 flex justify-center lg:inset-y-0 lg:left-auto lg:right-[8%] lg:top-0 lg:items-center" aria-hidden>
+  <div className="hero-mark-intro pointer-events-none absolute inset-x-0 top-28 flex justify-center lg:inset-y-0 lg:left-auto lg:right-[8%] lg:top-0 lg:items-center" aria-hidden>
     <LogoMark className="h-52 w-auto animate-floaty drop-shadow-[0_30px_60px_rgba(236,37,99,0.45)] lg:h-[24rem]" />
   </div>
 );
@@ -30,19 +29,15 @@ function HeroVisual() {
       (nav.deviceMemory ?? 8) >= 4 &&
       !nav.connection?.saveData;
     if (!capable) return;
-    let idle = 0;
-    let usedIdle = false;
+    // WebGL start-up blocks the main thread, so it waits for the visitor's first movement:
+    // the page load itself stays light, and the scene swaps in as soon as someone is really there.
+    const events = ["pointermove", "pointerdown", "keydown", "wheel", "touchstart"] as const;
     const start = () => {
-      usedIdle = typeof window.requestIdleCallback === "function";
-      idle = usedIdle ? window.requestIdleCallback(() => setReady(true), { timeout: 2500 }) : window.setTimeout(() => setReady(true), 600);
+      events.forEach((e) => window.removeEventListener(e, start));
+      setReady(true);
     };
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
-    return () => {
-      window.removeEventListener("load", start);
-      if (usedIdle) window.cancelIdleCallback(idle);
-      else window.clearTimeout(idle);
-    };
+    events.forEach((e) => window.addEventListener(e, start, { passive: true, once: true }));
+    return () => events.forEach((e) => window.removeEventListener(e, start));
   }, []);
 
   return ready ? <HeroScene fallback={<StaticMark />} /> : <StaticMark />;
@@ -55,17 +50,9 @@ const FACTS = [
 ];
 
 export function Hero() {
-  const reduce = useReducedMotion();
-  const line = (i: number) => ({
-    initial: reduce ? false : ({ y: "110%" } as const),
-    animate: { y: 0 },
-    transition: { duration: 0.9, delay: 0.15 + i * 0.12, ease: [0.2, 0.7, 0.2, 1] as const },
-  });
-  const fade = (delay: number) => ({
-    initial: reduce ? false : ({ opacity: 0, y: 18 } as const),
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.7, delay, ease: "easeOut" as const },
-  });
+  // Entrance motion is plain CSS (see globals.css), so the copy paints without waiting for JavaScript.
+  const line = (i: number) => ({ style: { animationDelay: `${0.1 + i * 0.12}s` } });
+  const fade = (delay: number) => ({ style: { animationDelay: `${delay}s` } });
 
   return (
     <section className="grain relative isolate overflow-hidden bg-a1-ink">
@@ -76,49 +63,49 @@ export function Hero() {
 
       <HeroVisual />
 
-      <div className="wrap relative z-10 flex min-h-[100svh] flex-col justify-end pb-10 pt-[23rem] lg:min-h-[max(100svh,46rem)] lg:justify-center lg:pb-36 lg:pt-36">
+      <div className="hero-rise wrap relative z-10 flex min-h-[100svh] flex-col justify-start pb-10 pt-28 [--hero-rise:16rem] lg:min-h-[max(100svh,46rem)] lg:justify-center lg:pb-36 lg:pt-36">
         <div className="max-w-[44rem]">
-          <motion.p {...fade(0.05)} className="pill eyebrow !text-[0.62rem] text-a1-ash sm:!text-[0.72rem]">
+          <p {...fade(0.05)} className="hero-fade pill eyebrow !text-[0.62rem] text-a1-ash sm:!text-[0.72rem]">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-a1-coral" />
             Digital marketing agency · Dubai, UAE
-          </motion.p>
+          </p>
 
           <h1 className="mt-6 text-[clamp(2.9rem,7.4vw,6.4rem)] font-extrabold leading-[0.95] sm:whitespace-nowrap">
             <span className="block overflow-hidden pb-[0.08em]">
-              <motion.span {...line(0)} className="block">
+              <span {...line(0)} className="hero-line block">
                 Grow smarter.
-              </motion.span>
+              </span>
             </span>
             <span className="block overflow-hidden pb-[0.12em]">
-              <motion.span {...line(1)} className="grad-text block">
+              <span {...line(1)} className="hero-line grad-text block">
                 Rank higher.
-              </motion.span>
+              </span>
             </span>
           </h1>
 
-          <motion.p {...fade(0.55)} className="mt-6 max-w-[34rem] text-[1.06rem] text-a1-ash md:text-[1.18rem]">
+          <p {...fade(0.45)} className="hero-fade mt-6 max-w-[34rem] text-[1.06rem] text-a1-ash md:text-[1.18rem]">
             Websites, social media, SEO, paid ads, creative production and AI automation. One Dubai team, measured by the
             leads and sales your business gets.
-          </motion.p>
+          </p>
 
-          <motion.div {...fade(0.7)} className="mt-9 flex flex-wrap gap-3">
+          <div {...fade(0.55)} className="hero-fade mt-9 flex flex-wrap gap-3">
             <Link href="/website-audit" className="btn-primary">
               Run a Free Website Audit <ArrowRight />
             </Link>
             <Link href="/#works" className="btn-ghost">
               View Our Works
             </Link>
-          </motion.div>
+          </div>
         </div>
 
-        <motion.dl {...fade(0.9)} className="mt-14 grid max-w-[46rem] grid-cols-1 gap-x-8 gap-y-4 border-t border-white/10 pt-6 sm:grid-cols-3 lg:mt-20">
+        <dl {...fade(0.7)} className="hero-fade mt-14 grid max-w-[46rem] grid-cols-1 gap-x-8 gap-y-4 border-t border-white/10 pt-6 sm:grid-cols-3 lg:mt-20">
           {FACTS.map((f) => (
             <div key={f.v} className="flex items-baseline gap-3 sm:block">
               <dt className="font-display text-3xl font-extrabold tabular-nums text-white md:text-4xl">{f.k}</dt>
               <dd className="text-[0.86rem] text-a1-ash sm:mt-1">{f.v}</dd>
             </div>
           ))}
-        </motion.dl>
+        </dl>
       </div>
 
       <div className="pointer-events-none absolute bottom-6 right-6 z-10 hidden items-center gap-3 lg:flex" aria-hidden>

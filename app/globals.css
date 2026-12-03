@@ -114,7 +114,7 @@
   }
   .text-outline {
     color: transparent;
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.28);
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.42);
   }
   .mask-fade-x {
     mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
@@ -221,4 +221,74 @@ html[dir="rtl"] .keep-ls,
 html[dir="rtl"] .keep-ls * {
   letter-spacing: 0.06em !important;
   font-family: var(--font-display), system-ui, sans-serif;
+}
+
+/* Mobile hero intro: the big mark shows first, then shrinks away while the copy rises into its place.
+   Transform and opacity only, so there is no layout shift. Desktop keeps the mark. */
+@media (max-width: 1023.98px) {
+  .hero-mark-intro {
+    transform-origin: 50% 35%;
+    animation: hero-mark-out 0.6s cubic-bezier(0.6, 0, 0.3, 1) 0.9s both;
+  }
+  .hero-rise {
+    animation: hero-rise 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) 0.9s both;
+  }
+}
+@keyframes hero-mark-out {
+  to {
+    opacity: 0;
+    transform: translateY(-1.5rem) scale(0.3);
+    visibility: hidden;
+  }
+}
+@keyframes hero-rise {
+  from {
+    transform: translateY(var(--hero-rise, 15rem));
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 1023.98px) {
+  .hero-mark-intro {
+    animation: none !important;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .hero-rise {
+    animation: none !important;
+  }
+}
+
+/* Hero entrance: CSS only, so it starts with the first paint instead of after hydration. */
+.hero-line {
+  animation: hero-line 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hero-fade {
+  animation: hero-fade 0.7s ease-out both;
+}
+@keyframes hero-line {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* Scroll reveal (components/Reveal.tsx): one small observer flips .is-in, CSS does the motion. */
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-y, 28px));
+  transition: opacity 0.7s cubic-bezier(0.21, 0.6, 0.35, 1), transform 0.7s cubic-bezier(0.21, 0.6, 0.35, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }

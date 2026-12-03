@@ -14,6 +14,18 @@ export const SITE = {
   googleReviewUrl: "https://g.page/r/CR5se6aOjFZxEBM/review",
 } as const;
 
+// Footer social icons. Replace each "#" with the real profile link when the page is ready.
+export const SOCIALS = [
+  { key: "instagram", label: "Instagram", href: SITE.instagramUrl },
+  { key: "facebook", label: "Facebook", href: "#" },
+  { key: "linkedin", label: "LinkedIn", href: "#" },
+  { key: "youtube", label: "YouTube", href: "#" },
+  { key: "tiktok", label: "TikTok", href: "#" },
+  { key: "x", label: "X", href: "#" },
+  { key: "pinterest", label: "Pinterest", href: "#" },
+  { key: "whatsapp", label: "WhatsApp", href: SITE.whatsappUrl },
+] as const;
+
 export const NAV = [
   { label: "Services", href: "/services" },
   { label: "About Us", href: "/about" },
