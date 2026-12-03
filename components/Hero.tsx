@@ -8,7 +8,7 @@ import { ArrowRight } from "./Icons";
 import { LogoMark } from "./Logo";
 
 const StaticMark = () => (
-  <div className="pointer-events-none absolute inset-x-0 top-28 flex justify-center lg:inset-y-0 lg:left-auto lg:right-[8%] lg:top-0 lg:items-center" aria-hidden>
+  <div className="hero-mark-intro pointer-events-none absolute inset-x-0 top-28 flex justify-center lg:inset-y-0 lg:left-auto lg:right-[8%] lg:top-0 lg:items-center" aria-hidden>
     <LogoMark className="h-52 w-auto animate-floaty drop-shadow-[0_30px_60px_rgba(236,37,99,0.45)] lg:h-[24rem]" />
   </div>
 );
@@ -76,7 +76,7 @@ export function Hero() {
 
       <HeroVisual />
 
-      <div className="wrap relative z-10 flex min-h-[100svh] flex-col justify-end pb-10 pt-[23rem] lg:min-h-[max(100svh,46rem)] lg:justify-center lg:pb-36 lg:pt-36">
+      <div className="hero-rise wrap relative z-10 flex min-h-[100svh] flex-col justify-start pb-10 pt-28 [--hero-rise:16rem] lg:min-h-[max(100svh,46rem)] lg:justify-center lg:pb-36 lg:pt-36">
         <div className="max-w-[44rem]">
           <motion.p {...fade(0.05)} className="pill eyebrow !text-[0.62rem] text-a1-ash sm:!text-[0.72rem]">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-a1-coral" />

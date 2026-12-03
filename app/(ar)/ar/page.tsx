@@ -40,10 +40,10 @@ export default function ArabicHome() {
       <section className="grain relative isolate overflow-hidden bg-a1-ink">
         <div className="grid-lines absolute inset-0 [mask-image:radial-gradient(ellipse_at_30%_40%,#000_10%,transparent_70%)]" aria-hidden />
         <div className="absolute -left-40 -top-40 h-[46rem] w-[46rem] rounded-full bg-[radial-gradient(circle,rgba(236,37,99,0.34),rgba(239,82,69,0.1)_45%,transparent_70%)]" aria-hidden />
-        <div className="pointer-events-none absolute inset-x-0 top-28 flex justify-center lg:inset-y-0 lg:right-auto lg:left-[8%] lg:top-0 lg:items-center lg:justify-start" aria-hidden>
+        <div className="hero-mark-intro pointer-events-none absolute inset-x-0 top-28 flex justify-center lg:inset-y-0 lg:right-auto lg:left-[8%] lg:top-0 lg:items-center lg:justify-start" aria-hidden>
           <LogoMark className="h-48 w-auto animate-floaty drop-shadow-[0_30px_60px_rgba(236,37,99,0.45)] lg:h-[24rem]" />
         </div>
-        <div className="wrap relative z-10 flex min-h-[100svh] flex-col justify-end pb-12 pt-[21rem] lg:min-h-[max(100svh,44rem)] lg:justify-center lg:pb-28 lg:pt-36">
+        <div className="hero-rise wrap relative z-10 flex min-h-[100svh] flex-col justify-start pb-12 pt-28 [--hero-rise:14rem] lg:min-h-[max(100svh,44rem)] lg:justify-center lg:pb-28 lg:pt-36">
           <div className="max-w-[44rem]">
             <p className="pill text-[0.85rem] font-semibold text-a1-ash">
               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-a1-coral" />
