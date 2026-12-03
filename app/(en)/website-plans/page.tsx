@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LandingLinks } from "@/components/LandingLinks";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq, faqJsonLd } from "@/components/Faq";
 import { JsonLd, breadcrumbJsonLd } from "@/components/JsonLd";
@@ -121,6 +122,8 @@ export default function WebsitePlansPage() {
           </Reveal>
         </div>
       </section>
+
+      <LandingLinks kind="location" eyebrow="Across the UAE" heading="Web design for your emirate." />
 
       <CtaBand
         title="Not sure which plan fits?"

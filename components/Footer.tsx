@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LANDINGS } from "@/lib/landing-pages";
 import { INDUSTRIES, SITE } from "@/lib/site";
 import { StarIcon } from "./Icons";
 import { SocialLinks } from "./SocialLinks";
@@ -25,7 +26,15 @@ const SERVICE_LINKS = [
   { label: "All Services", href: "/services" },
 ];
 
-const EMIRATES = ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah", "Fujairah", "Umm Al Quwain"];
+const EMIRATES: { name: string; href?: string }[] = [
+  { name: "Dubai", href: "/web-design-dubai" },
+  { name: "Abu Dhabi", href: "/web-design-abu-dhabi" },
+  { name: "Sharjah", href: "/web-design-sharjah" },
+  { name: "Ajman", href: "/web-design-ajman" },
+  { name: "Ras Al Khaimah", href: "/web-design-ras-al-khaimah" },
+  { name: "Fujairah" },
+  { name: "Umm Al Quwain" },
+];
 
 function Column({ heading, children }: { heading: string; children: React.ReactNode }) {
   return (
@@ -114,6 +123,19 @@ export function Footer() {
         </nav>
       </div>
 
+      <nav aria-label="Popular services" className="wrap pb-10">
+        <p className="eyebrow !text-[0.68rem] text-a1-stone">Popular services in the UAE</p>
+        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2.5 text-[0.9rem]">
+          {LANDINGS.map((l) => (
+            <li key={l.slug}>
+              <Link href={`/${l.slug}`} className={link}>
+                {l.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       <div className="wrap">
         <details className="group rounded-[1.75rem] border border-white/15 bg-white/[0.03]">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 font-bold text-white [&::-webkit-details-marker]:hidden">
@@ -126,8 +148,14 @@ export function Footer() {
             <p className="max-w-[40rem] text-[0.92rem]">We are based in Dubai and work with businesses across the UAE, on site where it helps and online everywhere else.</p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {EMIRATES.map((e) => (
-                <li key={e} className="rounded-full border border-white/12 px-3.5 py-1.5 text-[0.84rem] font-semibold">
-                  {e}
+                <li key={e.name}>
+                  {e.href ? (
+                    <Link href={e.href} className="block rounded-full border border-white/12 px-3.5 py-1.5 text-[0.84rem] font-semibold transition-colors hover:border-white/40 hover:text-white">
+                      {e.name}
+                    </Link>
+                  ) : (
+                    <span className="block rounded-full border border-white/12 px-3.5 py-1.5 text-[0.84rem] font-semibold">{e.name}</span>
+                  )}
                 </li>
               ))}
             </ul>

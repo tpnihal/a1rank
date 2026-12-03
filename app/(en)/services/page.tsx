@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageAlternates } from "@/lib/i18n";
 import Link from "next/link";
+import { LandingLinks } from "@/components/LandingLinks";
 import { CtaBand } from "@/components/CtaBand";
 import { ArrowUpRight, Check } from "@/components/Icons";
 import { JsonLd, breadcrumbJsonLd } from "@/components/JsonLd";
@@ -167,6 +168,8 @@ export default function ServicesPage() {
 
       <Process />
       <Packages />
+      <LandingLinks eyebrow="Explore by service and city" heading="Find the service you are searching for." />
+
       <CtaBand title="Not sure which service you need?" text="Tell us your goal and we will recommend where to start, with no obligation." />
     </>
   );
