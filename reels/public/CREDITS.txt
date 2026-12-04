@@ -27,3 +27,4 @@ Smm999Reel (Dec 4 2026): music/smm999-chill-tech.mp3 = Freesound 756440 "chill t
 
 Kling AI (generated Dec 4 2026, own account): video/hook-website.mp4, video/hook-social.mp4, video/happy-website.mp4, video/happy-social.mp4, images/smm/*.jpg (sample content grid). AI-generated people, not real clients.
 Kling AI (generated Dec 4 2026, own account): video/b-night.mp4, video/b-studio.mp4, video/b-shop.mp4 (b-roll for A1Ad799V5). AI-generated, not real clients.
+Kling AI (Dec 4 2026): video/hook-slam.mp4 (A1Ad799V6 intro). AI-generated person.

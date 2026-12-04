@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate, random, spring, staticFile, useCurrentFrame } from "remotion";
 import { brand } from "./brand";
 import { mont } from "./fonts";
+import { SearchClimb } from "./SearchPage";
 // softened (low-passed) effects and music so they sit calmly under the voice-over (person, Dec 4)
 const Sfx: React.FC<{ name: string; at: number; volume?: number }> = ({ name, at, volume = 0.6 }) => (
   <Sequence from={at} layout="none">
@@ -564,7 +565,19 @@ const VideoBg: React.FC<{ src: string; from: number; to: number; startFrom?: num
   );
 };
 
-export const Ad799V3: React.FC<{ noMusic?: boolean; ctaVideo?: boolean; noVo?: boolean; skipS1?: boolean; broll?: boolean }> = ({ noMusic, ctaVideo, noVo, skipS1, broll }) => {
+const SeoBg: React.FC = () => {
+  const fr = useCurrentFrame();
+  const a = f(T.s4);
+  const b = f(T.s5);
+  if (fr < a || fr >= b) return null;
+  return (
+    <AbsoluteFill style={{ opacity: ip(fr - a, 0, 6) }}>
+      <Sequence from={a} durationInFrames={b - a} layout="none"><SearchClimb start={26} /></Sequence>
+    </AbsoluteFill>
+  );
+};
+
+export const Ad799V3: React.FC<{ noMusic?: boolean; ctaVideo?: boolean; noVo?: boolean; skipS1?: boolean; broll?: boolean; seoSearch?: boolean }> = ({ noMusic, ctaVideo, noVo, skipS1, broll, seoSearch }) => {
   const total = ad799V3Duration;
   return (
     <AbsoluteFill style={{ background: NAVY }}>
@@ -573,7 +586,7 @@ export const Ad799V3: React.FC<{ noMusic?: boolean; ctaVideo?: boolean; noVo?: b
         <>
           <VideoBg src="video/b-night.mp4" from={T.s2} to={T.s3} startFrom={36} dark={0.5} />
           <VideoBg src="video/b-studio.mp4" from={T.s3} to={T.s4} rate={0.84} dark={0.62} />
-          <VideoBg src="video/b-shop.mp4" from={T.s4} to={T.s5} dark={0.66} />
+          {seoSearch ? <SeoBg /> : <VideoBg src="video/b-shop.mp4" from={T.s4} to={T.s5} dark={0.66} />}
           <VideoBg src="video/b-studio.mp4" from={T.s6} to={T.s7} startFrom={48} dark={0.74} />
         </>
       ) : null}
