@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/CtaBand";
@@ -133,6 +134,48 @@ export default function LandingPage({ params }: Props) {
           </Reveal>
         </div>
       </section>
+
+      {/* Client work from this city or service */}
+      {l.showcase ? (
+        <section className="bg-a1-paper py-16 text-a1-ink md:py-24">
+          <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <Reveal>
+              <p className="eyebrow text-a1-pink">Our work in {l.city}</p>
+              <h2 className="section-title mt-4">{l.showcase.name}</h2>
+              <p className="mt-2 font-display text-[1.05rem] font-bold text-a1-stone">
+                {l.showcase.category} · {l.showcase.location}
+              </p>
+              <p className="mt-6 max-w-[38rem] text-[1.04rem] leading-relaxed text-a1-stone">{l.showcase.summary}</p>
+              <a href={l.showcase.url} target="_blank" rel="noopener" className="btn-ghost-dark mt-8">
+                Visit {l.showcase.display} <ArrowUpRight />
+              </a>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <div className="overflow-hidden rounded-[1.75rem] border border-black/10 bg-white shadow-[0_30px_80px_-40px_rgba(12,10,11,0.45)]">
+                <div className="flex items-center gap-2 border-b border-black/10 bg-a1-paper px-5 py-3.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-a1-coral" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-black/15" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-black/15" />
+                  <span className="ml-3 flex-1 truncate rounded-full bg-white px-4 py-1.5 font-mono text-[0.72rem] text-a1-stone">{l.showcase.display}</span>
+                </div>
+                {l.showcase.image ? (
+                  <Image src={l.showcase.image} alt={`${l.showcase.name} website designed by A1 Rank`} width={1200} height={596} sizes="(min-width: 1024px) 44vw, 100vw" className="w-full border-b border-black/10" />
+                ) : null}
+                <ul className="divide-y divide-black/10 px-6 md:px-8">
+                  {l.showcase.points.map((pt) => (
+                    <li key={pt} className="flex items-start gap-3.5 py-4 text-[0.98rem] font-semibold">
+                      <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-a1-gradient text-white">
+                        <Check className="h-3 w-3" />
+                      </span>
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      ) : null}
 
       {/* What's included */}
       <section className="grain relative overflow-hidden bg-a1-ink py-16 md:py-24">

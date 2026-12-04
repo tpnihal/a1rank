@@ -37,6 +37,18 @@ export type Landing = {
   faqs: { q: string; a: string }[];
   related: string[];
   industries: string[];
+  /** A real client site from this city or service. Describe only what is visible on the site. */
+  showcase?: {
+    name: string;
+    category: string;
+    location: string;
+    display: string;
+    url: string;
+    summary: string;
+    points: string[];
+    /** Optional desktop screenshot under /public. The card renders a branded panel without it. */
+    image?: string;
+  };
 };
 
 export const LANDINGS: Landing[] = [
@@ -830,6 +842,23 @@ export const LANDINGS: Landing[] = [
     ],
     related: ["web-design-dubai", "seo-company-dubai", "social-media-marketing-dubai", "web-design-ajman"],
     industries: ["hospitality-tourism", "real-estate", "construction-contracting"],
+    showcase: {
+      name: "Amerat Centre",
+      category: "Typing and documents clearing centre",
+      location: "Al Nakheel, Ras Al Khaimah",
+      display: "ameratcenter.com",
+      url: "https://ameratcenter.com/",
+      summary:
+        "Amerat Centre is a typing and documents clearing centre in Al Nakheel. We designed and developed its website and set up the SEO, so people searching for visa, Emirates ID and Tasheel services in Ras Al Khaimah can find the centre and send a request in a few taps.",
+      points: [
+        "Twelve service sections, from family visas and Emirates ID to company formation",
+        "Request form that sends the customer's details straight to WhatsApp",
+        "Click-to-call and WhatsApp buttons on every screen",
+        "Google Maps with directions to the walk-in office",
+        "Page titles and descriptions written for Ras Al Khaimah searches",
+        "Built on WordPress so the centre can update it",
+      ],
+    },
   },
 ];
 
