@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { ARTICLES } from "@/lib/blog";
+import { LANDINGS } from "@/lib/landing-pages";
 import { BLOG_CATEGORIES, INDUSTRIES, SITE } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -23,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/website-plans", 0.9),
     page("/web-apps", 0.9),
     page("/website-audit", 0.9),
+    ...LANDINGS.map((l) => page(`/${l.slug}`, 0.85)),
     page("/works", 0.8),
     page("/industries", 0.8),
     page("/about", 0.7),
