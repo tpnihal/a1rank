@@ -13,10 +13,13 @@ export type Project = {
   /** Leave out while a site is offline: the card then renders without a link. */
   url?: string;
   summary: string;
-  desktop: string;
+  /** Desktop screenshot. Leave out until one is available: the card then shows a branded placeholder. */
+  desktop?: string;
   mobile?: string;
   /** Optional brand posters (portrait). Used when there is no mobile screenshot. First shows by default, second on hover. */
   visuals?: { src: string; alt: string }[];
+  /** What else A1 Rank does for this client, shown as small tags. */
+  also?: string[];
   /** Shown only in the Our Works page when the homepage already features it elsewhere. */
   homeElsewhere?: boolean;
 };
@@ -24,6 +27,128 @@ export type Project = {
 const P = "/images/works/portfolio";
 
 export const PROJECTS: Project[] = [
+  {
+    slug: "seven-lines-luxury-cars",
+    name: "7 Lines Luxury Cars",
+    category: "Car Rentals",
+    display: "7linesluxurycars.com",
+    url: "https://7linesluxurycars.com",
+    summary: "Website for a luxury car rental business in the UAE.",
+  },
+  {
+    slug: "zamzam-chinese-car-parts",
+    name: "Zamzam Chinese Car Parts",
+    category: "Auto parts",
+    display: "zamzamchinesecarparts.com",
+    url: "https://zamzamchinesecarparts.com",
+    summary: "Website for a Chinese car spare parts supplier.",
+  },
+  {
+    slug: "zamzam-auto-parts",
+    name: "Zamzam Auto Parts",
+    category: "Auto parts",
+    display: "zamzamautoparts.com",
+    url: "https://zamzamautoparts.com",
+    summary: "Website for an auto parts supplier.",
+  },
+  {
+    slug: "jabal-al-mubarak",
+    name: "Jabal Al Mubarak",
+    category: "Landing pages",
+    display: "jabalalmubarak.com",
+    url: "https://jabalalmubarak.com",
+    summary: "Landing page built to present the business and bring in enquiries.",
+  },
+  {
+    slug: "hvac-cooling",
+    name: "HVAC Cooling",
+    category: "Landing pages",
+    display: "hvaaccooling.ae",
+    url: "https://hvaaccooling.ae",
+    summary: "Landing page for an air conditioning and cooling business.",
+  },
+  {
+    slug: "express-tamp",
+    name: "Express Tamp",
+    category: "Landing pages",
+    display: "expresstamp.com",
+    url: "https://expresstamp.com",
+    summary: "Landing page built to present the service and bring in enquiries.",
+  },
+  {
+    slug: "r4m-printing",
+    name: "R4M Printing",
+    category: "Printing",
+    display: "r4mprinting.com",
+    url: "https://r4mprinting.com",
+    summary: "Website for a printing business.",
+  },
+  {
+    slug: "shifa-al-jazeera",
+    name: "Shifa Al Jazeera",
+    category: "Healthcare",
+    display: "shifaaljazeerauae.com",
+    url: "https://shifaaljazeerauae.com",
+    summary: "Website for a healthcare business in the UAE.",
+  },
+  {
+    slug: "pumex",
+    name: "Pumex",
+    category: "Corporate & trading",
+    display: "pumex.com",
+    url: "https://pumex.com",
+    summary: "Corporate website.",
+  },
+  {
+    slug: "sourcing-captain",
+    name: "Sourcing Captain",
+    category: "Corporate & trading",
+    display: "sourcingcaptain.com",
+    url: "https://sourcingcaptain.com",
+    summary: "Corporate website for a sourcing business.",
+  },
+  {
+    slug: "focus-global",
+    name: "Focus Global",
+    category: "Corporate & trading",
+    display: "focusglobal.ae",
+    url: "https://focusglobal.ae",
+    summary: "Corporate website for a UAE company.",
+  },
+  {
+    slug: "leen-gold",
+    name: "Leen Gold",
+    category: "Gold & jewellery",
+    display: "leengold.com",
+    url: "https://leengold.com",
+    summary: "Website for a gold business.",
+  },
+  {
+    slug: "precise-gold-lab",
+    name: "Precise Gold Lab",
+    category: "Gold & jewellery",
+    display: "precisegoldlab.com",
+    url: "https://precisegoldlab.com",
+    summary: "Website for a gold testing laboratory. A1 Rank also manages their social media.",
+    also: ["Social media"],
+  },
+  {
+    slug: "rakiz-capitals",
+    name: "Rakiz Capitals",
+    category: "Finance & forex",
+    display: "rakizcapitals.com",
+    url: "https://rakizcapitals.com",
+    summary: "Website for a forex broker. A1 Rank also manages their social media.",
+    also: ["Social media"],
+  },
+  {
+    slug: "vgames",
+    name: "VGames",
+    category: "Gaming",
+    display: "vgames.win",
+    summary: "The site is currently offline. A1 Rank also manages their social media.",
+    also: ["Social media"],
+  },
   {
     slug: "souq-online-store",
     name: "Souq Online Store",

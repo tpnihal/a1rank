@@ -11,7 +11,7 @@ export function ClientPortfolio({ onlyNew = false, id = "client-websites" }: { o
           <h2 className="mt-3 text-[clamp(1.9rem,4vw,3rem)] font-extrabold">
             Websites we have <span className="grad-text">built and launched.</span>
           </h2>
-          <p className="mt-4 text-a1-ash">Real client projects across auto parts, healthcare technology, ecommerce and more. Tap one to visit the live site.</p>
+          <p className="mt-4 text-a1-ash">Real client projects across car rentals, auto parts, landing pages, printing, healthcare, gold, finance and more. Tap one to visit the live site.</p>
         </Reveal>
         <PortfolioGrid onlyNew={onlyNew} />
       </div>
