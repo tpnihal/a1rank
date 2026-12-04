@@ -22,8 +22,8 @@ const WHITE = "#FAFAF7";
 const GREEN = "#25D366";
 
 // voice-over timings (seconds), from out/smm/timing.json
-const V = { hook: 0.08, still: 1.15, plan: 2.66, notJust: 3.4, we: 4.53, reels: 5.72, car: 6.36, sto: 7.16, posts: 7.95, designed: 8.73, written: 9.38, managed: 9.9, forYou: 10.3, price: 10.94, aed: 12.45, month: 13.75, cta: 14.76 };
-const T = { a: 0, b: 2.58, c: 4.45, d: 8.66, e: 10.88, g: 14.68, end: 19 };
+const V = { hook: 0.08, still: 1.15, plan: 2.66, notJust: 3.4, startup: 4.53, corporate: 5.08, study: 5.74, comp: 6.84, we: 8.03, reels: 9.03, car: 9.67, sto: 10.47, posts: 11.26, designed: 12.04, written: 12.69, managed: 13.21, forYou: 13.61, o1: 14.25, logo: 14.95, gbp: 15.94, worth: 17.6, o3: 19.06, pro: 20.5, price: 22.04, aed: 23.15, month: 24.1, cta: 25.0 };
+const T = { a: 0, b: 2.58, s: 4.45, c: 7.95, d: 11.97, o: 14.17, e: 21.96, g: 24.92, end: 29.2 };
 export const smm999Duration = f(T.end);
 
 const Sfx: React.FC<{ name: string; at: number; volume?: number }> = ({ name, at, volume = 0.12 }) => (
@@ -118,6 +118,28 @@ const B: React.FC = () => {
   );
 };
 
+/* 2b. Who it is for, and how we start */
+const S: React.FC = () => {
+  const fr = useCurrentFrame();
+  const at = (x: number) => f(x - T.s);
+  const st = slam(fr, at(V.startup));
+  const co = slam(fr, at(V.corporate) + 4);
+  const dim = ip(fr, at(V.study) - 2, at(V.study) + 6);
+  const under = ip(fr, at(V.comp) + 8, at(V.comp) + 18) ** 0.5;
+  return (
+    <AbsoluteFill>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 300, ...TX, fontWeight: 900, fontSize: 150, letterSpacing: -6, color: WHITE, opacity: (st > 0.01 ? 1 : 0) * (1 - dim * 0.62), transform: `scale(${sc(st, 1.5)})` }}>Startup</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 462, ...TX, fontWeight: 900, fontSize: 150, letterSpacing: -6, color: WHITE, opacity: (co > 0.01 ? 1 : 0) * (1 - dim * 0.62), transform: `scale(${sc(co, 1.5)})` }}>Corporate</div>
+      <Line top={730} size={68} color={WHITE} words={[["We", at(V.study)], ["study", at(V.study) + 5], ["your", at(V.study) + 10], ["business", at(V.study) + 14]]} />
+      <Line top={826} size={68} color={WHITE} words={[["and", at(V.comp)], ["your", at(V.comp) + 4], ["competitors.", at(V.comp) + 8, RED]]} />
+      <Sfx name="whoosh" at={0} volume={0.1} />
+      <Sfx name="pop" at={at(V.startup)} volume={0.12} />
+      <Sfx name="pop" at={at(V.corporate) + 4} volume={0.12} />
+      <Sfx name="tick" at={at(V.comp) + 8} volume={0.12} />
+    </AbsoluteFill>
+  );
+};
+
 /* 3. What we create: one white shape that becomes each format */
 const FORMATS: { word: string; t: number; w: number; h: number }[] = [
   { word: "Reels", t: V.reels, w: 430, h: 764 },
@@ -143,17 +165,18 @@ const C: React.FC = () => {
   const cy = 800;
   return (
     <AbsoluteFill>
-      <Line top={290} size={62} color={WHITE} words={[["A1", at(V.we)], ["Rank", at(V.we) + 3], ["creates", at(V.we) + 8], ["your", at(V.we) + 14]]} />
+      <AbsoluteFill style={{ background: WHITE }} />
+      <Line top={290} size={62} color={BLACK} words={[["Then", at(V.we)], ["we", at(V.we) + 4], ["create", at(V.we) + 8], ["your", at(V.we) + 14]]} />
       {/* carousel: slides peeking from behind */}
       {[2, 1].map((k) => (
-        <div key={k} style={{ position: "absolute", left: 540 - w / 2 + carP * k * 74, top: cy - h / 2 + carP * k * 26, width: w, height: h - carP * k * 52, borderRadius: 44, background: `rgba(250,250,247,${0.22 / k})`, border: "3px solid rgba(250,250,247,.5)", opacity: carP }} />
+        <div key={k} style={{ position: "absolute", left: 540 - w / 2 + carP * k * 74, top: cy - h / 2 + carP * k * 26, width: w, height: h - carP * k * 52, borderRadius: 44, background: `rgba(10,10,11,${0.22 / k})`, border: "3px solid rgba(10,10,11,.45)", opacity: carP }} />
       ))}
-      <div style={{ position: "absolute", left: 540 - w / 2, top: cy - h / 2, width: w, height: h, borderRadius: 44, background: WHITE, transform: `scale(${sc(shapeIn, 0)})`, overflow: "hidden" }}>
+      <div style={{ position: "absolute", left: 540 - w / 2, top: cy - h / 2, width: w, height: h, borderRadius: 44, background: BLACK, transform: `scale(${sc(shapeIn, 0)})`, overflow: "hidden" }}>
         {/* story progress bars */}
         <div style={{ position: "absolute", left: 26, right: 26, top: 28, display: "flex", gap: 10, opacity: stoP }}>
           {[0, 1, 2, 3].map((k) => (
-            <div key={k} style={{ flex: 1, height: 8, borderRadius: 4, background: "rgba(10,10,11,.2)", overflow: "hidden" }}>
-              <div style={{ width: `${ip(fr, at(V.sto) + k * 5, at(V.sto) + k * 5 + 6) * 100}%`, height: "100%", background: BLACK }} />
+            <div key={k} style={{ flex: 1, height: 8, borderRadius: 4, background: "rgba(250,250,247,.25)", overflow: "hidden" }}>
+              <div style={{ width: `${ip(fr, at(V.sto) + k * 5, at(V.sto) + k * 5 + 6) * 100}%`, height: "100%", background: WHITE }} />
             </div>
           ))}
         </div>
@@ -175,7 +198,7 @@ const C: React.FC = () => {
 const D: React.FC = () => {
   const fr = useCurrentFrame();
   const at = (s: number) => f(s - T.d);
-  const rows: [string, number, string][] = [["Designed.", V.designed, WHITE], ["Written.", V.written, WHITE], ["Managed.", V.managed, WHITE]];
+  const rows: [string, number, string][] = [["Designed.", V.designed, BLACK], ["Written.", V.written, BLACK], ["Managed.", V.managed, BLACK]];
   const fy = rise(fr, at(V.forYou), 14);
   return (
     <AbsoluteFill>
@@ -193,6 +216,39 @@ const D: React.FC = () => {
   );
 };
 
+/* 4b. Free offers */
+const Free: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ color: RED }}>{children}</span>;
+const O: React.FC = () => {
+  const fr = useCurrentFrame();
+  const at = (x: number) => f(x - T.o);
+  const row = (t: number) => {
+    const p = rise(fr, at(t), 15);
+    return { opacity: Math.min(1, p * 1.6), transform: `translateY(${(1 - p) * 50}px)` } as React.CSSProperties;
+  };
+  const lab: React.CSSProperties = { ...TX, textAlign: "left", fontSize: 44, letterSpacing: 2, textTransform: "uppercase", color: BLACK, background: WHITE, borderRadius: 16, padding: "10px 24px 12px", display: "inline-block" };
+  const big: React.CSSProperties = { ...TX, textAlign: "left", fontSize: 74, color: WHITE, marginTop: 20 };
+  const fade = 1 - ip(fr, at(V.o3) - 3, at(V.o3) + 5) * 0.65;
+  return (
+    <AbsoluteFill>
+      <div style={{ position: "absolute", left: 80, right: 60, top: 290, opacity: fade }}>
+        <div style={row(V.o1)}><div style={lab}>Startups</div></div>
+        <div style={{ ...big, ...row(V.logo) }}><Free>FREE</Free> logo design</div>
+        <div style={{ ...big, ...row(V.gbp) }}><Free>FREE</Free> Google Business setup</div>
+        <div style={{ ...TX, textAlign: "left", fontSize: 50, color: "rgba(250,250,247,.7)", marginTop: 18, ...row(V.worth) }}>worth AED 400</div>
+      </div>
+      <div style={{ position: "absolute", left: 80, right: 60, top: 850 }}>
+        <div style={row(V.o3)}><div style={{ ...lab, background: RED, color: WHITE }}>Growing business · Pro</div></div>
+        <div style={{ ...big, ...row(V.pro) }}>Google Business <Free>managed FREE</Free></div>
+      </div>
+      <Sfx name="whoosh" at={0} volume={0.1} />
+      <Sfx name="tick" at={at(V.logo)} volume={0.13} />
+      <Sfx name="tick" at={at(V.gbp)} volume={0.13} />
+      <Sfx name="pop" at={at(V.o3)} volume={0.12} />
+      <Sfx name="tick" at={at(V.pro)} volume={0.13} />
+    </AbsoluteFill>
+  );
+};
+
 /* 5. Price */
 const E: React.FC = () => {
   const fr = useCurrentFrame();
@@ -202,7 +258,7 @@ const E: React.FC = () => {
   const mo = rise(fr, at(V.month), 15);
   return (
     <AbsoluteFill>
-      <Line top={430} size={78} color={BLACK} words={[["Social", at(V.price) + 2], ["media", at(V.price) + 8], ["packages", at(V.price) + 15]]} />
+      <Line top={430} size={78} color={BLACK} words={[["Social", at(V.price) + 2], ["media", at(V.price) + 6], ["packages", at(V.price) + 10]]} />
       <Line top={550} size={78} color={BLACK} words={[["from", at(V.aed) - 12]]} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 670, ...TX, fontWeight: 900, fontSize: 236, letterSpacing: -9, color: BLACK, whiteSpace: "nowrap", opacity: price > 0.01 ? 1 : 0, transform: `scale(${sc(price, 1.8)})` }}>AED 999</div>
       <div style={{ position: "absolute", left: 96, right: 96, top: 930, height: 22, borderRadius: 11, background: RED, transformOrigin: "left center", transform: `scaleX(${under})` }} />
@@ -224,10 +280,10 @@ const G: React.FC = () => {
   const bob = Math.abs(Math.sin(fr / 6.5)) * 30;
   return (
     <AbsoluteFill>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 284, display: "flex", justifyContent: "center", opacity: Math.min(1, logo * 1.5), transform: `scale(${0.7 + logo * 0.3})` }}>
-        <Img src={staticFile("logo-mark.svg")} style={{ width: 130 }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 276, display: "flex", justifyContent: "center", opacity: Math.min(1, logo * 1.5), transform: `scale(${0.7 + logo * 0.3})` }}>
+        <Img src={staticFile("logo-mark.svg")} style={{ width: 108 }} />
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 480, display: "flex", justifyContent: "center" }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 420, display: "flex", justifyContent: "center" }}>
         <div style={{ position: "relative", width: 250, height: 250, transform: `scale(${sc(bub, 0) * pulse})` }}>
           {[0, 1].map((k) => {
             const ring = ((fr + k * 18) % 36) / 36;
@@ -240,13 +296,16 @@ const G: React.FC = () => {
           </svg>
         </div>
       </div>
-      <div style={{ position: "absolute", left: 60, right: 60, top: 790, ...TX, fontSize: 88, color: WHITE, opacity: Math.min(1, txt * 1.5), transform: `translateY(${(1 - txt) * 50}px)` }}>
+      <div style={{ position: "absolute", left: 60, right: 60, top: 706, ...TX, fontSize: 84, color: WHITE, opacity: Math.min(1, txt * 1.5), transform: `translateY(${(1 - txt) * 50}px)` }}>
         Tap <span style={{ color: GREEN }}>WhatsApp</span>
         <br />
         for a <span style={{ color: RED }}>FREE</span> quote
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1030 + bob, display: "flex", justifyContent: "center", opacity: txt }}>
-        <svg width={130} height={174} viewBox="0 0 60 80" fill="none" stroke={GREEN} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round"><path d="M30 6v64M8 48l22 24 22-24" /></svg>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 916, display: "flex", justifyContent: "center", opacity: Math.min(1, rise(fr, 22, 15) * 1.5), transform: `translateY(${(1 - rise(fr, 22, 15)) * 30}px)` }}>
+        <div style={{ ...TX, fontSize: 60, letterSpacing: 0, color: BLACK, background: WHITE, borderRadius: 50, padding: "14px 44px 18px" }}>a1rank.com</div>
+      </div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1046 + bob, display: "flex", justifyContent: "center", opacity: txt }}>
+        <svg width={112} height={150} viewBox="0 0 60 80" fill="none" stroke={GREEN} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round"><path d="M30 6v64M8 48l22 24 22-24" /></svg>
       </div>
       <Sfx name="whoosh" at={0} volume={0.1} />
       <Sfx name="notify" at={8} volume={0.14} />
@@ -259,9 +318,11 @@ export const Smm999Reel: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: BLACK }}>
       <Scene from={T.a} to={T.b + 0.3} bg={BLACK}><A /></Scene>
-      <Scene from={T.b} to={T.c + 0.3} bg={WHITE}><B /></Scene>
-      <Scene from={T.c} to={T.d + 0.3} bg={BLACK}><C /></Scene>
-      <Scene from={T.d} to={T.e + 0.3} bg={BLACK}><D /></Scene>
+      <Scene from={T.b} to={T.s + 0.3} bg={WHITE}><B /></Scene>
+      <Scene from={T.s} to={T.c + 0.3} bg={BLACK}><S /></Scene>
+      <Scene from={T.c} to={T.d + 0.3} bg={WHITE}><C /></Scene>
+      <Scene from={T.d} to={T.o + 0.3} bg={WHITE}><D /></Scene>
+      <Scene from={T.o} to={T.e + 0.3} bg={BLACK}><O /></Scene>
       <Scene from={T.e} to={T.g + 0.3} bg={WHITE}><E /></Scene>
       <Scene from={T.g} to={T.end} bg={BLACK}><G /></Scene>
       <AbsoluteFill style={{ opacity: 0.06, mixBlendMode: "overlay", pointerEvents: "none" }}>
