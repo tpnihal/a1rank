@@ -5,7 +5,7 @@ import { mont } from "./fonts";
 import { Sfx as BaseSfx } from "./PromoReel";
 
 // effects and music sit well under the voice-over (person, Dec 4)
-const Sfx: React.FC<React.ComponentProps<typeof BaseSfx>> = (p) => <BaseSfx {...p} volume={(p.volume ?? 0.6) * 0.5} />;
+const Sfx: React.FC<React.ComponentProps<typeof BaseSfx>> = (p) => <BaseSfx {...p} volume={(p.volume ?? 0.6) * 0.3} />;
 
 /* 18.8 s WhatsApp-click ad: "Websites from AED 799" (person's brief, Dec 3 2026).
    Voice: Kokoro af_heart (Apache 2.0). Music: Freesound 666287 "techlife" by ddabs (CC0).
@@ -548,7 +548,7 @@ export const Ad799V3: React.FC = () => {
       <Scene from={T.s7} to={T.end} hold><S6 /></Scene>
       <Captions />
       <Audio src={staticFile("vo/ad799-v2.mp3")} volume={1.25} />
-      <Audio src={staticFile("music/ad799-techhouse.mp3")} volume={(fr) => interpolate(fr, [0, 6, total - 16, total], [0, 0.07, 0.07, 0], clamp)} />
+      <Audio src={staticFile("music/ad799-techhouse.mp3")} volume={(fr) => interpolate(fr, [0, 6, total - 16, total], [0, 0.045, 0.045, 0], clamp)} />
     </AbsoluteFill>
   );
 };
