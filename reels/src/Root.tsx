@@ -3,6 +3,7 @@ import { A1EidEtihadReel, a1EidDuration } from "./A1EidEtihadReel";
 import { NoWebsiteReel, noWebsiteDuration } from "./NoWebsiteReel";
 import { NoWebsiteReelV2, noWebsiteV2Duration } from "./NoWebsiteReelV2";
 import { Ad799Reel, ad799Duration } from "./Ad799Reel";
+import { Ad799V2, ad799V2Duration } from "./Ad799V2";
 import { UiKitDemo } from "./UiKitDemo";
 import React from "react";
 import { Composition } from "remotion";
@@ -137,6 +138,7 @@ export const Root: React.FC = () => (
       <Composition id="A1NoWebsiteReel" component={NoWebsiteReel} durationInFrames={noWebsiteDuration} {...reel} />
     <Composition id="A1NoWebsiteReelV2" component={NoWebsiteReelV2} durationInFrames={noWebsiteV2Duration} {...reel} />
     <Composition id="A1Ad799" component={Ad799Reel} durationInFrames={ad799Duration} {...reel} />
+    <Composition id="A1Ad799V2" component={Ad799V2} durationInFrames={ad799V2Duration} {...reel} />
     <Composition id="A1UiKitDemo" component={UiKitDemo} durationInFrames={120} {...reel} />
   </>
 );
