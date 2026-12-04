@@ -146,7 +146,12 @@ export const PROJECTS: Project[] = [
     name: "VGames",
     category: "Gaming",
     display: "vgames.win",
-    summary: "The site is currently offline. A1 Rank also manages their social media.",
+    summary: "Website and mobile app for a rewards app that lets people play nearby and redeem real prizes at local businesses. The website is currently offline. A1 Rank also manages their social media.",
+    desktop: `${P}/vgames-desktop.webp`,
+    visuals: [
+      { src: `${P}/vgames-visual-1.webp`, alt: "V Games app store screen: Play. Earn. Elevate." },
+      { src: `${P}/vgames-visual-2.webp`, alt: "V Games app store screen: Your City is Your Playground, with a map of Dubai" },
+    ],
     also: ["Social media"],
   },
   {
