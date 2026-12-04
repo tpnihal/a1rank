@@ -7,9 +7,11 @@ import { mont } from "./fonts";
    Voice: Kokoro af_heart (Apache 2.0). Music + SFX: Freesound CC0 (see public/CREDITS.txt).
    Real site shown: souqonlinestore.com (built by A1 Rank). Text stays between y=269 and y=1248. */
 
+// effects sit well under the voice-over
+const SFX_GAIN = 0.5;
 const Sfx: React.FC<{ name: string; at: number; volume?: number }> = ({ name, at, volume = 0.6 }) => (
   <Sequence from={at} layout="none">
-    <Audio src={staticFile(`sfx/${name}.mp3`)} volume={volume} />
+    <Audio src={staticFile(`sfx/${name}.mp3`)} volume={volume * SFX_GAIN} />
   </Sequence>
 );
 
@@ -615,7 +617,7 @@ export const Ad799V2: React.FC = () => {
   const duck = (fr: number) => {
     const t = fr / FPS;
     const speaking = L.some(([a, b]) => t >= a - 0.08 && t <= b + 0.05);
-    return speaking ? 0.2 : 0.34;
+    return speaking ? 0.1 : 0.26;
   };
   return (
     <AbsoluteFill style={{ background: NAVY }}>
