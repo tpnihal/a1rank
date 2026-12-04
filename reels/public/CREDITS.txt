@@ -22,3 +22,5 @@ Ad799V2 (Dec 4 2026), all Freesound CC0:
 music/ad799-future-bounce.mp3: 658811 "Future Bounce Loop 125 BPM"
 sfx: boom 829915, hit2 802966, glass 758207, whooshA 877978, whooshB 802119, whooshC 405553, riser2 685256, riserhit 511861, click 874468, shimmer 703284, sparkle 714565, win 878604, cash 858840
 images/souq: screenshots of souqonlinestore.com (client site built by A1 Rank)
+
+Smm999Reel (Dec 4 2026): music/smm999-chill-tech.mp3 = Freesound 756440 "chill tech 130 BPM Key of C" (CC0), low-passed. sfx-soft/ = low-passed copies of sfx/.
