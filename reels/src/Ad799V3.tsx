@@ -546,12 +546,38 @@ const CtaVideo: React.FC = () => {
   );
 };
 
-export const Ad799V3: React.FC<{ noMusic?: boolean; ctaVideo?: boolean }> = ({ noMusic, ctaVideo }) => {
+/* Darkened real footage behind a scene (Kling b-roll). */
+const VideoBg: React.FC<{ src: string; from: number; to: number; startFrom?: number; rate?: number; dark?: number }> = ({ src, from, to, startFrom = 0, rate = 1, dark = 0.6 }) => {
+  const fr = useCurrentFrame();
+  const a = f(from);
+  const b = f(to);
+  if (fr < a || fr >= b) return null;
+  const k = fr - a;
+  return (
+    <AbsoluteFill style={{ opacity: ip(k, 0, 6) }}>
+      <Sequence from={a} durationInFrames={b - a} layout="none">
+        <OffthreadVideo src={staticFile(src)} startFrom={startFrom} playbackRate={rate} muted style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1.05 + k * 0.0005})` }} />
+      </Sequence>
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(4,6,12,${dark + 0.14}) 0%, rgba(4,6,12,${dark}) 45%, rgba(4,6,12,${dark + 0.1}) 100%)` }} />
+      <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 30%, rgba(240,70,81,.16) 0%, transparent 55%)" }} />
+    </AbsoluteFill>
+  );
+};
+
+export const Ad799V3: React.FC<{ noMusic?: boolean; ctaVideo?: boolean; noVo?: boolean; skipS1?: boolean; broll?: boolean }> = ({ noMusic, ctaVideo, noVo, skipS1, broll }) => {
   const total = ad799V3Duration;
   return (
     <AbsoluteFill style={{ background: NAVY }}>
       <Bg />
-      <Scene from={T.s1} to={T.s2}><S1 /></Scene>
+      {broll ? (
+        <>
+          <VideoBg src="video/b-night.mp4" from={T.s2} to={T.s3} startFrom={36} dark={0.5} />
+          <VideoBg src="video/b-studio.mp4" from={T.s3} to={T.s4} rate={0.84} dark={0.62} />
+          <VideoBg src="video/b-shop.mp4" from={T.s4} to={T.s5} dark={0.66} />
+          <VideoBg src="video/b-studio.mp4" from={T.s6} to={T.s7} startFrom={48} dark={0.74} />
+        </>
+      ) : null}
+      {skipS1 ? null : <Scene from={T.s1} to={T.s2}><S1 /></Scene>}
       <Scene from={T.s2} to={T.s3}><S2 /></Scene>
       <Scene from={T.s3} to={T.s4}><S3 /></Scene>
       <Scene from={T.s4} to={T.s5}><S4 /></Scene>
@@ -559,7 +585,7 @@ export const Ad799V3: React.FC<{ noMusic?: boolean; ctaVideo?: boolean }> = ({ n
       <Scene from={T.s6} to={T.s7}><SVC /></Scene>
       <Scene from={T.s7} to={T.end} hold>{ctaVideo ? <CtaVideo /> : null}<S6 /></Scene>
       <Captions />
-      <Audio src={staticFile("vo/ad799-v2.mp3")} volume={1.25} />
+      {noVo ? null : <Audio src={staticFile("vo/ad799-v2.mp3")} volume={1.25} />}
       {noMusic ? null : <Audio src={staticFile("music/ad799-techhouse-soft.mp3")} volume={(fr) => interpolate(fr, [0, 6, total - 16, total], [0, 0.05, 0.05, 0], clamp)} />}
     </AbsoluteFill>
   );
