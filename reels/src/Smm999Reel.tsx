@@ -89,6 +89,19 @@ const A: React.FC = () => {
       <Line top={330} size={86} color={WHITE} words={[["Posting", f(V.hook)], ["every", f(V.hook) + 6], ["day,", f(V.hook) + 11]]} />
       <Line top={440} size={86} color={WHITE} words={[["but", f(V.still) - 4], ["still", f(V.still) + 2]]} />
       <Line top={560} size={128} color={RED} words={[["no", f(V.still) + 10], ["enquiries?", f(V.still) + 15]]} />
+      {(() => {
+        const p = slam(fr, f(1.75));
+        return (
+          <div style={{ position: "absolute", left: 0, right: 0, top: 800, display: "flex", justifyContent: "center", opacity: p > 0.01 ? 1 : 0, transform: `scale(${sc(p, 1.6)}) rotate(-3deg)` }}>
+            <div style={{ background: WHITE, borderRadius: 34, padding: "26px 44px 32px", textAlign: "center", boxShadow: "0 30px 80px rgba(0,0,0,.6)" }}>
+              <div style={{ ...TX, fontSize: 40, letterSpacing: 3, textTransform: "uppercase", color: WHITE, background: RED, borderRadius: 14, padding: "8px 22px 10px", display: "inline-block" }}>Startup launch offer</div>
+              <div style={{ ...TX, fontSize: 66, color: BLACK, marginTop: 16 }}><span style={{ color: RED }}>FREE</span> Google Business setup</div>
+              <div style={{ ...TX, fontSize: 42, color: "rgba(10,10,11,.6)", marginTop: 10 }}>worth AED 400</div>
+            </div>
+          </div>
+        );
+      })()}
+      <Sfx name="pop" at={f(1.75)} volume={0.12} />
       <Sfx name="whoosh" at={0} volume={0.12} />
       <Sfx name="tick" at={f(V.still) + 10} volume={0.14} />
     </AbsoluteFill>
