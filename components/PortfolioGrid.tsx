@@ -39,13 +39,22 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
               <span className="ml-2 truncate rounded-full bg-white/[0.07] px-3 py-0.5 font-mono text-[0.6rem] text-a1-ash">{p.display}</span>
             </div>
             <div className="relative aspect-[1200/596] overflow-hidden">
-              <Image
-                src={p.desktop}
-                alt={`${p.name} website homepage on desktop`}
-                fill
-                sizes="(min-width: 1024px) 40vw, 92vw"
-                className="object-cover object-top transition duration-700 group-hover:scale-[1.04]"
-              />
+              {p.desktop ? (
+                <Image
+                  src={p.desktop}
+                  alt={`${p.name} website homepage on desktop`}
+                  fill
+                  sizes="(min-width: 1024px) 40vw, 92vw"
+                  className="object-cover object-top transition duration-700 group-hover:scale-[1.04]"
+                />
+              ) : (
+                <div className="absolute inset-0 grid place-items-center bg-a1-coal text-center">
+                  <div className="px-4">
+                    <p className="text-[1.5rem] font-extrabold leading-tight text-white">{p.name}</p>
+                    <p className="mt-1 font-mono text-[0.7rem] text-a1-ash">{p.display}</p>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
           {p.mobile ? (
@@ -69,6 +78,13 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
             <p className="eyebrow !text-[0.62rem] text-a1-coral">{p.category}</p>
             <h3 className="mt-1.5 text-[1.25rem] font-extrabold leading-tight text-white">{p.name}</h3>
             <p className="mt-2 text-[0.9rem] leading-relaxed text-a1-ash">{p.summary}</p>
+            {p.also?.length ? (
+              <ul className="mt-3 flex flex-wrap gap-1.5">
+                {p.also.map((a) => (
+                  <li key={a} className="rounded-full border border-white/15 px-3 py-1 text-[0.72rem] font-semibold text-a1-ash">+ {a}</li>
+                ))}
+              </ul>
+            ) : null}
           </div>
           {p.url ? (
             <span className="mt-1 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-a1-ink transition group-hover:bg-a1-gradient group-hover:text-white" aria-hidden>
