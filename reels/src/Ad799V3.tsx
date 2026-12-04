@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, random, spring, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate, random, spring, staticFile, useCurrentFrame } from "remotion";
 import { brand } from "./brand";
 import { mont } from "./fonts";
 // softened (low-passed) effects and music so they sit calmly under the voice-over (person, Dec 4)
@@ -536,7 +536,17 @@ const S6: React.FC = () => {
 };
 
 /* ------------------------------ Ad ------------------------------ */
-export const Ad799V3: React.FC = () => {
+const CtaVideo: React.FC = () => {
+  const fr = useCurrentFrame();
+  return (
+    <AbsoluteFill>
+      <OffthreadVideo src={staticFile("video/happy-website.mp4")} startFrom={72} muted style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1.04 + fr * 0.0004})` }} />
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(4,6,12,.8) 0%, rgba(4,6,12,.68) 60%, rgba(4,6,12,.5) 100%)" }} />
+    </AbsoluteFill>
+  );
+};
+
+export const Ad799V3: React.FC<{ noMusic?: boolean; ctaVideo?: boolean }> = ({ noMusic, ctaVideo }) => {
   const total = ad799V3Duration;
   return (
     <AbsoluteFill style={{ background: NAVY }}>
@@ -547,10 +557,10 @@ export const Ad799V3: React.FC = () => {
       <Scene from={T.s4} to={T.s5}><S4 /></Scene>
       <Scene from={T.s5} to={T.s6}><S5 /></Scene>
       <Scene from={T.s6} to={T.s7}><SVC /></Scene>
-      <Scene from={T.s7} to={T.end} hold><S6 /></Scene>
+      <Scene from={T.s7} to={T.end} hold>{ctaVideo ? <CtaVideo /> : null}<S6 /></Scene>
       <Captions />
       <Audio src={staticFile("vo/ad799-v2.mp3")} volume={1.25} />
-      <Audio src={staticFile("music/ad799-techhouse-soft.mp3")} volume={(fr) => interpolate(fr, [0, 6, total - 16, total], [0, 0.05, 0.05, 0], clamp)} />
+      {noMusic ? null : <Audio src={staticFile("music/ad799-techhouse-soft.mp3")} volume={(fr) => interpolate(fr, [0, 6, total - 16, total], [0, 0.05, 0.05, 0], clamp)} />}
     </AbsoluteFill>
   );
 };

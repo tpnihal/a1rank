@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Audio, Img, Sequence, interpolate, random, spring, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, random, spring, staticFile, useCurrentFrame } from "remotion";
 import { brand } from "./brand";
 import { mont } from "./fonts";
 
@@ -70,13 +70,22 @@ const Scene: React.FC<{ from: number; to: number; bg: string; children: React.Re
   );
 };
 
+const SOCIAL_CLIP_FROM = 72; // frames into the Kling clip (she gives up and puts the phone down)
+const SAMPLES = ["reel", "carousel", "story", "post"]; // Kling sample content for each format
 /* 1. Hook: a feed of posts going nowhere */
-const A: React.FC = () => {
+const A: React.FC<{ video?: boolean }> = ({ video }) => {
   const fr = useCurrentFrame();
   const stop = ip(fr, f(V.still), f(V.still) + 14);
   const y = fr * 26 - stop * stop * 0 - (fr > f(V.still) ? (fr - f(V.still)) * 26 * Math.min(1, (fr - f(V.still)) / 14) : 0);
   return (
     <AbsoluteFill>
+      {video ? (
+        <AbsoluteFill>
+          <OffthreadVideo src={staticFile("video/hook-social.mp4")} startFrom={SOCIAL_CLIP_FROM} muted style={{ width: "100%", height: "100%", objectFit: "cover", transformOrigin: "50% 0%", transform: `scale(${1.2 + fr * 0.0006}) translateY(-7%)` }} />
+          <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,.1) 30%, rgba(0,0,0,.72) 52%, rgba(0,0,0,.8) 100%)" }} />
+        </AbsoluteFill>
+      ) : (
+        <>
       <AbsoluteFill style={{ opacity: 0.5 - stop * 0.32 }}>
         {Array.from({ length: 36 }).map((_, i) => {
           const col = i % 3;
@@ -85,14 +94,18 @@ const A: React.FC = () => {
           return <div key={i} style={{ position: "absolute", left: 60 + col * 330, top, width: 300, height: 380, borderRadius: 26, border: "3px solid rgba(255,255,255,.5)", background: `rgba(255,255,255,${0.04 + random(`t${i}`) * 0.1})` }} />;
         })}
       </AbsoluteFill>
-      <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 34% at 50% 26%, ${BLACK} 30%, transparent 100%)` }} />
+        </>
+      )}
+      {video ? null : <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 34% at 50% 26%, ${BLACK} 30%, transparent 100%)` }} />}
+      <AbsoluteFill style={{ transform: `translateY(${video ? 390 : 0}px)` }}>
       <Line top={330} size={86} color={WHITE} words={[["Posting", f(V.hook)], ["every", f(V.hook) + 6], ["day,", f(V.hook) + 11]]} />
       <Line top={440} size={86} color={WHITE} words={[["but", f(V.still) - 4], ["still", f(V.still) + 2]]} />
       <Line top={560} size={128} color={RED} words={[["no", f(V.still) + 10], ["enquiries?", f(V.still) + 15]]} />
+      </AbsoluteFill>
       {(() => {
         const p = slam(fr, f(1.75));
         return (
-          <div style={{ position: "absolute", left: 0, right: 0, top: 800, display: "flex", justifyContent: "center", opacity: p > 0.01 ? 1 : 0, transform: `scale(${sc(p, 1.6)}) rotate(-3deg)` }}>
+          <div style={{ position: "absolute", left: 0, right: 0, top: video ? 1070 : 800, display: "flex", justifyContent: "center", opacity: p > 0.01 ? 1 : 0, transform: `scale(${sc(p, 1.6) * (video ? 0.88 : 1)}) rotate(-3deg)` }}>
             <div style={{ background: WHITE, borderRadius: 34, padding: "26px 44px 32px", textAlign: "center", boxShadow: "0 30px 80px rgba(0,0,0,.6)" }}>
               <div style={{ ...TX, fontSize: 40, letterSpacing: 3, textTransform: "uppercase", color: WHITE, background: RED, borderRadius: 14, padding: "8px 22px 10px", display: "inline-block" }}>Startup launch offer</div>
               <div style={{ ...TX, fontSize: 66, color: BLACK, marginTop: 16 }}><span style={{ color: RED }}>FREE</span> Google Business setup</div>
@@ -160,7 +173,7 @@ const FORMATS: { word: string; t: number; w: number; h: number }[] = [
   { word: "Stories", t: V.sto, w: 430, h: 764 },
   { word: "Posts", t: V.posts, w: 600, h: 600 },
 ];
-const C: React.FC = () => {
+const C: React.FC<{ rich?: boolean }> = ({ rich }) => {
   const fr = useCurrentFrame();
   const at = (s: number) => f(s - T.c);
   const idx = FORMATS.reduce((a, ft, k) => (fr >= at(ft.t) ? k : a), -1);
@@ -175,7 +188,7 @@ const C: React.FC = () => {
   const shapeIn = rise(fr, at(V.reels) - 3, 14);
   const carP = rise(fr, at(V.car), 15) * (1 - ip(fr, at(V.sto) - 2, at(V.sto) + 4));
   const stoP = ip(fr, at(V.sto), at(V.sto) + 5) * (1 - ip(fr, at(V.posts) - 2, at(V.posts) + 3));
-  const cy = 800;
+  const cy = rich ? 985 : 800;
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ background: WHITE }} />
@@ -184,7 +197,11 @@ const C: React.FC = () => {
       {[2, 1].map((k) => (
         <div key={k} style={{ position: "absolute", left: 540 - w / 2 + carP * k * 74, top: cy - h / 2 + carP * k * 26, width: w, height: h - carP * k * 52, borderRadius: 44, background: `rgba(10,10,11,${0.22 / k})`, border: "3px solid rgba(10,10,11,.45)", opacity: carP }} />
       ))}
-      <div style={{ position: "absolute", left: 540 - w / 2, top: cy - h / 2, width: w, height: h, borderRadius: 44, background: BLACK, transform: `scale(${sc(shapeIn, 0)})`, overflow: "hidden" }}>
+      <div style={{ position: "absolute", left: 540 - w / 2, top: cy - h / 2, width: w, height: h, borderRadius: 44, background: BLACK, transform: `scale(${sc(shapeIn, 0)})`, overflow: "hidden", boxShadow: rich ? "0 40px 90px rgba(10,10,11,.35)" : undefined }}>
+        {rich && SAMPLES.map((n, k) => (
+          <Img key={n} src={staticFile(`images/smm/${n}.jpg`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: k === 0 ? 1 : ip(fr, at(FORMATS[k].t), at(FORMATS[k].t) + 5), transform: `scale(${1.12 - Math.min(1, Math.max(0, (fr - at(FORMATS[k].t)) / 30)) * 0.1})` }} />
+        ))}
+        {rich && <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 120, background: "linear-gradient(180deg, rgba(0,0,0,.45), transparent)" }} />}
         {/* story progress bars */}
         <div style={{ position: "absolute", left: 26, right: 26, top: 28, display: "flex", gap: 10, opacity: stoP }}>
           {[0, 1, 2, 3].map((k) => (
@@ -198,7 +215,7 @@ const C: React.FC = () => {
         if (k !== idx) return null;
         const p = slam(fr, at(ft.t));
         return (
-          <div key={ft.word} style={{ position: "absolute", left: 0, right: 0, top: cy - 100, ...TX, fontWeight: 900, fontSize: ft.word.length > 7 ? 168 : 200, letterSpacing: -6, color: "#fff", mixBlendMode: "difference", transform: `scale(${sc(p, 1.5)})`, opacity: p > 0.01 ? 1 : 0 }}>{ft.word}</div>
+          <div key={ft.word} style={{ position: "absolute", left: 0, right: 0, top: rich ? 378 : cy - 100, ...TX, fontWeight: 900, fontSize: rich ? (ft.word.length > 7 ? 150 : 170) : ft.word.length > 7 ? 168 : 200, letterSpacing: -6, color: rich ? BLACK : "#fff", mixBlendMode: rich ? "normal" : "difference", transform: `scale(${sc(p, 1.5)})`, opacity: p > 0.01 ? 1 : 0 }}>{ft.word}</div>
         );
       })}
       <Sfx name="whoosh" at={0} volume={0.1} />
@@ -284,7 +301,7 @@ const E: React.FC = () => {
 };
 
 /* 6. CTA */
-const G: React.FC = () => {
+const G: React.FC<{ rich?: boolean }> = ({ rich }) => {
   const fr = useCurrentFrame();
   const logo = rise(fr, 3, 14);
   const bub = slam(fr, 8);
@@ -293,6 +310,12 @@ const G: React.FC = () => {
   const bob = Math.abs(Math.sin(fr / 6.5)) * 30;
   return (
     <AbsoluteFill>
+      {rich && (
+        <AbsoluteFill>
+          <OffthreadVideo src={staticFile("video/happy-social.mp4")} startFrom={66} muted style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1.04 + fr * 0.0004})` }} />
+          <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.66) 60%, rgba(0,0,0,.5) 100%)" }} />
+        </AbsoluteFill>
+      )}
       <div style={{ position: "absolute", left: 0, right: 0, top: 276, display: "flex", justifyContent: "center", opacity: Math.min(1, logo * 1.5), transform: `scale(${0.7 + logo * 0.3})` }}>
         <Img src={staticFile("logo-mark.svg")} style={{ width: 108 }} />
       </div>
@@ -326,18 +349,18 @@ const G: React.FC = () => {
   );
 };
 
-export const Smm999Reel: React.FC = () => {
+export const Smm999Reel: React.FC<{ hookVideo?: boolean }> = ({ hookVideo }) => {
   const total = smm999Duration;
   return (
     <AbsoluteFill style={{ background: BLACK }}>
-      <Scene from={T.a} to={T.b + 0.3} bg={BLACK}><A /></Scene>
+      <Scene from={T.a} to={T.b + 0.3} bg={BLACK}><A video={hookVideo} /></Scene>
       <Scene from={T.b} to={T.s + 0.3} bg={WHITE}><B /></Scene>
       <Scene from={T.s} to={T.c + 0.3} bg={BLACK}><S /></Scene>
-      <Scene from={T.c} to={T.d + 0.3} bg={WHITE}><C /></Scene>
+      <Scene from={T.c} to={T.d + 0.3} bg={WHITE}><C rich={hookVideo} /></Scene>
       <Scene from={T.d} to={T.o + 0.3} bg={WHITE}><D /></Scene>
       <Scene from={T.o} to={T.e + 0.3} bg={BLACK}><O /></Scene>
       <Scene from={T.e} to={T.g + 0.3} bg={WHITE}><E /></Scene>
-      <Scene from={T.g} to={T.end} bg={BLACK}><G /></Scene>
+      <Scene from={T.g} to={T.end} bg={BLACK}><G rich={hookVideo} /></Scene>
       <AbsoluteFill style={{ opacity: 0.06, mixBlendMode: "overlay", pointerEvents: "none" }}>
         <svg width="100%" height="100%">
           <filter id="g2"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={3} /><feColorMatrix type="saturate" values="0" /></filter>
