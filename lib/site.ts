@@ -277,7 +277,7 @@ export const PACKAGES: Package[] = [
     price: 999,
     audience: "For startups and small shops getting a professional presence online.",
     inclusions: [
-      "1 social platform: 6 designed posts + 2 carousels + 2 reels / month",
+      "1 social platform: 6 designed posts, 2 carousels, 2 reels + 4 stories / month",
       "Google Business Profile setup & 4 posts",
       "Basic SEO audit and fixes",
       "Brand kit: logo touch-up and templates",
@@ -292,7 +292,7 @@ export const PACKAGES: Package[] = [
     audience: "For growing businesses that want steady leads every month.",
     inherits: "Everything in GO, plus",
     inclusions: [
-      "2 platforms: 8 posts, 4 carousels + 6 reels",
+      "2 platforms: 8 posts, 4 carousels, 6 reels + 8 stories",
       "Meta + TikTok Ads management (2 campaigns)",
       "On-page SEO for 10 keywords",
       "1 conversion landing page",
@@ -308,7 +308,7 @@ export const PACKAGES: Package[] = [
     badge: "Most popular",
     inherits: "Everything in Pro, plus",
     inclusions: [
-      "3 platforms: 10 posts, 6 carousels + 8 reels",
+      "3 platforms: 10 posts, 6 carousels, 8 reels + 12 stories",
       "Meta, TikTok + Google Ads, up to 6 campaigns",
       "SEO for 25 keywords + 2 blogs / month",
       "WordPress website (up to 8 pages) or revamp",
@@ -327,6 +327,7 @@ export const PACKAGES: Package[] = [
     inherits: "Everything in Pro Max, plus",
     inclusions: [
       "Dedicated strategist & creative director",
+      "Near-daily stories (20 / month)",
       "Unlimited ad campaigns & creative tests",
       "AI agents + n8n automations with CRM",
       "AI video production (8 videos / month)",
