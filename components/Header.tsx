@@ -191,7 +191,7 @@ export function Header() {
             className="plan-pill mr-1 flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-[0.4rem] text-[0.9rem] font-bold text-white transition hover:-translate-y-0.5"
           >
             Website Plans
-            <span className="hidden rounded-full bg-a1-gradient px-2 py-0.5 font-mono text-[0.62rem] uppercase tracking-[0.08em] min-[1340px]:inline">from AED 699</span>
+            <span className="hidden rounded-full bg-a1-gradient px-2 py-0.5 font-mono text-[0.62rem] uppercase tracking-[0.08em] min-[1340px]:inline">from AED 799</span>
           </Link>
           {NAV.map((item) => {
             const cls = `flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 xl:px-3.5 text-[0.9rem] font-semibold transition hover:bg-white/10 hover:text-white ${
@@ -292,7 +292,7 @@ export function Header() {
             >
               <span>
                 <span className="block font-display text-2xl font-bold leading-tight">Website Plans</span>
-                <span className="mt-1 block font-mono text-[0.7rem] uppercase tracking-[0.12em] text-white/90">From AED 699 · one-time price</span>
+                <span className="mt-1 block font-mono text-[0.7rem] uppercase tracking-[0.12em] text-white/90">From AED 799 · one-time price</span>
               </span>
               <ArrowRight className="h-5 w-5 shrink-0" />
             </Link>

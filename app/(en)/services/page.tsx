@@ -144,7 +144,7 @@ export default function ServicesPage() {
                       ) : null}
                       {web ? (
                         <Link href="/website-plans" className="inline-flex items-center gap-2.5 rounded-full bg-a1-gradient px-6 py-3.5 text-[1rem] font-semibold text-white shadow-glow transition hover:-translate-y-0.5">
-                          Website plans from AED 699 <ArrowUpRight />
+                          Website plans from AED 799 <ArrowUpRight />
                         </Link>
                       ) : null}
                     </div>

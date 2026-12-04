@@ -10,11 +10,11 @@ import { WebsitePlanCards } from "@/components/WebsitePlans";
 import { LAUNCHES, SITE, WEBSITE_PLANS } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Website Plans & Prices in Dubai, from AED 699",
+  title: "Website Plans & Prices in Dubai, from AED 799",
   description:
-    "Website design plans from A1 Rank in Dubai: landing page AED 699, business website AED 1,299, 20-page SEO website AED 1,999 and ecommerce from AED 2,999. One-time prices.",
+    "Website design plans from A1 Rank in Dubai: landing page AED 799, business website AED 1,299, 20-page SEO website AED 1,999 and ecommerce from AED 2,999. One-time prices.",
   alternates: { canonical: "/website-plans" },
-  openGraph: { type: "website", url: "/website-plans", title: "Website Plans from AED 699 | A1 Rank", description: "Fast, modern websites for Dubai businesses, from AED 699.", images: [{ url: "/images/works/rogersdenim.jpg", alt: "Website built by A1 Rank" }] },
+  openGraph: { type: "website", url: "/website-plans", title: "Website Plans from AED 799 | A1 Rank", description: "Fast, modern websites for Dubai businesses, from AED 799.", images: [{ url: "/images/works/rogersdenim.jpg", alt: "Website built by A1 Rank" }] },
 };
 
 const FAQ = [
@@ -62,7 +62,7 @@ export default function WebsitePlansPage() {
         crumbs={[{ label: "Website Plans" }]}
         title={
           <>
-            Modern, fast websites <span className="grad-text">from AED 699.</span>
+            Modern, fast websites <span className="grad-text">from AED 799.</span>
           </>
         }
         lede="Websites are what we do most. Pick the size that fits your business today: a landing page, a business website, a 20-page SEO website or a full online store."

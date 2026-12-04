@@ -3,8 +3,9 @@ import Link from "next/link";
 import { ServiceIcon, ArrowRight, Check } from "@/components/Icons";
 import { LogoMark } from "@/components/Logo";
 import { Reveal } from "@/components/Reveal";
-import { AR_FAQ, AR_PACKAGE_NAMES, AR_PROCESS, AR_SERVICES, AR_WEBSITE_PLANS } from "@/lib/ar-content";
+import { AR_FAQ, AR_PACKAGE_NAMES, AR_PROCESS, AR_SEO_FREE, AR_SERVICES, AR_WEBSITE_PLANS } from "@/lib/ar-content";
 import { arAlternates } from "@/lib/i18n";
+import { PlanCard, PlanFeatureList, SeoFreeBadge } from "@/components/PlanCard";
 import { PACKAGES, SERVICES, WEBSITE_PLANS, SITE } from "@/lib/site";
 
 const TITLE = "A1 Rank | وكالة تسويق رقمي في دبي: SEO ومواقع وإعلانات";
@@ -109,21 +110,34 @@ export default function ArabicHome() {
             <h2 id="ar-websites" className="section-title mt-3 max-w-[20ch]">موقعك الجديد، بسعر واضح من أول يوم</h2>
             <p className="mt-4 max-w-[36rem] leading-loose text-a1-ash">أسعار دفعة واحدة، بالدرهم الإماراتي، وبدون دفع إلكتروني: نرسل لك عرضًا واضحًا لخطتك.</p>
           </Reveal>
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-12 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {WEBSITE_PLANS.map((p) => {
               const ar = AR_WEBSITE_PLANS[p.slug];
               if (!ar) return null;
+              const hot = p.slug === "business";
               return (
-                <li key={p.slug} className={`flex flex-col rounded-[1.75rem] border p-6 ${p.slug === "business" ? "border-transparent bg-a1-gradient shadow-glow" : "border-white/12 bg-a1-coal"}`}>
-                  <p className="text-[0.9rem] font-semibold text-white/80">{ar.kind}</p>
-                  <h3 className="mt-1 text-2xl font-extrabold">{ar.name}</h3>
-                  <p className="mt-5 flex items-baseline gap-2">
-                    {p.from ? <span className="text-[0.9rem]">من</span> : null}
-                    <span className="font-display text-4xl font-extrabold" dir="ltr">{p.price.toLocaleString("en-US")}</span>
-                    <span className="font-semibold">درهم</span>
-                  </p>
-                  <p className="mt-3 flex-1 text-[0.92rem] leading-loose text-white/80">{ar.note}</p>
-                  <Link href={`/ar/contact`} className={`mt-6 ${p.slug === "business" ? "btn-light" : "btn-ghost"}`}>اطلب هذه الخطة</Link>
+                <li key={p.slug}>
+                  <PlanCard
+                    hot={hot}
+                    toggleLabel="المزايا"
+                    className={`flex cursor-pointer flex-col gap-3 rounded-[1.75rem] p-6 ${hot ? "bg-a1-gradient shadow-glow" : "border border-white/12 bg-a1-coal"}`}
+                    head={
+                      <>
+                        <p className="text-[0.9rem] font-semibold text-white/80">{ar.kind}</p>
+                        <h3 className="text-2xl font-extrabold">{ar.name}</h3>
+                        <span className="flex min-h-[1.4rem] items-center">{p.seoFree ? <SeoFreeBadge hot={hot} label={AR_SEO_FREE} /> : null}</span>
+                        <p className="mt-2 flex items-baseline gap-2">
+                          {p.from ? <span className="text-[0.9rem]">من</span> : null}
+                          <span className="font-display text-4xl font-extrabold" dir="ltr">{p.price.toLocaleString("en-US")}</span>
+                          <span className="font-semibold">درهم</span>
+                        </p>
+                        <p className="text-[0.92rem] leading-loose text-white/80">{ar.note}</p>
+                      </>
+                    }
+                  >
+                    <PlanFeatureList items={ar.features} hot={hot} highlightFirst={p.seoFree} className="pt-1 text-[0.9rem]" />
+                    <Link href={`/ar/contact`} className={`mt-5 w-full ${hot ? "btn-light" : "btn-ghost"}`}>اطلب هذه الخطة</Link>
+                  </PlanCard>
                 </li>
               );
             })}

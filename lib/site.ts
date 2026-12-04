@@ -358,43 +358,53 @@ export type WebsitePlan = {
   priceNote: string;
   audience: string;
   badge?: string;
+  /** Shows the "Complete SEO FREE" badge on the card. */
+  seoFree?: boolean;
   inclusions: string[];
   cta: string;
 };
 
-/** One-time website project prices (not monthly). Prices and page counts are set by A1 Rank; inclusions are drafts to confirm. */
+/** One-time website project prices (not monthly). Prices and feature lists were confirmed by A1 Rank on 4 Dec 2026. */
 export const WEBSITE_PLANS: WebsitePlan[] = [
   {
     slug: "launch",
     name: "Launch",
     kind: "Landing page",
-    price: 699,
+    price: 799,
     priceNote: "One-time",
     audience: "For startups and new businesses that need a modern, SEO-friendly page online.",
+    seoFree: true,
     inclusions: [
-      "1 modern landing page, designed mobile-first",
-      "SEO-friendly structure, titles and descriptions",
-      "WhatsApp, call and enquiry buttons",
-      "Enquiry form sent to your email",
+      "Complete SEO setup FREE",
+      "1 custom-designed page, plus a 2nd page if you want one",
+      "Mobile-first design",
+      "WhatsApp, call and enquiry form buttons",
       "Google Analytics and Search Console setup",
+      "SSL and speed optimisation (PageSpeed 90+)",
+      "Google Maps and social links",
+      "Delivery in 5 days",
     ],
     cta: "Start with Launch",
   },
   {
     slug: "business",
     name: "Business",
-    kind: "3 to 5 pages",
+    kind: "5 to 10 pages",
     price: 1299,
     priceNote: "One-time",
     audience: "A fast, stunning business website. Our recommended plan for most businesses.",
     badge: "Recommended",
+    seoFree: true,
     inclusions: [
-      "3 to 5 pages: Home, About, Services, Contact and more",
-      "Custom modern design in your brand colours",
-      "Fast loading on mobile and desktop",
-      "On-page SEO on every page",
-      "Google Maps and Business Profile link",
-      "WhatsApp chat button and enquiry form",
+      "Complete SEO setup FREE",
+      "5 to 10 custom pages (you choose)",
+      "Everything in Launch, plus:",
+      "Service pages, gallery and testimonials",
+      "Google Business Profile optimisation",
+      "Blog setup",
+      "Schema markup and sitemap",
+      "Basic English and Arabic support",
+      "30 days free support for style, content and image changes",
     ],
     cta: "Choose Business",
   },
@@ -406,12 +416,15 @@ export const WEBSITE_PLANS: WebsitePlan[] = [
     priceNote: "One-time",
     audience: "A multi-level, SEO-integrated website with room for every service you offer.",
     inclusions: [
-      "Up to 20 pages with multi-level menus",
-      "Separate pages for each service or location",
-      "Integrated SEO: keyword mapping, schema and sitemap",
-      "Blog section ready for regular articles",
-      "Gallery, enquiry forms, WhatsApp chat and more",
-      "Analytics and conversion tracking",
+      "Up to 20 pages with a multi-level menu",
+      "Everything in Business, plus:",
+      "Keyword research and on-page SEO for every page",
+      "Location and service landing pages",
+      "Full English and Arabic versions",
+      "Core Web Vitals tuning",
+      "Lead tracking (Meta Pixel, GA4 events)",
+      "60 days support",
+      "1 free Google Ads campaign setup",
     ],
     cta: "Choose SEO Pro",
   },
@@ -424,12 +437,14 @@ export const WEBSITE_PLANS: WebsitePlan[] = [
     priceNote: "One-time · plus custom features",
     audience: "A complete online store. The final price depends on the custom features you need.",
     inclusions: [
-      "Product catalogue with categories, filters and search",
-      "Cart, checkout and payment gateway integration",
-      "Order and stock management dashboard",
-      "Shipping and VAT settings",
-      "SEO-ready product and category pages",
+      "Online store: products, cart and checkout",
+      "Payment gateway (Stripe, Tabby, Tamara)",
+      "Product upload (up to 200)",
+      "Inventory, orders and WhatsApp order alerts",
+      "Delivery zones and UAE VAT setup",
+      "SEO-ready product pages",
       "Custom features quoted to your needs",
+      "6 months free support for style, content, structure and pages",
     ],
     cta: "Plan my store",
   },

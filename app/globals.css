@@ -292,3 +292,115 @@ html[dir="rtl"] .keep-ls * {
     transform: none;
   }
 }
+
+/* Website plan cards (components/PlanCard.tsx): lift, glow and gradient border; feature list unfolds on hover, tap or focus. */
+.plan-card {
+  position: relative;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+}
+.plan-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(135deg, #ef5245, #ec2563 55%, #ffb199);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.plan-card-hot::before {
+  background: linear-gradient(135deg, #fff, rgba(255, 255, 255, 0.35));
+}
+.plan-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.plan-reveal > div {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s 0.5s;
+}
+.plan-reveal li,
+.plan-reveal a {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.plan-plus {
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s;
+}
+.plan-card.is-open,
+.plan-card:has(:focus-visible) {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px -18px rgba(236, 37, 99, 0.55), 0 0 0 1px rgba(236, 37, 99, 0.12);
+}
+.plan-card.is-open::before,
+.plan-card:has(:focus-visible)::before {
+  opacity: 1;
+}
+.plan-card.is-open .plan-reveal,
+.plan-card:has(:focus-visible) .plan-reveal {
+  grid-template-rows: 1fr;
+}
+.plan-card.is-open .plan-reveal > div,
+.plan-card:has(:focus-visible) .plan-reveal > div {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.plan-card.is-open .plan-reveal :is(li, a),
+.plan-card:has(:focus-visible) .plan-reveal :is(li, a) {
+  opacity: 1;
+  transform: none;
+}
+.plan-card.is-open .plan-plus,
+.plan-card:has(:focus-visible) .plan-plus {
+  transform: rotate(135deg);
+}
+@media (hover: hover) {
+  .plan-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px -18px rgba(236, 37, 99, 0.55), 0 0 0 1px rgba(236, 37, 99, 0.12);
+  }
+  .plan-card:hover::before {
+    opacity: 1;
+  }
+  .plan-card:hover .plan-reveal {
+    grid-template-rows: 1fr;
+  }
+  .plan-card:hover .plan-reveal > div {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .plan-card:hover .plan-reveal :is(li, a) {
+    opacity: 1;
+    transform: none;
+  }
+  .plan-card:hover .plan-plus {
+    transform: rotate(135deg);
+  }
+}
+.plan-reveal li:nth-child(2) { transition-delay: 0.05s; }
+.plan-reveal li:nth-child(3) { transition-delay: 0.1s; }
+.plan-reveal li:nth-child(4) { transition-delay: 0.15s; }
+.plan-reveal li:nth-child(5) { transition-delay: 0.2s; }
+.plan-reveal li:nth-child(6) { transition-delay: 0.25s; }
+.plan-reveal li:nth-child(7) { transition-delay: 0.3s; }
+.plan-reveal li:nth-child(8) { transition-delay: 0.35s; }
+.plan-reveal li:nth-child(9) { transition-delay: 0.4s; }
+.plan-reveal a { transition-delay: 0.4s; }
+@media (prefers-reduced-motion: reduce) {
+  .plan-card,
+  .plan-card::before,
+  .plan-reveal,
+  .plan-reveal li,
+  .plan-reveal a,
+  .plan-plus {
+    transition: none;
+  }
+}
