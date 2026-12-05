@@ -55,7 +55,7 @@ export function Hero() {
   const fade = (delay: number) => ({ style: { animationDelay: `${delay}s` } });
 
   return (
-    <section className="grain relative isolate overflow-hidden bg-a1-ink">
+    <section className="grain relative isolate overflow-hidden bg-a1-ink" data-glow>
       {/* Atmosphere */}
       <div className="grid-lines absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_40%,#000_10%,transparent_70%)]" aria-hidden />
       <div className="absolute -right-40 -top-40 h-[46rem] w-[46rem] rounded-full bg-[radial-gradient(circle,rgba(236,37,99,0.34),rgba(239,82,69,0.1)_45%,transparent_70%)]" aria-hidden />
