@@ -9,6 +9,7 @@ import { LensCta } from "@/components/LensCta";
 import { Hero } from "@/components/Hero";
 import { Launches } from "@/components/Launches";
 import { EcommerceShowcase } from "@/components/EcommerceShowcase";
+import { CircleReveal } from "@/components/CircleReveal";
 import { ClientPortfolio } from "@/components/ClientPortfolio";
 import { Industries } from "@/components/Industries";
 import { Marquee } from "@/components/Marquee";
@@ -49,6 +50,7 @@ export default function HomePage() {
       <Services />
       <Launches />
       <EcommerceShowcase />
+      <CircleReveal />
       <ClientPortfolio onlyNew />
       <WebsitePlansTeaser />
       <Statement />
