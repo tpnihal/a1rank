@@ -1,7 +1,7 @@
 import { SITE } from "@/lib/site";
 
 /** Pages that have an Arabic version. English path ("" is the home page) -> Arabic path. */
-export const AR_PAGES = ["", "/services", "/contact"] as const;
+export const AR_PAGES = ["", "/services", "/contact", "/ai-digital"] as const;
 
 const normal = (p: string) => (p === "/" ? "" : p.replace(/\/$/, ""));
 
