@@ -5,6 +5,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { serviceHref, type Service } from "@/lib/site";
 import { ArrowUpRight, ServiceIcon } from "./Icons";
+import { AI_SLUGS, MENU_TAGS } from "./MenuIcons";
 
 const glass = "rounded-xl border border-white/15 bg-white/[0.08] backdrop-blur-sm";
 const line = (w: string, tone = "bg-white/25") => <i className={`block h-1.5 rounded-full ${tone}`} style={{ width: w }} />;
@@ -185,37 +186,45 @@ const SCENES: Record<string, ReactNode> = {
 
 /** Right-hand panel of the services menu: shows artwork for the service being hovered. */
 export function MenuPreview({ service, onNavigate }: { service: Service; onNavigate: () => void }) {
+  const ai = AI_SLUGS.has(service.slug);
   return (
     <a
       href={serviceHref(service)}
       onClick={onNavigate}
-      className="group/card relative flex min-h-[17rem] flex-col overflow-hidden rounded-3xl border border-white/12 bg-a1-coal text-white"
+      className="group/card relative flex min-h-[17rem] rounded-3xl bg-[linear-gradient(150deg,rgba(255,255,255,0.28),rgba(255,255,255,0.06)_35%,rgba(236,37,99,0.55))] p-px text-white"
       tabIndex={-1}
       aria-hidden
     >
-      <span className="absolute -right-16 -top-16 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(236,37,99,0.5),transparent_68%)]" />
-      <span className="absolute -bottom-20 -left-16 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(239,82,69,0.35),transparent_68%)]" />
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={service.slug}
-          initial={{ opacity: 0, y: 10, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: -8, scale: 0.98 }}
-          transition={{ duration: 0.18, ease: "easeOut" }}
-          className="relative flex flex-1 flex-col p-4"
-        >
-          <span className="block h-[10.5rem]">{SCENES[service.slug]}</span>
-          <span className="mt-auto flex items-end justify-between gap-3 pt-4">
-            <span>
-              <span className="eyebrow block !text-[0.6rem] text-a1-coral">{service.label}</span>
-              <span className="mt-1 block font-display text-[1.05rem] font-extrabold leading-tight">{service.menuTitle}</span>
+      <span className="relative flex flex-1 flex-col overflow-hidden rounded-[calc(1.5rem-1px)] bg-a1-coal">
+        <span className="mm-grid absolute inset-0 opacity-70" />
+        <span className="absolute -right-16 -top-16 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(236,37,99,0.5),transparent_68%)]" />
+        <span className="absolute -bottom-20 -left-16 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(239,82,69,0.35),transparent_68%)]" />
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={service.slug}
+            initial={{ opacity: 0, y: 10, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
+            className="relative flex flex-1 flex-col p-4"
+          >
+            <span className="block h-[10.5rem]">{SCENES[service.slug]}</span>
+            <span className="mt-auto flex items-end justify-between gap-3 pt-4">
+              <span>
+                <span className="flex items-center gap-2">
+                  <span className="eyebrow !text-[0.6rem] text-a1-coral">{service.label}</span>
+                  {ai ? <span className="rounded-full bg-a1-gradient px-1.5 py-[1px] font-mono text-[0.54rem] font-bold tracking-wider">AI</span> : null}
+                </span>
+                <span className="mt-1 block font-display text-[1.05rem] font-extrabold leading-tight">{service.menuTitle}</span>
+                <span className="mt-1 block font-mono text-[0.64rem] uppercase tracking-[0.08em] text-a1-ash">{MENU_TAGS[service.slug]}</span>
+              </span>
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-a1-ink shadow-[0_0_0_6px_rgba(255,255,255,0.08)] transition group-hover/card:rotate-45 group-hover/card:bg-a1-gradient group-hover/card:text-white">
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </span>
             </span>
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-a1-ink transition group-hover/card:rotate-45">
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </span>
-          </span>
-        </motion.span>
-      </AnimatePresence>
+          </motion.span>
+        </AnimatePresence>
+      </span>
     </a>
   );
 }

@@ -9,7 +9,8 @@ import { INDUSTRIES, NAV, SERVICES, serviceHref } from "@/lib/site";
 import { LangSwitch } from "./LangSwitch";
 import { Logo } from "./Logo";
 import { MenuPreview } from "./MenuPreview";
-import { ArrowRight, ArrowUpRight, ServiceIcon } from "./Icons";
+import { AI_SLUGS, MENU_TAGS, MENU_TITLES, MenuIcon, MenuIconDefs } from "./MenuIcons";
+import { ArrowRight, ArrowUpRight } from "./Icons";
 
 type MenuKey = "/services" | "/industries";
 
@@ -40,16 +41,35 @@ function Chevron({ open }: { open: boolean }) {
 
 function ServicesMenu({ close }: { close: () => void }) {
   const [preview, setPreview] = useState(SERVICES[0].slug);
+  const panel = useRef<HTMLDivElement>(null);
+  // Pointer-following glow: written straight to CSS variables, so moving the mouse never re-renders.
+  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = panel.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    el.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
   return (
-    <>
-      <div className="grid gap-8 p-7 lg:grid-cols-[1fr_1fr_1fr_17.5rem] xl:p-8">
-        {SERVICE_GROUPS.map((g) => (
+    <div ref={panel} onMouseMove={onMove} className="relative">
+      <MenuIconDefs />
+      <div className="mm-glow pointer-events-none absolute inset-0" aria-hidden />
+      <div className="mm-grid pointer-events-none absolute inset-0" aria-hidden />
+      <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-a1-pink/70 to-transparent" aria-hidden />
+      <div className="relative grid gap-6 p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_17.5rem] xl:gap-7 xl:p-7">
+        {SERVICE_GROUPS.map((g, gi) => (
           <div key={g.heading}>
-            <p className="eyebrow px-3 !text-[0.66rem] text-a1-stone">{g.heading}</p>
-            <ul className="mt-3 space-y-0.5">
+            <p className="flex items-center gap-2.5 px-2.5 font-mono text-[0.66rem] uppercase tracking-[0.16em] text-a1-ash">
+              <span className="grad-text font-bold">0{gi + 1}</span>
+              {g.heading}
+              <i className="h-px flex-1 bg-gradient-to-r from-white/15 to-transparent" />
+            </p>
+            <ul className="mt-3 space-y-1">
               {g.slugs.map((slug) => {
                 const s = SERVICES.find((x) => x.slug === slug);
                 if (!s) return null;
+                const on = preview === slug;
+                const ai = AI_SLUGS.has(slug);
                 return (
                   <li key={slug}>
                     <Link
@@ -57,19 +77,33 @@ function ServicesMenu({ close }: { close: () => void }) {
                       onClick={close}
                       onMouseEnter={() => setPreview(slug)}
                       onFocus={() => setPreview(slug)}
-                      className={`group/item flex items-start gap-3 rounded-2xl px-3 py-2.5 transition hover:bg-white/[0.07] ${preview === slug ? "bg-white/[0.07]" : ""}`}
+                      className={`group/item relative flex items-center gap-3.5 rounded-2xl border px-2.5 py-2 transition duration-200 ${
+                        on ? "border-white/[0.12] bg-white/[0.06]" : "border-transparent hover:border-white/10 hover:bg-white/[0.04]"
+                      }`}
                     >
                       <span
-                        className={`mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl transition group-hover/item:bg-a1-gradient group-hover/item:text-white ${
-                          preview === slug ? "bg-a1-gradient text-white" : "bg-white/[0.07] text-a1-coral"
+                        className={`mi-tile relative grid h-12 w-12 shrink-0 place-items-center rounded-[0.95rem] border transition duration-300 motion-safe:group-hover/item:-translate-y-0.5 motion-safe:group-hover/item:scale-105 ${
+                          on
+                            ? "mi-on border-transparent bg-a1-gradient shadow-[0_10px_28px_-8px_rgba(236,37,99,0.75)]"
+                            : "border-white/10 bg-gradient-to-br from-white/[0.10] to-white/[0.02]"
                         }`}
                       >
-                        <ServiceIcon name={s.icon} className="h-[1.1rem] w-[1.1rem]" />
+                        <MenuIcon slug={slug} className="h-[1.6rem] w-[1.6rem]" />
                       </span>
-                      <span>
-                        <span className="block text-[0.95rem] font-bold leading-snug text-white">{s.menuTitle}</span>
-                        <span className="mt-0.5 block text-[0.82rem] leading-snug text-a1-ash">{s.menuLine}</span>
+                      <span className="min-w-0 flex-1 pr-5">
+                        <span className="flex items-center gap-2 whitespace-nowrap">
+                          <span className="text-[0.95rem] font-bold leading-tight text-white">{MENU_TITLES[slug] ?? s.menuTitle}</span>
+                          {ai ? (
+                            <span className="shrink-0 rounded-full bg-a1-gradient px-1.5 py-[1px] font-mono text-[0.56rem] font-bold tracking-wider text-white">AI</span>
+                          ) : null}
+                        </span>
+                        <span className={`mt-1 block font-mono text-[0.68rem] uppercase tracking-[0.08em] transition ${on ? "text-a1-coral" : "text-a1-stone group-hover/item:text-a1-ash"}`}>
+                          {MENU_TAGS[slug]}
+                        </span>
                       </span>
+                      <ArrowRight
+                        className={`absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 transition duration-200 ${on ? "text-white opacity-100" : "-ml-1.5 text-white/60 opacity-0 group-hover/item:ml-0 group-hover/item:opacity-100"}`}
+                      />
                     </Link>
                   </li>
                 );
@@ -79,18 +113,21 @@ function ServicesMenu({ close }: { close: () => void }) {
         ))}
         <MenuPreview service={SERVICES.find((x) => x.slug === preview) ?? SERVICES[0]} onNavigate={close} />
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-8 py-4 text-[0.88rem]">
-        <p className="text-a1-ash">
+      <div className="relative flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-7 py-3.5 text-[0.86rem]">
+        <p className="flex items-center gap-3 text-a1-ash">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-a1-pink/40 bg-a1-pink/10 px-2.5 py-1 font-mono text-[0.62rem] font-bold uppercase tracking-[0.14em] text-white">
+            <i className="h-1.5 w-1.5 rounded-full bg-a1-coral motion-safe:animate-pulse" /> AI-powered
+          </span>
           Not sure which one you need?{" "}
           <Link href="/contact" onClick={close} className="font-bold text-white underline-offset-4 hover:underline">
             Talk to us
           </Link>
         </p>
-        <Link href="/services" onClick={close} className="inline-flex items-center gap-2 font-bold text-white hover:text-a1-coral">
-          View all services <ArrowRight className="h-4 w-4" />
+        <Link href="/services" onClick={close} className="group/all inline-flex items-center gap-2 font-bold text-white hover:text-a1-coral">
+          View all services <ArrowRight className="h-4 w-4 transition group-hover/all:translate-x-1" />
         </Link>
       </div>
-    </>
+    </div>
   );
 }
 
