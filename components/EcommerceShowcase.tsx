@@ -139,7 +139,7 @@ export function EcommerceShowcase() {
   };
 
   return (
-    <section ref={section} id="ecommerce-showcase" data-glow className="souq-track relative bg-white text-a1-ink">
+    <section ref={section} id="ecommerce-showcase" className="souq-track relative bg-white text-a1-ink">
       <div className="souq-pin relative overflow-x-clip py-16 md:py-24">
         {/* soft AI backdrop: faint grid + coral / violet light */}
         <div aria-hidden className="souq-backdrop pointer-events-none absolute inset-0" />
