@@ -28,6 +28,7 @@ export const SOCIALS = [
 
 export const NAV = [
   { label: "Services", href: "/services" },
+  { label: "AI Digital", href: "/ai-digital" },
   { label: "About Us", href: "/about" },
   { label: "Our Works", href: "/works" },
   { label: "Industries", href: "/industries" },

@@ -14,6 +14,9 @@ export function ArHeader() {
           <Link href="/ar/services" className="hidden rounded-full px-4 py-2 text-[0.95rem] font-semibold text-a1-ash transition hover:bg-white/10 hover:text-white sm:inline-flex">
             الخدمات
           </Link>
+          <Link href="/ar/ai-digital" className="hidden rounded-full px-4 py-2 text-[0.95rem] font-semibold text-a1-ash transition hover:bg-white/10 hover:text-white md:inline-flex">
+            الذكاء الاصطناعي
+          </Link>
           <LangSwitch />
           <Link href="/ar/contact" className="inline-flex whitespace-nowrap rounded-full bg-a1-gradient px-4 py-2.5 text-[0.88rem] font-bold text-white shadow-glow transition hover:-translate-y-0.5 sm:px-5">
             اطلب عرض سعر

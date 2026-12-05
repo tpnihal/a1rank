@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...bilingual("", 1, "weekly"),
     ...bilingual("/services", 0.9),
     ...bilingual("/contact", 0.7),
+    ...bilingual("/ai-digital", 0.9),
     page("/website-plans", 0.9),
     page("/web-apps", 0.9),
     page("/website-audit", 0.9),
