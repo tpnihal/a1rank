@@ -27,7 +27,7 @@ export function AuditTeaser() {
   }
 
   return (
-    <section id="audit" className="section grain relative overflow-hidden bg-a1-ink">
+    <section id="audit" className="section grain relative overflow-hidden bg-a1-ink" data-glow>
       <div className="grid-lines absolute inset-0 [mask-image:radial-gradient(ellipse_at_50%_50%,#000,transparent_72%)]" aria-hidden />
       <div className="wrap relative">
         <div className="relative overflow-hidden rounded-[2rem] border border-white/12 bg-a1-coal p-6 md:p-12">

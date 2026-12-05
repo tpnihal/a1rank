@@ -19,6 +19,7 @@ import { Services } from "@/components/Services";
 import { Statement } from "@/components/Statement";
 import { WebsitePlansTeaser } from "@/components/WebsitePlans";
 import { Works } from "@/components/Works";
+import { GlowCursorLazy } from "@/components/GlowCursorLazy";
 
 const HOME_FAQ = [
   { q: "What does A1 Rank do?", a: "A1 Rank is a Dubai digital marketing agency. We run social media, SEO, Meta and Google Ads, build websites and web apps, produce photo, video and AI content, and set up AI automation for businesses across the UAE." },
@@ -66,6 +67,7 @@ export default function HomePage() {
       </section>
       <ReviewCta />
       <LensCta />
+      <GlowCursorLazy />
     </>
   );
 }

@@ -81,7 +81,7 @@ const TONE: Record<Tone, { card: string; icon: string; arrow: string; num: strin
 /** Services grid on a plain white panel: twelve 3D tilt cards, each with its own shape, staggered in a zigzag on desktop. */
 export function Services() {
   return (
-    <section id="services" className="bg-a1-ink px-2 py-3 md:px-4">
+    <section id="services" className="bg-a1-ink px-2 py-3 md:px-4" data-glow>
       <div className="relative overflow-clip rounded-[2rem] bg-white py-14 text-a1-ink md:rounded-[2.75rem] md:py-20">
         <div className="wrap relative">
           <div className="mb-9 flex flex-wrap items-end justify-between gap-x-12 gap-y-4">

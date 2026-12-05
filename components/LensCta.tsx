@@ -107,7 +107,7 @@ export function LensCta() {
   }, []);
 
   return (
-    <section id="enquiry" className="grain relative isolate overflow-hidden bg-a1-ink py-24 md:py-36">
+    <section id="enquiry" className="grain relative isolate overflow-hidden bg-a1-ink py-24 md:py-36" data-glow>
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_60%,rgba(255,255,255,0.07),transparent_55%)]" aria-hidden />
       <div className="absolute -left-40 bottom-0 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(236,37,99,0.18),transparent_65%)]" aria-hidden />
 

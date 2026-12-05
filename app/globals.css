@@ -468,3 +468,116 @@ html.ai-cursor * {
 .ai-cut {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 100%, 0 88%);
 }
+
+/* ---------- Homepage glow cursor (components/GlowCursor.tsx), only in [data-glow] sections ---------- */
+.glow-cursor > div {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  will-change: transform;
+}
+.glow-cursor__orb {
+  width: 240px;
+  height: 240px;
+  margin: -120px 0 0 -120px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 40% 42%, rgba(255, 255, 255, 0.25) 0%, rgba(239, 82, 69, 0.32) 20%, rgba(236, 37, 99, 0.22) 40%, rgba(139, 92, 246, 0.1) 58%, transparent 70%);
+  filter: blur(16px);
+}
+.glow-cursor__halo {
+  width: 520px;
+  height: 520px;
+  margin: -260px 0 0 -260px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(236, 37, 99, 0.1) 0%, rgba(167, 139, 250, 0.07) 40%, transparent 68%);
+}
+.glow-cursor__dot {
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 12px 2px rgba(239, 82, 69, 0.85);
+}
+html.glow-on [data-glow],
+html.glow-on [data-glow] * {
+  cursor: none;
+}
+html.glow-on [data-glow] :is(a, button, input, textarea, select, label, [role="button"]) {
+  cursor: pointer;
+}
+html.glow-on [data-glow] :is(input, textarea) {
+  cursor: text;
+}
+
+/* ---------- Souq showcase (components/EcommerceShowcase.tsx): pinned 3D device stage ---------- */
+@media (min-width: 1024px) and (min-height: 700px) {
+  .souq-track {
+    height: 300vh;
+  }
+  .souq-pin {
+    position: sticky;
+    top: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 6rem;
+    padding-bottom: 2.5rem;
+  }
+  .souq-pin > .wrap {
+    width: 100%;
+  }
+}
+.souq-backdrop {
+  background:
+    radial-gradient(40% 45% at 72% 50%, rgba(236, 37, 99, 0.1), transparent 70%),
+    radial-gradient(30% 35% at 85% 30%, rgba(139, 92, 246, 0.08), transparent 70%),
+    linear-gradient(rgba(12, 10, 11, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(12, 10, 11, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 56px 56px, 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 80% at 60% 50%, #000 40%, transparent 85%);
+}
+.souq-pad {
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(236, 37, 99, 0.35), rgba(239, 82, 69, 0.15) 50%, transparent 100%);
+  transform: perspective(600px) rotateX(70deg);
+}
+.souq-ring {
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(239, 82, 69, 0.0) 200deg, rgba(239, 82, 69, 0.45) 300deg, rgba(236, 37, 99, 0.7) 350deg, transparent 360deg);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  animation: souq-spin 9s linear infinite;
+}
+@keyframes souq-spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+.souq-scan {
+  background: linear-gradient(to bottom, transparent, rgba(236, 37, 99, 0.16) 70%, rgba(239, 82, 69, 0.65) 98%, transparent);
+  animation: souq-scan 1.4s ease-out 0.35s both;
+}
+@keyframes souq-scan {
+  from {
+    transform: translateY(-100%);
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(700%);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .souq-scan,
+  .souq-ring {
+    animation: none;
+    display: none;
+  }
+}
