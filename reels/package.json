@@ -1,0 +1,22 @@
+{
+  "name": "a1rank-reels",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A1 Rank Instagram reels built with Remotion",
+  "scripts": {
+    "studio": "remotion studio",
+    "render:sample": "remotion render A1SampleReel out/a1-sample-reel.mp4",
+    "render": "remotion render",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.546",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.546"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}
