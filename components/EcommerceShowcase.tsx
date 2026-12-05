@@ -8,13 +8,65 @@ import { ArrowUpRight } from "./Icons";
 import { Reveal } from "./Reveal";
 
 const URL = "https://souqonlinestore.com";
-const FEATURES = [
-  "Mobile-first storefront with category menus and search",
-  "Product pages with photos, key specs and similar products",
-  "Add to cart, wishlist and a WhatsApp price check on every product",
-  "Cash on delivery, genuine-product and fast UAE delivery messaging",
-  "Deals, banners and product carousels on the homepage",
-  "A dedicated mobile layout with a bottom app-style navigation bar",
+/** Short, scannable features: a line icon (24px grid, 1.75 stroke) and a two to four word label. */
+const FEATURES: { label: string; icon: ReactNode }[] = [
+  {
+    label: "Search & categories",
+    icon: (
+      <>
+        <circle cx="11" cy="11" r="7" />
+        <path d="M21 21l-4.3-4.3" />
+      </>
+    ),
+  },
+  {
+    label: "Rich product pages",
+    icon: (
+      <>
+        <rect x="3" y="3" width="18" height="18" rx="2.5" />
+        <circle cx="9" cy="9" r="2" />
+        <path d="M21 15l-4.1-4.1a2 2 0 0 0-2.8 0L5 20" />
+      </>
+    ),
+  },
+  {
+    label: "Cart & wishlist",
+    icon: (
+      <>
+        <circle cx="8.5" cy="20" r="1.25" />
+        <circle cx="18" cy="20" r="1.25" />
+        <path d="M2.5 3h2.2l2.6 12.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6" />
+      </>
+    ),
+  },
+  {
+    label: "WhatsApp price check",
+    icon: (
+      <>
+        <path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.5L3.5 20.5l1.4-4.6a8.4 8.4 0 1 1 15.6-4.3z" />
+        <path d="M9 10.5h6M9 13.5h3.5" />
+      </>
+    ),
+  },
+  {
+    label: "Cash on delivery",
+    icon: (
+      <>
+        <rect x="2.5" y="6" width="19" height="12" rx="2" />
+        <circle cx="12" cy="12" r="2.5" />
+        <path d="M6 12h.01M18 12h.01" />
+      </>
+    ),
+  },
+  {
+    label: "App-style mobile",
+    icon: (
+      <>
+        <rect x="6.5" y="2.5" width="11" height="19" rx="2.5" />
+        <path d="M6.5 17h11M10 19.3h.01M14 19.3h.01" />
+      </>
+    ),
+  },
 ];
 
 /** A screenshot that scrolls inside its frame as the section moves through the viewport. */
@@ -61,15 +113,24 @@ export function EcommerceShowcase() {
           <h2 className="mt-4 text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-[1.05]">
             Souq Online Store. <span className="grad-text">A full online shop.</span>
           </h2>
-          <p className="mt-4 text-neutral-600">
-            Our latest big ecommerce build: a UAE electronics store covering phones, laptops, gaming, audio and wearables, designed to look sharp and sell on desktop and on mobile.
-          </p>
-          <ul className="mt-6 space-y-2.5">
-            {FEATURES.map((f) => (
-              <li key={f} className="flex gap-3 text-[0.95rem]">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-a1-coral" aria-hidden />
-                {f}
-              </li>
+          <p className="mt-4 text-neutral-600">A UAE electronics store, built to sell on desktop and mobile.</p>
+          <ul className="mt-7 grid grid-cols-3 overflow-hidden rounded-2xl border border-black/10 bg-white">
+            {FEATURES.map((f, i) => (
+              <motion.li
+                key={f.label}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.45, delay: i * 0.06, ease: "easeOut" }}
+                className={`group flex flex-col items-center gap-3 px-2 py-5 text-center sm:py-6 ${i % 3 ? "border-l border-black/10" : ""} ${i > 2 ? "border-t border-black/10" : ""}`}
+              >
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-a1-gradient text-white shadow-[0_10px_22px_-10px_rgba(236,37,99,0.7)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105 sm:h-12 sm:w-12">
+                  <svg viewBox="0 0 24 24" className="h-5 w-5 sm:h-[1.4rem] sm:w-[1.4rem]" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    {f.icon}
+                  </svg>
+                </span>
+                <span className="text-[0.8rem] font-bold leading-tight sm:text-[0.9rem]">{f.label}</span>
+              </motion.li>
             ))}
           </ul>
           <div className="mt-8 flex flex-wrap gap-3">
