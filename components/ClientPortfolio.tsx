@@ -4,7 +4,7 @@ import { Reveal } from "./Reveal";
 /** Homepage block: more client websites, filterable by category. */
 export function ClientPortfolio({ onlyNew = false, id = "client-websites" }: { onlyNew?: boolean; id?: string }) {
   return (
-    <section id={id} className="relative overflow-x-clip bg-a1-ink py-16 md:py-24">
+    <section id={id} className={`relative overflow-x-clip bg-a1-ink ${onlyNew ? "pb-10 pt-4 md:pb-12 md:pt-6" : "py-16 md:py-24"}`}>
       <div className="wrap">
         <Reveal className="mx-auto mb-10 max-w-[44rem] text-center md:mb-12">
           <p className="eyebrow text-a1-coral">Client websites</p>

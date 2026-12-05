@@ -385,6 +385,40 @@ html[dir="rtl"] .keep-ls * {
     transform: rotate(135deg);
   }
 }
+/* Homepage plans row (desktop): hovering the row opens every card together, so the four cards stay
+   the same height with their buttons in line, instead of one tall card next to three short ones. */
+@media (hover: hover) and (min-width: 1024px) {
+  .plans-row .plan-reveal {
+    flex: 1 1 auto;
+  }
+  .plans-row .plan-reveal > div {
+    display: flex;
+    flex-direction: column;
+  }
+  .plans-row .plan-reveal > div > a {
+    margin-top: auto;
+  }
+  .plans-row .plan-reveal > div > ul {
+    margin-bottom: 1.25rem;
+  }
+  .plans-row:hover .plan-reveal {
+    grid-template-rows: 1fr;
+  }
+  .plans-row:hover .plan-reveal > div {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .plans-row:hover .plan-reveal :is(li, a) {
+    opacity: 1;
+    transform: none;
+  }
+  .plans-row:hover .plan-card::before {
+    opacity: 1;
+  }
+  .plans-row:hover .plan-plus {
+    transform: rotate(135deg);
+  }
+}
 .plan-reveal li:nth-child(2) { transition-delay: 0.05s; }
 .plan-reveal li:nth-child(3) { transition-delay: 0.1s; }
 .plan-reveal li:nth-child(4) { transition-delay: 0.15s; }

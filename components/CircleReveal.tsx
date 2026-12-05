@@ -9,42 +9,42 @@ import { useEffect, useRef } from "react";
  * the circle is drawn at full size and scaled down, so its edge stays sharp.
  * Reduced motion: the block is hidden and the page simply goes from white to dark.
  */
-const DOT = 84; // starting diameter in px
+const DOT = 120; // starting diameter in px
 
 export function CircleReveal() {
   const track = useRef<HTMLDivElement>(null);
   const start = useRef(0.05);
-  const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
+  const { scrollYProgress } = useScroll({ target: track, offset: ["start end", "start start"] });
 
   useEffect(() => {
     const set = () => {
       const vmax = Math.max(window.innerWidth, window.innerHeight);
-      start.current = DOT / (1.5 * vmax);
+      start.current = DOT / (1.6 * vmax);
     };
     set();
     window.addEventListener("resize", set, { passive: true });
     return () => window.removeEventListener("resize", set);
   }, []);
 
-  // Grow over the first 80% of the track, then hold full black for a beat.
+  // Grows while the block scrolls in (about 80% of one screen), so the screen is black in a few notches.
   const scale = useTransform(scrollYProgress, (p) => {
-    const t = Math.min(Math.max(p / 0.8, 0), 1);
-    const eased = t * t * t; // slow start, fast finish, like the reference
+    const t = Math.min(Math.max(p, 0), 1);
+    const eased = t * t; // quick but smooth
     return start.current + (1 - start.current) * eased;
   });
-  const arrow = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
+  const arrow = useTransform(scrollYProgress, [0, 0.35], [1, 0]);
 
   return (
-    <div ref={track} aria-hidden className="relative h-[160vh] bg-white motion-reduce:hidden md:h-[220vh]">
-      <div className="sticky top-0 h-screen overflow-hidden">
+    <div ref={track} aria-hidden className="relative h-[60vh] bg-white motion-reduce:hidden">
+      <div className="absolute inset-0 overflow-x-clip">
         <motion.div
           style={{ scale }}
-          className="absolute left-1/2 top-1/2 -ml-[75vmax] -mt-[75vmax] h-[150vmax] w-[150vmax] rounded-full bg-a1-ink will-change-transform"
+          className="absolute left-1/2 top-[70%] -ml-[80vmax] -mt-[80vmax] h-[160vmax] w-[160vmax] rounded-full bg-a1-ink will-change-transform"
         />
         <motion.svg
           style={{ opacity: arrow }}
           viewBox="0 0 24 24"
-          className="absolute left-1/2 top-1/2 -ml-3 -mt-3 h-6 w-6 text-white"
+          className="absolute left-1/2 top-[70%] -ml-3 -mt-3 h-6 w-6 text-white"
           fill="none"
           stroke="currentColor"
           strokeWidth={2}

@@ -6,10 +6,19 @@ import { useEffect, useMemo, useState } from "react";
 import { PROJECTS } from "@/lib/portfolio";
 import { ArrowRight, ArrowUpRight } from "./Icons";
 
+const HOME_NEXT = ["Pumex", "Sourcing Captain"];
+
 /** One laptop whose lid opens when scrolled into view; the screen cycles through every client website. */
 export function LaptopShowcase({ onlyNew = false }: { onlyNew?: boolean }) {
   const reduce = useReducedMotion();
-  const list = useMemo(() => PROJECTS.filter((p) => !(onlyNew && p.homeElsewhere)), [onlyNew]);
+  const list = useMemo(() => {
+    const all = PROJECTS.filter((p) => !(onlyNew && p.homeElsewhere));
+    if (!onlyNew) return all;
+    // Homepage: show these two right after the first project.
+    const lift = HOME_NEXT.map((n) => all.find((p) => p.name === n)).filter((p): p is (typeof all)[number] => Boolean(p));
+    const rest = all.filter((p) => !lift.includes(p));
+    return [...rest.slice(0, 1), ...lift, ...rest.slice(1)];
+  }, [onlyNew]);
   const [i, setI] = useState(0);
   const [open, setOpen] = useState(false);
   const [paused, setPaused] = useState(false);

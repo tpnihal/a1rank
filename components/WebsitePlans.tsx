@@ -62,10 +62,10 @@ export function WebsitePlanCards() {
 /** Compact homepage strip that points to the full Website Plans page. */
 export function WebsitePlansTeaser() {
   return (
-    <section id="website-plans" className="grain relative overflow-hidden bg-a1-ink py-16 md:py-20">
+    <section id="website-plans" className="grain relative overflow-hidden bg-a1-ink pb-14 pt-6 md:pb-16 md:pt-8">
       <div className="absolute left-1/2 top-0 h-[22rem] w-[52rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(236,37,99,0.16),transparent_65%)]" aria-hidden />
       <div className="wrap relative">
-        <div className="mb-9 flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
           <Reveal>
             <p className="eyebrow text-a1-coral">Website plans · one-time price</p>
             <h2 className="section-title mt-4">
@@ -78,15 +78,15 @@ export function WebsitePlansTeaser() {
             </Link>
           </Reveal>
         </div>
-        <ul className="grid grid-cols-2 items-start gap-3 lg:grid-cols-4">
+        <ul className="plans-row grid grid-cols-2 items-start gap-3 lg:grid-cols-4 lg:items-stretch">
           {WEBSITE_PLANS.map((p, i) => {
             const hot = Boolean(p.badge);
             return (
-              <Reveal as="li" key={p.slug} delay={i * 0.06} className="max-lg:has-[.is-open]:col-span-2">
+              <Reveal as="li" key={p.slug} delay={i * 0.06} className="max-lg:has-[.is-open]:col-span-2 lg:h-full">
                 <PlanCard
                   hot={hot}
                   toggleLabel="Features"
-                  className={`flex cursor-pointer flex-col gap-3 rounded-3xl p-5 sm:p-6 ${hot ? "bg-a1-gradient shadow-glow" : "border border-white/12 bg-a1-coal"}`}
+                  className={`flex cursor-pointer flex-col gap-3 rounded-3xl p-5 sm:p-6 lg:h-full ${hot ? "bg-a1-gradient shadow-glow" : "border border-white/12 bg-a1-coal"}`}
                   head={
                     <>
                       {p.badge ? (
