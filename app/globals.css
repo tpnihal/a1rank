@@ -595,11 +595,11 @@ html.glow-on [data-glow] :is(input, textarea) {
 .mi-tile .mi-b { fill: var(--mi-b); }
 .mi-tile .mi-bs { stroke: var(--mi-b); }
 .mi-tile .mi-as { stroke: var(--mi-a); }
-.mm-glow {
-  background: radial-gradient(420px circle at var(--mx, 70%) var(--my, 0%), rgba(236, 37, 99, 0.22), rgba(239, 82, 69, 0.06) 40%, transparent 70%);
-}
 .mm-grid {
   background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size: 36px 36px;
   mask-image: linear-gradient(to bottom, #000, transparent 90%);
+}
+.mm-glow-light {
+  background: radial-gradient(360px circle at var(--mx, 30%) var(--my, 30%), rgba(236, 37, 99, 0.07), transparent 70%);
 }

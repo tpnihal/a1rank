@@ -110,22 +110,6 @@ const ICONS: Record<string, ReactNode> = {
   ),
 };
 
-/** Short, scannable tag shown under each menu item (instead of a full sentence). */
-export const MENU_TAGS: Record<string, string> = {
-  "digital-marketing-strategy": "90-day growth plan",
-  "social-media-management": "Reels · Posts · Community",
-  "seo-google-business-profile": "Rank on Google & Maps",
-  "meta-google-ads": "Leads, not likes",
-  "web-app-development": "HR · Real estate · POS",
-  "website-design-development": "From AED 799",
-  "software-development": "Built for your process",
-  "ai-agents-automation": "Replies in seconds",
-  "graphic-design-branding": "Logo · Identity · Print",
-  "photography-videography": "Real shoots in Dubai",
-  "ai-video-creative-content": "Reels made with AI",
-  "analytics-reporting-lead-generation": "Track every lead",
-};
-
 export const AI_SLUGS = new Set(["ai-agents-automation", "ai-video-creative-content"]);
 
 export function MenuIcon({ slug, className = "h-6 w-6" }: { slug: string; className?: string }) {
@@ -159,4 +143,10 @@ export const MENU_TITLES: Record<string, string> = {
   "ai-video-creative-content": "AI Video & Content",
   "analytics-reporting-lead-generation": "Analytics & Leads",
   "photography-videography": "Photo & Video",
+};
+
+/** One-line descriptions for the menu where the full line would wrap. */
+export const MENU_LINES: Record<string, string> = {
+  "social-media-management": "Content, reels and community",
+  "seo-google-business-profile": "Get found on Google and Maps",
 };

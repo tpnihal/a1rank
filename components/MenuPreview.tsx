@@ -2,10 +2,10 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { serviceHref, type Service } from "@/lib/site";
 import { ArrowUpRight, ServiceIcon } from "./Icons";
-import { AI_SLUGS, MENU_TAGS } from "./MenuIcons";
 
 const glass = "rounded-xl border border-white/15 bg-white/[0.08] backdrop-blur-sm";
 const line = (w: string, tone = "bg-white/25") => <i className={`block h-1.5 rounded-full ${tone}`} style={{ width: w }} />;
@@ -184,47 +184,47 @@ const SCENES: Record<string, ReactNode> = {
   ),
 };
 
-/** Right-hand panel of the services menu: shows artwork for the service being hovered. */
+/** Right-hand card of the services menu: a live preview of the hovered service plus a clear next step. */
 export function MenuPreview({ service, onNavigate }: { service: Service; onNavigate: () => void }) {
-  const ai = AI_SLUGS.has(service.slug);
   return (
-    <a
-      href={serviceHref(service)}
-      onClick={onNavigate}
-      className="group/card relative flex min-h-[17rem] rounded-3xl bg-[linear-gradient(150deg,rgba(255,255,255,0.28),rgba(255,255,255,0.06)_35%,rgba(236,37,99,0.55))] p-px text-white"
-      tabIndex={-1}
-      aria-hidden
-    >
-      <span className="relative flex flex-1 flex-col overflow-hidden rounded-[calc(1.5rem-1px)] bg-a1-coal">
-        <span className="mm-grid absolute inset-0 opacity-70" />
-        <span className="absolute -right-16 -top-16 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(236,37,99,0.5),transparent_68%)]" />
-        <span className="absolute -bottom-20 -left-16 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(239,82,69,0.35),transparent_68%)]" />
+    <div className="relative flex flex-col overflow-hidden rounded-[1.6rem] bg-a1-ink p-5 text-white">
+      <span className="mm-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden />
+      <span className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-[radial-gradient(circle,rgba(236,37,99,0.55),transparent_68%)]" aria-hidden />
+      <span className="pointer-events-none absolute -bottom-24 -left-20 h-60 w-60 rounded-full bg-[radial-gradient(circle,rgba(239,82,69,0.3),transparent_68%)]" aria-hidden />
+
+      <a href={serviceHref(service)} onClick={onNavigate} tabIndex={-1} aria-hidden className="group/card relative block">
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={service.slug}
-            initial={{ opacity: 0, y: 10, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="relative flex flex-1 flex-col p-4"
+            className="block"
           >
-            <span className="block h-[10.5rem]">{SCENES[service.slug]}</span>
-            <span className="mt-auto flex items-end justify-between gap-3 pt-4">
-              <span>
-                <span className="flex items-center gap-2">
-                  <span className="eyebrow !text-[0.6rem] text-a1-coral">{service.label}</span>
-                  {ai ? <span className="rounded-full bg-a1-gradient px-1.5 py-[1px] font-mono text-[0.54rem] font-bold tracking-wider">AI</span> : null}
-                </span>
-                <span className="mt-1 block font-display text-[1.05rem] font-extrabold leading-tight">{service.menuTitle}</span>
-                <span className="mt-1 block font-mono text-[0.64rem] uppercase tracking-[0.08em] text-a1-ash">{MENU_TAGS[service.slug]}</span>
-              </span>
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-a1-ink shadow-[0_0_0_6px_rgba(255,255,255,0.08)] transition group-hover/card:rotate-45 group-hover/card:bg-a1-gradient group-hover/card:text-white">
-                <ArrowUpRight className="h-3.5 w-3.5" />
+            <span className="block h-[8.5rem]">{SCENES[service.slug]}</span>
+            <span className="mt-3 flex items-center justify-between gap-3">
+              <span className="font-display text-[0.95rem] font-bold leading-tight">{service.menuTitle}</span>
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white/10 transition group-hover/card:rotate-45 group-hover/card:bg-a1-gradient">
+                <ArrowUpRight className="h-3 w-3" />
               </span>
             </span>
           </motion.span>
         </AnimatePresence>
-      </span>
-    </a>
+      </a>
+
+      <span className="relative my-4 block h-px bg-white/10" />
+
+      <p className="relative font-mono text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-a1-coral">Not sure where to start?</p>
+      <p className="relative mt-1.5 font-display text-[1.2rem] font-extrabold leading-tight">Get a free growth plan for your business.</p>
+      <div className="relative mt-auto flex items-center gap-4 pt-4">
+        <Link href="/contact" onClick={onNavigate} className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-white px-4 py-2.5 text-[0.85rem] font-bold text-a1-ink transition hover:-translate-y-0.5 hover:bg-a1-blush">
+          Talk to an expert <ArrowUpRight className="h-3.5 w-3.5" />
+        </Link>
+        <Link href="/services" onClick={onNavigate} className="inline-flex items-center gap-1.5 whitespace-nowrap text-[0.85rem] font-bold text-white/85 hover:text-white">
+          All services <ArrowUpRight className="h-3.5 w-3.5" />
+        </Link>
+      </div>
+    </div>
   );
 }
