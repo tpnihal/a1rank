@@ -10,6 +10,7 @@ import { Ad799V4, ad799V4Duration } from "./Ad799V4";
 import { Ad799V5, ad799V5Duration } from "./Ad799V5";
 import { Ad799V6, ad799V6Duration } from "./Ad799V6";
 import { UiKitDemo } from "./UiKitDemo";
+import { PresenterWebReel, presenterWebDuration } from "./PresenterWebReel";
 import React from "react";
 import { Composition } from "remotion";
 import { brand } from "./brand";
@@ -145,6 +146,7 @@ export const Root: React.FC = () => (
     <Composition id="A1Ad799" component={Ad799Reel} durationInFrames={ad799Duration} {...reel} />
     <Composition id="A1Ad799V4" component={Ad799V4} durationInFrames={ad799V4Duration} {...reel} />
     <Composition id="A1Ad799V5" component={Ad799V5} durationInFrames={ad799V5Duration} {...reel} />
+    <Composition id="A1PresenterWeb" component={PresenterWebReel} durationInFrames={presenterWebDuration} {...reel} />
     <Composition id="A1Ad799V6" component={Ad799V6} durationInFrames={ad799V6Duration} {...reel} />
     <Composition id="A1Smm999Hook" component={Smm999Reel} defaultProps={{ hookVideo: true }} durationInFrames={smm999Duration} {...reel} />
     <Composition id="A1Smm999" component={Smm999Reel} durationInFrames={smm999Duration} {...reel} />
