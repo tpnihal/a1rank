@@ -92,7 +92,7 @@ export function Hero() {
             <Link href="/website-audit" className="btn-primary">
               Run a Free Website Audit <ArrowRight />
             </Link>
-            <Link href="/#works" className="btn-ghost">
+            <Link href="/#latest-websites" className="btn-ghost">
               View Our Works
             </Link>
           </div>
