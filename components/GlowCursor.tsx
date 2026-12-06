@@ -3,79 +3,156 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Soft "AI" glow that trails the pointer, only inside sections marked with `data-glow`.
- * A small dot follows the pointer closely and a blurred coral → pink → violet orb lags behind it.
- * Real mouse only (no touch), switched off for prefers-reduced-motion. It is fixed, pointer-events
- * none and moves with transform/opacity only, so there is no layout shift and no paint of the page.
+ * Spark trail for the pointer, only inside sections marked with `data-glow`.
+ * Nothing is drawn while the mouse rests: moving it throws out small soft sparks in mixed brand
+ * colours (coral, pink, plus amber and violet tints) that scatter, drift and fade away. Stopping
+ * the mouse lets the last sparks die out and the animation loop stops completely.
+ * Real mouse only (no touch), off for prefers-reduced-motion. One fixed canvas with
+ * pointer-events none, so there is no layout shift and the page itself is never repainted.
  */
+
+const COLOURS = [
+  "239,82,69", // coral
+  "240,70,81", // red
+  "236,37,99", // pink
+  "255,122,89", // light coral
+  "255,176,92", // amber
+  "255,120,190", // rose
+  "167,139,250", // violet
+];
+const MAX = 90;
+const SPRITE = 64;
+
+type Spark = { x: number; y: number; vx: number; vy: number; life: number; ttl: number; size: number; c: number };
+
 export default function GlowCursor() {
-  const dot = useRef<HTMLDivElement>(null);
-  const orb = useRef<HTMLDivElement>(null);
-  const halo = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const d = dot.current, o = orb.current, h = halo.current;
-    if (!d || !o || !h) return;
+    const canvas = ref.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
 
-    const root = document.documentElement;
-    root.classList.add("glow-ready");
-    let tx = -500, ty = -500; // pointer
-    let ox = tx, oy = ty; // orb (slow)
-    let hx = tx, hy = ty; // halo (slower)
-    let active = false;
+    // One soft glowing dot per colour, drawn once and reused for every spark.
+    const sprites = COLOURS.map((rgb) => {
+      const s = document.createElement("canvas");
+      s.width = s.height = SPRITE;
+      const g = s.getContext("2d")!;
+      const grad = g.createRadialGradient(SPRITE / 2, SPRITE / 2, 0, SPRITE / 2, SPRITE / 2, SPRITE / 2);
+      grad.addColorStop(0, "rgba(255,255,255,0.95)");
+      grad.addColorStop(0.12, `rgba(${rgb},0.9)`);
+      grad.addColorStop(0.4, `rgba(${rgb},0.28)`);
+      grad.addColorStop(1, `rgba(${rgb},0)`);
+      g.fillStyle = grad;
+      g.fillRect(0, 0, SPRITE, SPRITE);
+      return s;
+    });
+
+    let dpr = 1;
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(window.innerWidth * dpr);
+      canvas.height = Math.round(window.innerHeight * dpr);
+    };
+    resize();
+
+    const sparks: Spark[] = [];
     let raf = 0;
+    let last = 0;
+    let px = 0, py = 0, has = false;
+    let carry = 0; // travelled distance not yet turned into sparks
 
-    const show = (on: boolean) => {
-      if (on === active) return;
-      active = on;
-      root.classList.toggle("glow-on", on);
-      d.style.opacity = o.style.opacity = h.style.opacity = on ? "1" : "0";
-      if (on && !raf) raf = requestAnimationFrame(tick);
+    const tick = (now: number) => {
+      const dt = Math.min((now - last) / 16.67, 3) || 1;
+      last = now;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      ctx.globalCompositeOperation = "lighter";
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const p = sparks[i];
+        p.life += dt;
+        if (p.life >= p.ttl) {
+          sparks[i] = sparks[sparks.length - 1];
+          sparks.pop();
+          continue;
+        }
+        const drag = Math.pow(0.94, dt);
+        p.vx *= drag;
+        p.vy = p.vy * drag - 0.012 * dt; // drifts up a touch, like an ember
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        const t = p.life / p.ttl;
+        // quick fade in, long soft fade out
+        const a = t < 0.15 ? t / 0.15 : 1 - (t - 0.15) / 0.85;
+        const size = p.size * (1 - 0.55 * t);
+        ctx.globalAlpha = a * (0.4 + 0.6 * a);
+        ctx.drawImage(sprites[p.c], p.x - size / 2, p.y - size / 2, size, size);
+      }
+      ctx.globalAlpha = 1;
+      if (sparks.length) raf = requestAnimationFrame(tick);
+      else {
+        raf = 0;
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }
     };
 
-    const tick = () => {
-      ox += (tx - ox) * 0.14;
-      oy += (ty - oy) * 0.14;
-      hx += (tx - hx) * 0.06;
-      hy += (ty - hy) * 0.06;
-      d.style.transform = `translate3d(${tx}px,${ty}px,0)`;
-      o.style.transform = `translate3d(${ox}px,${oy}px,0)`;
-      h.style.transform = `translate3d(${hx}px,${hy}px,0)`;
-      const settled = Math.abs(tx - hx) < 0.3 && Math.abs(ty - hy) < 0.3;
-      raf = active || !settled ? requestAnimationFrame(tick) : 0;
+    const spawn = (x: number, y: number, dx: number, dy: number) => {
+      if (sparks.length >= MAX) return;
+      const ang = Math.random() * Math.PI * 2;
+      const speed = 0.3 + Math.random() * 1.5;
+      const big = Math.random() < 0.18;
+      sparks.push({
+        x: x + (Math.random() - 0.5) * 6,
+        y: y + (Math.random() - 0.5) * 6,
+        // scatter in every direction, with a little of the mouse's own momentum
+        vx: Math.cos(ang) * speed + dx * 0.05,
+        vy: Math.sin(ang) * speed + dy * 0.05,
+        life: 0,
+        ttl: 30 + Math.random() * 34, // frames at 60 fps: about 0.5 to 1.05 s
+        size: big ? 34 + Math.random() * 18 : 10 + Math.random() * 16,
+        c: (Math.random() * COLOURS.length) | 0,
+      });
     };
 
     const move = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
+      const x = e.clientX, y = e.clientY;
       const inZone = !!(e.target as Element | null)?.closest?.("[data-glow]");
-      if (inZone && !active) {
-        // jump in place instead of flying in from the last spot
-        ox = hx = tx = e.clientX;
-        oy = hy = ty = e.clientY;
+      if (!inZone || !has) {
+        px = x; py = y; has = inZone; carry = 0;
+        return;
       }
-      tx = e.clientX;
-      ty = e.clientY;
-      show(inZone);
+      const dx = x - px, dy = y - py;
+      const dist = Math.hypot(dx, dy);
+      px = x; py = y;
+      if (dist > 200) return; // a jump, not a move
+      carry += dist;
+      const n = Math.min(Math.floor(carry / 9), 6); // one spark every ~9 px of travel
+      if (!n) return;
+      carry -= n * 9;
+      for (let i = 0; i < n; i++) {
+        const f = (i + 1) / n;
+        spawn(x - dx * (1 - f), y - dy * (1 - f), dx, dy);
+      }
+      if (!raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(tick);
+      }
     };
-    const leave = () => show(false);
+    const leave = () => { has = false; };
 
     window.addEventListener("pointermove", move, { passive: true });
+    window.addEventListener("resize", resize, { passive: true });
     document.addEventListener("pointerleave", leave);
     return () => {
       cancelAnimationFrame(raf);
-      root.classList.remove("glow-ready", "glow-on");
       window.removeEventListener("pointermove", move);
+      window.removeEventListener("resize", resize);
       document.removeEventListener("pointerleave", leave);
     };
   }, []);
 
-  return (
-    <div aria-hidden className="glow-cursor">
-      <div ref={halo} className="glow-cursor__halo" />
-      <div ref={orb} className="glow-cursor__orb" />
-      <div ref={dot} className="glow-cursor__dot" />
-    </div>
-  );
+  return <canvas ref={ref} aria-hidden className="glow-cursor" />;
 }
