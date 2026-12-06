@@ -360,8 +360,12 @@ export type WebsitePlan = {
   priceNote: string;
   audience: string;
   badge?: string;
-  /** Shows the "Complete SEO FREE" badge on the card. */
+  /** Regular price shown struck through beside the offer price. */
+  oldPrice?: number;
+  /** Highlights the free SEO setup line in the feature list. */
   seoFree?: boolean;
+  /** Short note shown beside the "Year-End Offer" label on the card. */
+  offerNote?: string;
   inclusions: string[];
   cta: string;
 };
@@ -376,8 +380,9 @@ export const WEBSITE_PLANS: WebsitePlan[] = [
     priceNote: "One-time",
     audience: "For startups and new businesses that need a modern, SEO-friendly page online.",
     seoFree: true,
+    offerNote: "Complete SEO FREE",
     inclusions: [
-      "Complete SEO setup FREE",
+      "Complete SEO setup FREE (Year-End Offer, until 31 Dec 2026)",
       "1 custom-designed page, plus a 2nd page if you want one",
       "Mobile-first design",
       "WhatsApp, call and enquiry form buttons",
@@ -392,13 +397,14 @@ export const WEBSITE_PLANS: WebsitePlan[] = [
     slug: "business",
     name: "Business",
     kind: "5 to 10 pages",
-    price: 1299,
+    price: 1499,
     priceNote: "One-time",
     audience: "A fast, stunning business website. Our recommended plan for most businesses.",
     badge: "Recommended",
     seoFree: true,
+    offerNote: "Complete SEO FREE",
     inclusions: [
-      "Complete SEO setup FREE",
+      "Complete SEO setup FREE (Year-End Offer, until 31 Dec 2026)",
       "5 to 10 custom pages (you choose)",
       "Everything in Launch, plus:",
       "Service pages, gallery and testimonials",
@@ -414,7 +420,9 @@ export const WEBSITE_PLANS: WebsitePlan[] = [
     slug: "seo-pro",
     name: "SEO Pro",
     kind: "Up to 20 pages",
-    price: 1999,
+    price: 1899,
+    oldPrice: 2499,
+    offerNote: "Save AED 600",
     priceNote: "One-time",
     audience: "A multi-level, SEO-integrated website with room for every service you offer.",
     inclusions: [
@@ -553,6 +561,9 @@ export const WORK_CATEGORIES: ("All" | WorkCategory)[] = [
 
 export const INDUSTRIES = [
   { slug: "real-estate", image: "/images/stock/house-keys.jpg", name: "Real Estate", need: "Listings that generate qualified buyer and tenant enquiries.", services: ["Websites", "Meta Ads", "Video"] },
+  { slug: "rent-a-car", image: "/images/works/portfolio/seven-lines-desktop.webp", name: "Rent a Car", need: "More direct bookings from tourists and residents searching for a car today.", services: ["Websites", "Google Ads", "Local SEO"] },
+  { slug: "auto-spare-parts", image: "/images/works/portfolio/zamzam-desktop.webp", name: "Auto Spare Parts", need: "Part enquiries on WhatsApp from garages, traders and export buyers.", services: ["Catalogue sites", "SEO", "Meta Ads"] },
+  { slug: "gold-jewellery", image: "/images/works/regalskygold.jpg", name: "Gold & Jewellery", need: "Trust, live rates and walk-ins for bullion traders and jewellery showrooms.", services: ["Websites", "Social", "Photography"] },
   { slug: "restaurants-cafes", image: "/images/stock/restaurant-interior.jpg", name: "Restaurants & Cafés", need: "Full tables from Instagram, Google Maps and delivery apps.", services: ["Social", "Photography", "Local SEO"] },
   { slug: "healthcare-clinics", image: "/images/stock/dental-clinic.jpg", name: "Healthcare & Clinics", need: "Patients who find you first and trust you before they call.", services: ["Local SEO", "Websites", "Google Ads"] },
   { slug: "ecommerce-retail", image: "/images/stock/retail-store.jpg", name: "E-commerce & Retail", need: "Stores that convert, with ads that pay for themselves.", services: ["Online stores", "Ads", "AI video"] },

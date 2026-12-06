@@ -27,6 +27,66 @@ export const INDUSTRY_DETAILS: Record<string, IndustryDetail> = {
       { q: "Can leads go straight into our CRM?", a: "Yes. Enquiries from forms, ads and WhatsApp can be routed into your CRM automatically." },
     ],
   },
+  "rent-a-car": {
+    headline: "Direct bookings for your fleet, not just marketplace leads.",
+    intro:
+      "Car rental in Dubai is searched thousands of times a day by tourists, residents and businesses. We help rental companies show up at that moment with a fast website, clear prices and a booking request that lands on WhatsApp in seconds.",
+    challenges: [
+      "Marketplaces and aggregators take a commission on every booking",
+      "Customers compare prices in minutes and book the first quick reply",
+      "Luxury and economy fleets need very different ads and audiences",
+    ],
+    plays: [
+      { title: "A fleet website that books", text: "Car pages with daily, weekly and monthly rates, filters by type and brand, and WhatsApp and call buttons on every car.", service: "website-design-development" },
+      { title: "Google Ads for ready renters", text: "Search campaigns for the cars, areas and airport pick-ups people are looking for right now.", service: "meta-google-ads" },
+      { title: "Google Maps and local SEO", text: "An optimised Business Profile, reviews and area pages so you appear for rent a car near me.", service: "seo-google-business-profile" },
+      { title: "Reels that show the cars", text: "Walk-around videos, delivery moments and offers that keep your fleet in front of followers.", service: "social-media-management" },
+    ],
+    faqs: [
+      { q: "Can customers send a booking request from the website?", a: "Yes. Each car can have a booking form or a WhatsApp button that sends the car, dates and pick-up location to your team." },
+      { q: "Can the website be in Arabic and English?", a: "Yes. We build bilingual websites so tourists and residents can both book easily." },
+    ],
+  },
+  "auto-spare-parts": {
+    headline: "Part enquiries from garages, traders and export buyers.",
+    intro:
+      "Spare parts buyers search by brand, model and part number, then message the first supplier who looks reliable. We build catalogue websites and campaigns for parts traders in Dubai, Sharjah and across the UAE that turn those searches into WhatsApp enquiries.",
+    challenges: [
+      "Thousands of parts with no simple way to show them online",
+      "Buyers in the GCC and Africa cannot find you outside the market",
+      "Enquiries arrive without the model or part details you need",
+    ],
+    plays: [
+      { title: "A catalogue website", text: "Brands, categories and a find-your-part form that sends the model, year and part number straight to WhatsApp.", service: "website-design-development" },
+      { title: "SEO by brand and part", text: "Pages built around what buyers search, such as brand, model and part type, in the UAE and export markets.", service: "seo-google-business-profile" },
+      { title: "Ads for trade and export buyers", text: "Meta and Google campaigns aimed at garages, fleet owners and importers in your target countries.", service: "meta-google-ads" },
+      { title: "Instant reply on WhatsApp", text: "An AI assistant collects the car details and passes ready enquiries to your sales team.", service: "ai-agents-automation" },
+    ],
+    faqs: [
+      { q: "We have thousands of parts. Do we need to upload all of them?", a: "No. Most suppliers start with brands and categories plus an enquiry form, then add product pages over time." },
+      { q: "Can you target buyers outside the UAE?", a: "Yes. Campaigns and SEO pages can be aimed at the GCC, Africa or any export market you serve." },
+    ],
+  },
+  "gold-jewellery": {
+    headline: "Trust first, then enquiries and walk-ins.",
+    intro:
+      "Gold and jewellery buyers want to see a real business, real pieces and today's rate before they visit. We help bullion traders, jewellery showrooms and gold labs across the UAE look as premium online as they do in the souq.",
+    challenges: [
+      "Buyers check rates and reputation before they visit a shop",
+      "Phone photos rarely do justice to fine jewellery",
+      "Many shops in the same market selling similar pieces",
+    ],
+    plays: [
+      { title: "A website with live rates", text: "Product pages, daily gold rates and WhatsApp price enquiries, in English and Arabic.", service: "website-design-development" },
+      { title: "Jewellery photography and reels", text: "Clean product shots, model shoots and reels that show the detail and shine of each piece.", service: "photography-videography" },
+      { title: "Daily social content", text: "Rate updates, new arrivals and festive collections posted on a steady calendar.", service: "social-media-management" },
+      { title: "Google Maps for the souq", text: "An optimised Business Profile and reviews so shoppers find your showroom first.", service: "seo-google-business-profile" },
+    ],
+    faqs: [
+      { q: "Can the website show the daily gold rate?", a: "Yes. Rates can be updated by your team each day or pulled in automatically from a rate feed you use." },
+      { q: "Do you create daily rate posts and stories?", a: "Yes. We design branded templates so rate updates and offers go out consistently." },
+    ],
+  },
   "restaurants-cafes": {
     headline: "Full tables, busy delivery and a feed people want to eat.",
     intro:

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CustomPackageNote } from "./CustomPackageNote";
 import { PACKAGES, PACKAGE_MINIMUM, formatAed } from "@/lib/site";
 import { ArrowRight, Check } from "./Icons";
 import { Reveal } from "./Reveal";
@@ -79,6 +80,7 @@ export function Packages() {
             );
           })}
         </ul>
+        <CustomPackageNote kind="marketing" className="mt-6" />
         <p className="mt-8 text-center text-[0.86rem] text-a1-stone">
           No online payment. Choosing a package opens an enquiry form and we reply with a tailored proposal.
         </p>

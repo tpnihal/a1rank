@@ -64,13 +64,17 @@ export function PlanCard({ className = "", hot, head, toggleLabel, children }: C
   );
 }
 
-export function SeoFreeBadge({ hot, label = "Complete SEO FREE" }: { hot?: boolean; label?: string }) {
+/** "Year-End Offer" ribbon label with a short two-or-three word note beside it. */
+export function OfferBadge({ hot, note, label = "Year-End Offer" }: { hot?: boolean; note: string; label?: string }) {
   return (
-    <span className={`inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.62rem] font-extrabold uppercase leading-none tracking-[0.08em] ${hot ? "bg-white text-a1-pink" : "bg-a1-gradient text-white"}`}>
-      <svg viewBox="0 0 16 16" className="h-3 w-3" fill="currentColor" aria-hidden>
-        <path d="M8 1l1.9 4.4 4.6.4-3.5 3.1 1.1 4.6L8 11.1 3.9 13.5 5 8.9 1.5 5.8l4.6-.4z" />
-      </svg>
-      {label}
+    <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 whitespace-nowrap text-[0.56rem] font-extrabold uppercase leading-none tracking-[0.04em] sm:text-[0.62rem] sm:tracking-[0.08em]">
+      <span className={`inline-flex items-center gap-1 rounded-full px-2 py-1 sm:px-2.5 ${hot ? "bg-white text-a1-pink" : "bg-a1-gradient text-white"}`}>
+        <svg viewBox="0 0 16 16" className="h-3 w-3 shrink-0" fill="currentColor" aria-hidden>
+          <path d="M8 1l1.9 4.4 4.6.4-3.5 3.1 1.1 4.6L8 11.1 3.9 13.5 5 8.9 1.5 5.8l4.6-.4z" />
+        </svg>
+        {label}
+      </span>
+      <span className={hot ? "text-white" : "text-a1-coral"}>{note}</span>
     </span>
   );
 }
