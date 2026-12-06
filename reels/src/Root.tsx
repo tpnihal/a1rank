@@ -13,6 +13,7 @@ import { UiKitDemo } from "./UiKitDemo";
 import { PresenterWebReel, presenterWebDuration } from "./PresenterWebReel";
 import { PageSpeedReel, pageSpeedDuration } from "./PageSpeedReel";
 import { PageSpeedReelV3, pageSpeedV3Duration } from "./PageSpeedReelV3";
+import { PageSpeedReelV4, pageSpeedV4Duration } from "./PageSpeedReelV4";
 import React from "react";
 import { Composition } from "remotion";
 import { brand } from "./brand";
@@ -149,6 +150,7 @@ export const Root: React.FC = () => (
     <Composition id="A1Ad799V4" component={Ad799V4} durationInFrames={ad799V4Duration} {...reel} />
     <Composition id="A1Ad799V5" component={Ad799V5} durationInFrames={ad799V5Duration} {...reel} />
     <Composition id="A1PresenterWeb" component={PresenterWebReel} durationInFrames={presenterWebDuration} {...reel} />
+    <Composition id="A1PageSpeedV4" component={PageSpeedReelV4} durationInFrames={pageSpeedV4Duration} {...reel} />
     <Composition id="A1PageSpeedV3" component={PageSpeedReelV3} durationInFrames={pageSpeedV3Duration} {...reel} />
     <Composition id="A1PageSpeed" component={PageSpeedReel} durationInFrames={pageSpeedDuration} {...reel} />
     <Composition id="A1Ad799V6" component={Ad799V6} durationInFrames={ad799V6Duration} {...reel} />
