@@ -128,8 +128,8 @@ export function EcommerceShowcase() {
         <div aria-hidden className="souq-backdrop pointer-events-none absolute inset-0 transition-opacity duration-700" style={{ opacity: yellow ? 0 : 1 }} />
 
         <div className="wrap relative grid items-center gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-12">
-          {/* ---------- left: story + features ---------- */}
-          <div>
+          {/* ---------- left: story + features (centred on phones) ---------- */}
+          <div className="text-center lg:text-left">
             <p className="inline-flex items-center gap-2 rounded-full bg-a1-ink px-3 py-1 font-mono text-[0.66rem] font-bold uppercase tracking-[0.18em] text-white">
               <span className="h-2 w-2 rounded-full" style={{ backgroundColor: SOUQ_YELLOW }} />
               Ecommerce · live store
@@ -138,7 +138,30 @@ export function EcommerceShowcase() {
             <p className="mt-3 text-neutral-800">A UAE electronics store, built to sell on desktop and mobile.</p>
 
             {/* five features on one drawn line */}
-            <div ref={route} className="relative mt-7 w-[320px] max-w-full" style={{ height: ROUTE_H }}>
+            <div ref={route}>
+            {/* phones: one straight vertical line, one centred column */}
+            <ul className="mt-6 flex flex-col items-center lg:hidden">
+              {POINTS.map((label, i) => (
+                <li key={label} className="flex flex-col items-center">
+                  {i > 0 && (
+                    <span
+                      aria-hidden
+                      className="my-1.5 h-6 w-0.5 origin-top rounded-full bg-a1-ink"
+                      style={{ transform: draw ? "scaleY(1)" : "scaleY(0)", transition: reduce ? undefined : `transform 0.3s ease-out ${i * 0.3 - 0.2}s` }}
+                    />
+                  )}
+                  <span
+                    className="flex flex-col items-center gap-1.5"
+                    style={{ opacity: draw ? 1 : 0, transition: reduce ? undefined : `opacity 0.35s ease-out ${i * 0.3}s` }}
+                  >
+                    <span aria-hidden className="h-3.5 w-3.5 rounded-full border-[3px] border-a1-ink bg-white" />
+                    <span className="text-[1rem] font-bold leading-none">{label}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            {/* desktop: zigzag line */}
+            <div className="relative mt-7 hidden w-[320px] max-w-full lg:block" style={{ height: ROUTE_H }}>
               <svg aria-hidden viewBox={`0 0 320 ${ROUTE_H}`} width="320" height={ROUTE_H} className="absolute left-0 top-0 overflow-visible" fill="none" stroke="#0c0a0b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d={ROUTE} pathLength={1} strokeDasharray="1" style={{ strokeDashoffset: draw ? 0 : 1, transition: reduce ? undefined : "stroke-dashoffset 1.6s ease-in-out" }} />
                 <g className="hidden lg:block">
@@ -162,8 +185,9 @@ export function EcommerceShowcase() {
                 ))}
               </ul>
             </div>
+            </div>
 
-            <div className="mt-1 flex flex-wrap gap-3 lg:mt-6">
+            <div className="mt-7 flex flex-wrap justify-center gap-3 lg:mt-6 lg:justify-start">
               <a href={URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-a1-ink px-5 py-3 text-[0.9rem] font-bold text-white transition hover:bg-black">
                 Visit souqonlinestore.com <ArrowUpRight />
               </a>
