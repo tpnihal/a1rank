@@ -602,3 +602,14 @@ html.ai-cursor * {
 .mm-glow-light {
   background: radial-gradient(360px circle at var(--mx, 30%) var(--my, 30%), rgba(236, 37, 99, 0.07), transparent 70%);
 }
+
+/* Laptop showcase: the device is sized from the viewport height so heading, laptop and caption share one screen. */
+.laptop-stage { max-width: 62rem; }
+.laptop-caption { max-width: 62rem; }
+@media (min-width: 768px) {
+  .laptop-stage, .laptop-caption { max-width: min(62rem, calc((100svh - 25rem) * 1.72)); }
+  .laptop-stage { min-width: 22rem; }
+  .laptop-caption { min-width: 34rem; }
+}
+.laptop-timer { animation: laptop-timer linear both; }
+@keyframes laptop-timer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
