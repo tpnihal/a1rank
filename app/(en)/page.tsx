@@ -19,6 +19,7 @@ import { ReviewCta } from "@/components/ReviewCta";
 import { Services } from "@/components/Services";
 import { Statement } from "@/components/Statement";
 import { WebsitePlansTeaser } from "@/components/WebsitePlans";
+import { TechStack } from "@/components/TechStack";
 import { GlowCursorLazy } from "@/components/GlowCursorLazy";
 
 const HOME_FAQ = [
@@ -52,6 +53,7 @@ export default function HomePage() {
       <EcommerceShowcase />
       <CircleReveal />
       <WebsitePlansTeaser />
+      <TechStack />
       <Statement />
       <Industries />
       <Packages />

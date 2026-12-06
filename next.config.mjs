@@ -16,7 +16,10 @@ const nextConfig = {
     return [{ source: "/:path*", has: [{ type: "host", value: "a1rank.com" }], destination: "https://www.a1rank.com/:path*", permanent: true }];
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/tech-icons.svg", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] },
+    ];
   },
 };
 
