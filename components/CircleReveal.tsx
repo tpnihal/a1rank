@@ -14,7 +14,7 @@ const DOT = 120; // starting diameter in px
 export function CircleReveal() {
   const track = useRef<HTMLDivElement>(null);
   const start = useRef(0.05);
-  const { scrollYProgress } = useScroll({ target: track, offset: ["start end", "start start"] });
+  const { scrollYProgress } = useScroll({ target: track, offset: ["start end", "start 0.4"] });
 
   useEffect(() => {
     const set = () => {
@@ -26,7 +26,7 @@ export function CircleReveal() {
     return () => window.removeEventListener("resize", set);
   }, []);
 
-  // Grows while the block scrolls in (about 80% of one screen), so the screen is black in a few notches.
+  // Grows while the block scrolls in (about half of one screen), so the screen is black in a few notches.
   const scale = useTransform(scrollYProgress, (p) => {
     const t = Math.min(Math.max(p, 0), 1);
     const eased = t * t; // quick but smooth
@@ -35,7 +35,7 @@ export function CircleReveal() {
   const arrow = useTransform(scrollYProgress, [0, 0.35], [1, 0]);
 
   return (
-    <div ref={track} aria-hidden className="relative h-[60vh] bg-white motion-reduce:hidden">
+    <div ref={track} aria-hidden className="relative h-[24vh] bg-white motion-reduce:hidden">
       <div className="absolute inset-0 overflow-x-clip">
         <motion.div
           style={{ scale }}
