@@ -12,7 +12,7 @@ import { INDUSTRIES } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Industries We Serve in the UAE",
   description:
-    "Digital marketing shaped around how each sector sells: real estate, restaurants, clinics, e-commerce, beauty, construction, education and hospitality.",
+    "Digital marketing shaped around how each sector sells: real estate, rent a car, auto spare parts, gold and jewellery, restaurants, clinics, e-commerce, beauty, construction, education and hospitality.",
   alternates: { canonical: "/industries" },
 };
 

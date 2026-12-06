@@ -3,9 +3,10 @@ import Link from "next/link";
 import { ServiceIcon, ArrowRight, Check } from "@/components/Icons";
 import { LogoMark } from "@/components/Logo";
 import { Reveal } from "@/components/Reveal";
-import { AR_FAQ, AR_PACKAGE_NAMES, AR_PROCESS, AR_SEO_FREE, AR_SERVICES, AR_WEBSITE_PLANS } from "@/lib/ar-content";
+import { AR_FAQ, AR_PACKAGE_NAMES, AR_OFFER_LABEL, AR_OFFER_NOTES, AR_PROCESS, AR_SERVICES, AR_WEBSITE_PLANS } from "@/lib/ar-content";
 import { arAlternates } from "@/lib/i18n";
-import { PlanCard, PlanFeatureList, SeoFreeBadge } from "@/components/PlanCard";
+import { CustomPackageNote } from "@/components/CustomPackageNote";
+import { PlanCard, PlanFeatureList, OfferBadge } from "@/components/PlanCard";
 import { PACKAGES, SERVICES, WEBSITE_PLANS, SITE } from "@/lib/site";
 
 const TITLE = "A1 Rank | وكالة تسويق رقمي في دبي: SEO ومواقع وإعلانات";
@@ -125,9 +126,10 @@ export default function ArabicHome() {
                       <>
                         <p className="text-[0.9rem] font-semibold text-white/80">{ar.kind}</p>
                         <h3 className="text-2xl font-extrabold">{ar.name}</h3>
-                        <span className="flex min-h-[1.4rem] items-center">{p.seoFree ? <SeoFreeBadge hot={hot} label={AR_SEO_FREE} /> : null}</span>
+                        <span className="flex min-h-[1.4rem] items-center">{AR_OFFER_NOTES[p.slug] ? <OfferBadge hot={hot} label={AR_OFFER_LABEL} note={AR_OFFER_NOTES[p.slug]} /> : null}</span>
                         <p className="mt-2 flex items-baseline gap-2">
                           {p.from ? <span className="text-[0.9rem]">من</span> : null}
+                          {p.oldPrice ? <s className="font-display text-xl font-semibold text-a1-ash" dir="ltr">{p.oldPrice.toLocaleString("en-US")}</s> : null}
                           <span className="font-display text-4xl font-extrabold" dir="ltr">{p.price.toLocaleString("en-US")}</span>
                           <span className="font-semibold">درهم</span>
                         </p>
@@ -142,6 +144,7 @@ export default function ArabicHome() {
               );
             })}
           </ul>
+          <CustomPackageNote kind="website" lang="ar" className="mt-6" />
         </div>
       </section>
 
@@ -164,7 +167,8 @@ export default function ArabicHome() {
               </li>
             ))}
           </ul>
-                  </div>
+          <CustomPackageNote kind="marketing" lang="ar" light className="mt-6" />
+        </div>
       </section>
 
       <section className="section bg-a1-ink" aria-labelledby="ar-process">

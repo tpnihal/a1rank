@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { WEBSITE_PLANS, formatAed } from "@/lib/site";
 import { ArrowRight } from "./Icons";
-import { PlanCard, PlanFeatureList, SeoFreeBadge } from "./PlanCard";
+import { CustomPackageNote } from "./CustomPackageNote";
+import { PlanCard, PlanFeatureList, OfferBadge } from "./PlanCard";
 import { Reveal } from "./Reveal";
 
 /** The four one-time website plans as full cards. */
 export function WebsitePlanCards() {
   return (
+    <>
     <ul className="grid gap-x-4 gap-y-7 sm:grid-cols-2 xl:grid-cols-4">
       {WEBSITE_PLANS.map((p, i) => {
         const hot = Boolean(p.badge);
@@ -26,9 +28,9 @@ export function WebsitePlanCards() {
               <div>
                 <p className={`eyebrow !text-[0.66rem] ${hot ? "text-white/90" : "text-a1-coral"}`}>{p.kind}</p>
                 <h3 className="mt-2 text-[2.1rem] font-extrabold tracking-[-0.03em]">{p.name}</h3>
-                {p.seoFree ? (
+                {p.offerNote ? (
                   <p className="mt-2">
-                    <SeoFreeBadge hot={hot} />
+                    <OfferBadge hot={hot} note={p.offerNote} />
                   </p>
                 ) : null}
                 <p className={`mt-2 text-[0.9rem] xl:min-h-[4.9em] ${hot ? "text-white/90" : "text-a1-ash"}`}>{p.audience}</p>
@@ -39,6 +41,12 @@ export function WebsitePlanCards() {
                 </p>
                 <p className="flex items-baseline gap-1.5 tabular-nums">
                   <span className={`font-mono text-[0.74rem] ${hot ? "text-white/90" : "text-a1-ash"}`}>AED</span>
+                  {p.oldPrice ? (
+                    <s className="font-display text-[1.3rem] font-semibold text-a1-ash">
+                      <span className="sr-only">Was AED </span>
+                      {formatAed(p.oldPrice)}
+                    </s>
+                  ) : null}
                   <span className="font-display text-[2.7rem] font-bold leading-none tracking-[-0.02em]">{formatAed(p.price)}</span>
                 </p>
                 <p className={`mt-2 text-[0.78rem] ${hot ? "text-white/85" : "text-a1-stone"}`}>{p.priceNote}</p>
@@ -56,6 +64,8 @@ export function WebsitePlanCards() {
         );
       })}
     </ul>
+    <CustomPackageNote kind="website" className="mt-8" />
+    </>
   );
 }
 
@@ -94,9 +104,15 @@ export function WebsitePlansTeaser() {
                       ) : null}
                       <span className={`eyebrow !text-[0.62rem] ${hot ? "text-white/90" : "text-a1-coral"}`}>{p.kind}</span>
                       <span className="font-display text-[1.45rem] font-extrabold leading-tight tracking-[-0.02em] sm:text-[1.7rem]">{p.name}</span>
-                      <span className="flex min-h-[1.4rem] items-center">{p.seoFree ? <SeoFreeBadge hot={hot} /> : null}</span>
+                      <span className="flex min-h-[1.4rem] items-center">{p.offerNote ? <OfferBadge hot={hot} note={p.offerNote} /> : null}</span>
                       <span className="tabular-nums">
                         <span className={`block font-mono text-[0.66rem] ${hot ? "text-white/90" : "text-a1-ash"}`}>{p.from ? "FROM AED" : "AED"}</span>
+                        {p.oldPrice ? (
+                          <s className="me-1.5 font-display text-[0.95rem] font-semibold text-a1-ash sm:text-[1.1rem]">
+                            <span className="sr-only">Was AED </span>
+                            {formatAed(p.oldPrice)}
+                          </s>
+                        ) : null}
                         <span className="font-display text-[1.7rem] font-bold leading-none sm:text-[2rem]">{formatAed(p.price)}</span>
                       </span>
                     </>
@@ -115,6 +131,7 @@ export function WebsitePlansTeaser() {
             );
           })}
         </ul>
+        <CustomPackageNote kind="website" className="mt-4" />
       </div>
     </section>
   );

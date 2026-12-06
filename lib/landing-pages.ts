@@ -86,7 +86,7 @@ export const LANDINGS: Landing[] = [
       { title: "Launch", text: "We test on real devices, connect your domain and hand over with a walkthrough." },
     ],
     pricing: "website",
-    priceNote: "A complete professional SEO setup is included free with every website plan.",
+    priceNote: "Year-End Offer: a complete professional SEO setup is included free with every website plan until 31 December 2026.",
     faqs: [
       { q: "How much does a website cost in Dubai?", a: "It depends on the number of pages and features. Our website plans are fixed one-time prices listed on the Website Plans page, from a single landing page to a multi-page SEO website and online stores. You get the exact price before any work starts." },
       { q: "How long does it take to build a website?", a: "A landing page usually takes a few working days once we have your content. A multi-page business website typically takes two to three weeks, depending on how quickly feedback and content arrive." },
@@ -256,7 +256,7 @@ export const LANDINGS: Landing[] = [
       { title: "Measure", text: "Monthly reporting, and the plan is adjusted to what the data shows." },
     ],
     pricing: "packages",
-    priceNote: "SEO is part of our monthly packages. A complete professional SEO setup is included free with any package or website plan.",
+    priceNote: "SEO is part of our monthly packages. Year-End Offer: a complete professional SEO setup is included free with any package or website plan until 31 December 2026.",
     faqs: [
       { q: "How long does SEO take to show results in Dubai?", a: "Technical fixes and Google Business Profile improvements can show within weeks. Competitive keywords usually take three to six months of steady work, sometimes longer in crowded categories such as real estate. We set expectations for your keywords after the audit." },
       { q: "Can you guarantee the first position on Google?", a: "No, and nobody honestly can, because Google controls the results. What we commit to is the work, clear reporting and measurable progress on rankings, traffic and enquiries." },
