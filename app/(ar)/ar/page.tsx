@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ServiceIcon, ArrowRight, Check } from "@/components/Icons";
+import { TechStack } from "@/components/TechStack";
 import { LogoMark } from "@/components/Logo";
 import { Reveal } from "@/components/Reveal";
 import { AR_FAQ, AR_PACKAGE_NAMES, AR_OFFER_LABEL, AR_OFFER_NOTES, AR_PROCESS, AR_SERVICES, AR_WEBSITE_PLANS } from "@/lib/ar-content";
@@ -190,6 +191,8 @@ export default function ArabicHome() {
           </ol>
         </div>
       </section>
+
+      <TechStack locale="ar" />
 
       <section className="section bg-a1-coal" aria-labelledby="ar-faq">
         <div className="wrap max-w-4xl">
