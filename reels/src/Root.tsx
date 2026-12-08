@@ -10,6 +10,7 @@ import { Ad799V4, ad799V4Duration } from "./Ad799V4";
 import { Ad799V5, ad799V5Duration } from "./Ad799V5";
 import { Ad799V6, ad799V6Duration } from "./Ad799V6";
 import { UiKitDemo } from "./UiKitDemo";
+import { JobHuntReel, jobHuntDuration } from "./JobHuntReel";
 import { PresenterWebReel, presenterWebDuration } from "./PresenterWebReel";
 import { PageSpeedReel, pageSpeedDuration } from "./PageSpeedReel";
 import { PageSpeedReelV3, pageSpeedV3Duration } from "./PageSpeedReelV3";
@@ -150,6 +151,7 @@ export const Root: React.FC = () => (
     <Composition id="A1Ad799" component={Ad799Reel} durationInFrames={ad799Duration} {...reel} />
     <Composition id="A1Ad799V4" component={Ad799V4} durationInFrames={ad799V4Duration} {...reel} />
     <Composition id="A1Ad799V5" component={Ad799V5} durationInFrames={ad799V5Duration} {...reel} />
+    <Composition id="A1JobHunt" component={JobHuntReel} durationInFrames={jobHuntDuration} {...reel} />
     <Composition id="A1PresenterWeb" component={PresenterWebReel} durationInFrames={presenterWebDuration} {...reel} />
     <Composition id="A1PageSpeedV5" component={PageSpeedReelV5} durationInFrames={pageSpeedV5Duration} {...reel} />
     <Composition id="A1PageSpeedV4" component={PageSpeedReelV4} durationInFrames={pageSpeedV4Duration} {...reel} />
