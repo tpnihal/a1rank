@@ -12,7 +12,7 @@ import { LAUNCHES, SITE, WEBSITE_PLANS } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Website Plans & Prices in Dubai, from AED 799",
   description:
-    "Website design plans from A1 Rank in Dubai: landing page AED 799, business website AED 1,499, 20-page SEO website AED 1,899 and ecommerce from AED 2,999. One-time prices.",
+    "Website design plans from A1 Rank in Dubai: landing page AED 799, business website AED 1,499, 20-page SEO website AED 1,999, custom Signature website AED 4,999 and online stores from AED 2,499 to AED 8,999. One-time prices.",
   alternates: { canonical: "/website-plans" },
   openGraph: { type: "website", url: "/website-plans", title: "Website Plans from AED 799 | A1 Rank", description: "Fast, modern websites for Dubai businesses, from AED 799.", images: [{ url: "/images/works/rogersdenim.jpg", alt: "Website built by A1 Rank" }] },
 };
@@ -24,11 +24,11 @@ const FAQ = [
   },
   {
     q: "Which plan should I choose?",
-    a: "A new business that needs to be found online can start with Launch. Most established businesses choose Business. If you offer many services or serve several locations, SEO Pro gives each one its own page. To sell products online, choose Ecommerce.",
+    a: "A new business that needs to be found online can start with Launch. Most established businesses choose Business. If you offer many services or serve several locations, SEO Pro gives each one its own page. To stand out with a fully custom, animated website, choose Signature. To sell products online, choose one of the Store plans.",
   },
   {
-    q: "Why does the ecommerce price start from AED 2,999?",
-    a: "Every store is different. The starting price covers a complete online store. Custom features, such as special integrations or advanced product options, are quoted after we understand what you need.",
+    q: "Why do the online store plans range from AED 2,499 to AED 8,999?",
+    a: "Every store is different. Store Starter covers the essentials, Store Professional adds a custom design and sales tools, and Store Elite is a custom, multi-featured store for electronics or large catalogues. Special integrations are quoted once we understand what you need.",
   },
   {
     q: "How do I get started?",
@@ -65,7 +65,7 @@ export default function WebsitePlansPage() {
             Modern, fast websites <span className="grad-text">from AED 799.</span>
           </>
         }
-        lede="Websites are what we do most. Pick the size that fits your business today: a landing page, a business website, a 20-page SEO website or a full online store."
+        lede="Websites are what we do most. Pick the size that fits your business today: a landing page, a business website, a 20-page SEO website, a fully custom Signature website or an online store."
       >
         <Link href="#plans" className="btn-primary">
           See the plans
