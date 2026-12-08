@@ -12,7 +12,7 @@ import "../globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "A1 Rank | Digital Marketing Agency in Dubai",
+    default: "A1 Rank | Web Design & Digital Marketing Agency in Dubai",
     template: "%s | A1 Rank",
   },
   description: SITE.description,

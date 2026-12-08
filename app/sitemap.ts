@@ -3,9 +3,13 @@ import { ARTICLES } from "@/lib/blog";
 import { LANDINGS } from "@/lib/landing-pages";
 import { BLOG_CATEGORIES, INDUSTRIES, SITE } from "@/lib/site";
 
+/** Date of the last real content update to the site's pages. Bump it when page content changes. */
+const PAGES_UPDATED = "2026-12-09";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const page = (path: string, priority: number, changeFrequency: "weekly" | "monthly" | "yearly" = "monthly") => ({
     url: `${SITE.url}${path}`,
+    lastModified: PAGES_UPDATED,
     changeFrequency,
     priority,
   });
@@ -33,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/blog", 0.8, "weekly"),
     ...INDUSTRIES.map((i) => page(`/industries/${i.slug}`, 0.7)),
     ...BLOG_CATEGORIES.map((c) => page(`/blog/category/${c.slug}`, 0.5, "weekly")),
-    ...ARTICLES.map((a) => ({ ...page(`/blog/${a.slug}`, 0.6), lastModified: a.date })),
+    ...ARTICLES.map((a) => ({ ...page(`/blog/${a.slug}`, 0.6), lastModified: a.updated ?? a.date })),
     page("/privacy-policy", 0.2, "yearly"),
     page("/terms", 0.2, "yearly"),
   ];

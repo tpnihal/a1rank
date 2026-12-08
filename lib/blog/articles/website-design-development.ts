@@ -1,6 +1,101 @@
+import { WEBSITE_PLANS, formatAed } from "../../site";
 import { s, type Article } from "../types";
 
+/** Plan lines for the cost guide, read from the live plan data so prices never drift. */
+const planLines = WEBSITE_PLANS.map(
+  (p) => `${p.name} (${p.kind.toLowerCase()}): ${p.from ? "from " : ""}AED ${formatAed(p.price)}, one-time.`,
+);
+const cheapest = formatAed(Math.min(...WEBSITE_PLANS.map((p) => p.price)));
+
 export const websiteDesignDevelopment: Article[] = [
+  {
+    slug: "website-design-cost-in-dubai",
+    category: "website-design-development",
+    title: "Website Design Cost in Dubai (2026): Real Prices and What Changes Them",
+    description:
+      "How much a website costs in Dubai and the UAE in 2026: A1 Rank's fixed prices from AED " + cheapest + ", what pushes a quote up, hidden costs to ask about and how to compare agencies.",
+    image: "/images/works/rogersdenim.jpg",
+    imageAlt: "Rogers Denim website designed and built by A1 Rank",
+    date: "2026-12-09",
+    intro:
+      "Ask five Dubai agencies what a website costs and you will hear five very different numbers. This guide explains where the money goes, shows our own fixed prices in full and gives you a checklist for comparing quotes, so you can budget with confidence.",
+    sections: [
+      s(
+        "The short answer",
+        [
+          "A website in Dubai can cost from under a thousand dirhams to well over fifty thousand. The spread is real, because a one-page site for a new business and a custom online store with thousands of products are very different projects.",
+          "Published 2026 guides from other Dubai agencies quote around AED 3,500 and up for a basic website, and much higher figures for custom builds and online stores. We publish fixed one-time prices instead, so you know the cost before the first call:",
+        ],
+        planLines,
+      ),
+      s(
+        "What makes a website cost more",
+        ["Most of the price difference between quotes comes from a handful of decisions. Knowing them helps you ask for exactly what you need and nothing more."],
+        [
+          "Number of pages: every page needs layout, content and testing. A landing page and a 20-page site are different jobs.",
+          "Custom design or template: a design built around your brand takes longer than a ready-made theme with your logo on top.",
+          "Languages: a proper Arabic version with right-to-left layout is real work, not a plugin toggle.",
+          "Online selling: products, payment gateway, delivery zones and 5% UAE VAT add setup time.",
+          "Animations and interactive sections: premium motion looks great but has to be built carefully so the site stays fast.",
+          "Integrations: booking systems, CRMs, accounting or courier software are usually quoted separately.",
+          "Content: if the agency writes your text or shoots your photos, expect that to be part of the price.",
+        ],
+      ),
+      s(
+        "One-time cost versus yearly costs",
+        [
+          "The design and build is a one-time cost. After launch there are smaller running costs that are often billed separately, so ask about them before you sign.",
+        ],
+        [
+          "Domain name renewal, billed every year.",
+          "Hosting, billed monthly or yearly depending on the provider.",
+          "Paid plugins, themes or app subscriptions, if the site uses any.",
+          "Payment gateway fees on each online sale.",
+          "Maintenance and updates after the free support period ends.",
+        ],
+      ),
+      s(
+        "Hidden costs to ask about before you sign",
+        ["A low headline price can grow quickly. These are the questions that prevent surprises:"],
+        [
+          "How many rounds of design changes are included?",
+          "Is SEO setup included: titles, descriptions, schema, sitemap and Search Console?",
+          "Is the Arabic version included or extra?",
+          "Who owns the website, the domain and the content after launch?",
+          "How long is free support, and what does it cover?",
+          "Is the quote inclusive of 5% VAT?",
+        ],
+      ),
+      s(
+        "How to compare website quotes in Dubai",
+        [
+          "Put every quote side by side and check the same things: number of pages, custom design or template, languages, SEO setup, speed target, support period and delivery time. Then open two or three websites each agency has built on your phone. Slow, broken or dated examples tell you more than any sales call.",
+          "Run your shortlisted agencies' own websites through our [free website audit](/website-audit). An agency that cannot make its own site fast and well optimised will struggle to do it for yours.",
+        ],
+      ),
+      s(
+        "Which A1 Rank plan fits your business",
+        ["Use this as a starting point. If none fits, we build a custom plan around your needs."],
+        [
+          "New business, one service or a campaign: Launch.",
+          "Established company that needs service pages, gallery and a blog: Business.",
+          "Many services or several emirates to rank for on Google: SEO Pro.",
+          "A brand that wants a fully custom, animated website: Signature.",
+          "Selling products online: Store Starter, Store Professional or Store Elite, depending on catalogue size and features.",
+          "All plans and inclusions are on the [website plans page](/website-plans). If budget is the main concern, see [affordable website design in Dubai](/affordable-website-design-dubai).",
+        ],
+      ),
+    ],
+    faqs: [
+      { q: "How much does a basic website cost in Dubai?", a: `With A1 Rank a one-page Launch website costs AED ${cheapest}, one-time, with mobile-first design, WhatsApp and enquiry buttons and SEO setup. Other agencies' published guides start at around AED 3,500 for a basic website.` },
+      { q: "How much does an ecommerce website cost in the UAE?", a: "Our online store plans run from AED 2,499 for Store Starter to AED 8,999 for Store Elite, a custom multi-feature store for electronics or large catalogues. Special integrations are quoted once we understand your needs." },
+      { q: "Why are some Dubai website quotes so expensive?", a: "Large agencies include discovery workshops, custom illustration, copywriting, photography, complex integrations and big team overheads. If you do not need those, a fixed-price plan is usually the better value." },
+      { q: "Are domain and hosting included in the price?", a: "Domain and hosting are yearly running costs and are usually billed separately. Ask any agency to list them in writing before you start." },
+      { q: "How long does it take to build a website in Dubai?", a: "A one-page Launch site is delivered in 5 days. Larger sites depend on the number of pages and how quickly content and feedback are ready." },
+    ],
+    takeaway: "Compare quotes on pages, custom design, languages, SEO, support and ownership, not on the headline price alone. Fixed published prices remove the guesswork.",
+    next: { label: "See website plans and prices", href: "/website-plans" },
+  },
   {
     slug: "what-makes-a-website-convert-visitors-into-enquiries",
     category: "website-design-development",
