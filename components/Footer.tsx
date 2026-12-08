@@ -165,7 +165,7 @@ export function Footer() {
 
       <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-8 text-[0.82rem] text-a1-stone">
         <p>
-          © {new Date().getFullYear()} {SITE.name}. All rights reserved.
+          © {new Date().getFullYear()} {SITE.name}. All rights reserved. Content, designs and images on this website are protected by copyright and may not be copied or reused without written permission.
         </p>
         <ul className="flex flex-wrap gap-x-6 gap-y-2">
           <li>
