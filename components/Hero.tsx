@@ -65,9 +65,10 @@ export function Hero() {
 
       <div className="hero-rise wrap relative z-10 flex min-h-[100svh] flex-col justify-start pb-10 pt-28 [--hero-rise:16rem] lg:min-h-[max(100svh,46rem)] lg:justify-center lg:pb-36 lg:pt-36">
         <div className="max-w-[44rem]">
-          <p {...fade(0.05)} className="hero-fade pill eyebrow !text-[0.62rem] text-a1-ash sm:!text-[0.72rem]">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-a1-coral" />
-            Digital marketing agency · Dubai, UAE
+          <p {...fade(0.05)} className="hero-fade inline-flex items-center gap-3 border-l-2 border-a1-coral pl-3.5 text-[0.82rem] font-medium tracking-[0.01em] text-white/80 sm:text-[0.95rem]">
+            Digital Marketing Agency
+            <span className="h-3.5 w-px bg-white/25" aria-hidden />
+            <span className="text-a1-ash">Dubai, UAE</span>
           </p>
 
           <h1 className="mt-6 text-[clamp(2.9rem,7.4vw,6.4rem)] font-extrabold leading-[0.95] sm:whitespace-nowrap">

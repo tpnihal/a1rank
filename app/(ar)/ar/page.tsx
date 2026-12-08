@@ -48,9 +48,10 @@ export default function ArabicHome() {
         </div>
         <div className="hero-rise wrap relative z-10 flex min-h-[100svh] flex-col justify-start pb-12 pt-28 [--hero-rise:14rem] lg:min-h-[max(100svh,44rem)] lg:justify-center lg:pb-28 lg:pt-36">
           <div className="max-w-[44rem]">
-            <p className="pill text-[0.85rem] font-semibold text-a1-ash">
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-a1-coral" />
-              وكالة تسويق رقمي · دبي، الإمارات
+            <p className="inline-flex items-center gap-3 border-s-2 border-a1-coral ps-3.5 text-[0.95rem] font-medium text-white/80">
+              وكالة تسويق رقمي
+              <span className="h-3.5 w-px bg-white/25" aria-hidden />
+              <span className="text-a1-ash">دبي، الإمارات</span>
             </p>
             <h1 className="mt-6 text-[clamp(2.6rem,7vw,5.6rem)] font-extrabold">
               نمِّ أعمالك بذكاء.

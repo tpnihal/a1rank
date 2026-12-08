@@ -197,10 +197,13 @@ export function Header() {
             aria-current={active("/website-plans") ? "page" : undefined}
             onMouseEnter={() => show(null)}
             onFocus={() => show(null)}
-            className="plan-pill mr-1 flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-[0.4rem] text-[0.9rem] font-bold text-white transition hover:-translate-y-0.5"
+            className="plan-pill mr-1 flex items-center gap-2.5 whitespace-nowrap rounded-full py-[0.42rem] pl-4 pr-3.5 text-[0.9rem] font-semibold text-white transition hover:border-white/30 hover:bg-white/[0.09]"
           >
             Website Plans
-            <span className="hidden rounded-full bg-a1-gradient px-2 py-0.5 font-mono text-[0.62rem] uppercase tracking-[0.08em] min-[1340px]:inline">from AED 799</span>
+            <span className="hidden items-center gap-2 text-[0.8rem] font-medium text-a1-ash min-[1340px]:inline-flex">
+              <span className="h-3.5 w-px bg-white/20" aria-hidden />
+              From <span className="font-semibold text-white">AED 799</span>
+            </span>
           </Link>
           {NAV.map((item) => {
             const cls = `flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 xl:px-3.5 text-[0.9rem] font-semibold transition hover:bg-white/10 hover:text-white ${
