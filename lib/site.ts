@@ -306,7 +306,7 @@ export const PACKAGES: Package[] = [
     name: "Pro Max",
     price: 4999,
     audience: "For brands ready to lead their category across search and social.",
-    badge: "Most popular",
+    badge: "Recommended",
     inherits: "Everything in Pro, plus",
     inclusions: [
       "3 platforms: 10 posts, 6 carousels, 8 reels + 12 stories",
@@ -446,7 +446,7 @@ export const WEBSITE_PLANS: WebsitePlan[] = [
     kind: "Custom featured website",
     price: 4999,
     priceNote: "One-time",
-    audience: "A fully custom, award-style website with motion and interactive sections, for brands that want to stand out.",
+    audience: "A fully custom, premium website with motion and interactive sections, for brands that want to stand out.",
     seoFree: true,
     offerNote: "Complete SEO FREE",
     inclusions: [
@@ -491,7 +491,7 @@ export const WEBSITE_PLANS: WebsitePlan[] = [
     kind: "Growing online store",
     price: 4999,
     priceNote: "One-time · plus custom features",
-    badge: "Most popular",
+    badge: "Recommended",
     audience: "For stores with a bigger catalogue that need more sales tools and a custom look.",
     inclusions: [
       "Everything in Store Starter, plus:",
