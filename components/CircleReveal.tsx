@@ -36,7 +36,7 @@ export function CircleReveal() {
 
   return (
     <div ref={track} aria-hidden className="relative h-[24vh] bg-white motion-reduce:hidden">
-      <div className="absolute inset-0 overflow-x-clip">
+      <div className="absolute inset-0 overflow-hidden">
         <motion.div
           style={{ scale }}
           className="absolute left-1/2 top-[70%] -ml-[80vmax] -mt-[80vmax] h-[160vmax] w-[160vmax] rounded-full bg-a1-ink will-change-transform"
