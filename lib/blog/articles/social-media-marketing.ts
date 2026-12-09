@@ -6,8 +6,8 @@ export const socialMediaMarketing: Article[] = [
     category: "social-media-marketing",
     title: "How to Build a 30-Day Instagram Content Plan for Your Business",
     description: "A practical method for planning a month of Instagram content in one sitting, with content pillars and a weekly rhythm.",
-    image: "/images/stock/team-desk.jpg",
-    imageAlt: "Team working on laptops around a shared desk",
+    image: "/images/blog/instagram-30-day-plan.webp",
+    imageAlt: "A1 Rank graphic: 30-day Instagram content calendar",
     date: "2026-11-20",
     intro:
       "Posting when you remember leads to gaps, rushed captions and a feed with no direction. A month planned in advance takes a few hours and removes the daily question of what to post.",

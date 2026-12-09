@@ -6,8 +6,8 @@ export const digitalMarketing: Article[] = [
     category: "digital-marketing",
     title: "How to Set a Digital Marketing Budget for a Small Business in the UAE",
     description: "A simple way to decide how much to spend on marketing, where to put it first and how to know if it is working.",
-    image: "/images/stock/strategy-desk.jpg",
-    imageAlt: "Marketing strategy notes on a desk",
+    image: "/images/blog/marketing-budget-uae.webp",
+    imageAlt: "A1 Rank graphic: where a small business marketing budget goes",
     date: "2026-11-18",
     intro:
       "Most small businesses pick a marketing budget by guessing, or by copying what a competitor seems to spend. A better starting point is your own numbers: what a customer is worth to you and how many new customers you need.",

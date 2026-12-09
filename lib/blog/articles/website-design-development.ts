@@ -14,8 +14,8 @@ export const websiteDesignDevelopment: Article[] = [
     title: "Website Design Cost in Dubai (2026): Real Prices and What Changes Them",
     description:
       "How much a website costs in Dubai and the UAE in 2026: A1 Rank's fixed prices from AED " + cheapest + ", what pushes a quote up, hidden costs to ask about and how to compare agencies.",
-    image: "/images/works/rogersdenim.jpg",
-    imageAlt: "Rogers Denim website designed and built by A1 Rank",
+    image: "/images/blog/website-design-cost.webp",
+    imageAlt: "A1 Rank graphic: website cost in Dubai, plans from AED 799",
     date: "2026-12-09",
     intro:
       "Ask five Dubai agencies what a website costs and you will hear five very different numbers. This guide explains where the money goes, shows our own fixed prices in full and gives you a checklist for comparing quotes, so you can budget with confidence.",
