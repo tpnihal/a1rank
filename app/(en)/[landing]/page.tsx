@@ -63,10 +63,12 @@ export default function LandingPage({ params }: Props) {
     description: l.metaDescription,
     url: `${SITE.url}/${l.slug}`,
     provider: { "@id": `${SITE.url}/#organization` },
-    areaServed: [
-      { "@type": "City", name: l.city },
-      { "@type": "Country", name: "United Arab Emirates" },
-    ],
+    areaServed: l.countryWide
+      ? [{ "@type": "Country", name: "United Arab Emirates" }]
+      : [
+          { "@type": "City", name: l.city },
+          { "@type": "Country", name: "United Arab Emirates" },
+        ],
   };
 
   return (
