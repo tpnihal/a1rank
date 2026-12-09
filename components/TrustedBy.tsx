@@ -1,45 +1,38 @@
-import { Reveal } from "./Reveal";
-
-/** Only businesses A1 Rank has built websites for. Add `logo` (small SVG/WebP in /public/images/clients) when a client's file is supplied. */
-const CLIENTS: { name: string; url?: string }[] = [
-  { name: "Al Rawabi Dairy", url: "https://alrawabidairy.com" },
-  { name: "Regal Sky Gold", url: "https://regalskygold.com" },
-  { name: "Rogers Denim", url: "https://rogersdenim.com" },
-  { name: "Shifa Al Jazeera" },
-  { name: "Souq Online Store" },
-  { name: "DeviceBee" },
-  { name: "VGames" },
-  { name: "Amerat Center", url: "https://ameratcenter.com" },
+/** Only businesses A1 Rank has built websites for. Names only until client-approved logo files are supplied. */
+const CLIENTS = [
+  "Al Rawabi Dairy",
+  "Regal Sky Gold",
+  "Shifa Al Jazeera",
+  "Rogers Denim",
+  "Souq Online Store",
+  "DeviceBee",
+  "VGames",
+  "Amerat Center",
 ];
 
-const COPY = {
-  en: { title: "Trusted by businesses across the UAE and beyond", sub: "Websites we have built for" },
-  ar: { title: "موثوق به من شركات في الإمارات وخارجها", sub: "مواقع قمنا ببنائها لـ" },
+const LABEL = {
+  en: "Trusted by businesses across the UAE and beyond",
+  ar: "موثوق به من شركات في الإمارات وخارجها",
 };
 
-/** Static, JS-free client strip shown right under the hero. */
+/** Slim, JS-free sliding strip right under the hero, on the same dark background as the band below it. */
 export function TrustedBy({ lang = "en" }: { lang?: "en" | "ar" }) {
-  const t = COPY[lang];
   return (
-    <section className="border-b border-a1-ink/10 bg-white py-10 text-a1-ink md:py-14" aria-labelledby={`trusted-${lang}`}>
-      <div className="wrap text-center">
-        <Reveal>
-          <h2 id={`trusted-${lang}`} className="font-display text-[clamp(1.4rem,3vw,2.1rem)] font-extrabold">{t.title}</h2>
-          <p className="mt-2 text-sm text-a1-ink/60">{t.sub}</p>
-        </Reveal>
-        <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 md:gap-x-14" dir="ltr">
-          {CLIENTS.map((c) => (
-            <li key={c.name}>
-              {c.url ? (
-                <a href={c.url} target="_blank" rel="noopener noreferrer" className="font-display text-lg font-extrabold tracking-tight text-a1-ink/45 transition hover:text-a1-pink md:text-2xl">
-                  {c.name}
-                </a>
-              ) : (
-                <span className="font-display text-lg font-extrabold tracking-tight text-a1-ink/45 md:text-2xl">{c.name}</span>
-              )}
-            </li>
+    <section className="relative z-10 border-t border-white/10 bg-a1-ink py-4 text-white" aria-label={LABEL[lang]} dir="ltr">
+      <p className="sr-only">{LABEL[lang]}</p>
+      <div className="flex overflow-hidden">
+        <div className="flex shrink-0 animate-marquee items-center whitespace-nowrap">
+          {[0, 1].map((copy) => (
+            <ul key={copy} className="flex shrink-0 items-center" aria-hidden={copy === 1}>
+              {CLIENTS.map((c) => (
+                <li key={c} className="flex items-center">
+                  <span className="px-6 font-display text-sm font-bold tracking-wide text-white/60 md:text-base">{c}</span>
+                  <span className="h-1 w-1 rounded-full bg-a1-pink" aria-hidden />
+                </li>
+              ))}
+            </ul>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );
