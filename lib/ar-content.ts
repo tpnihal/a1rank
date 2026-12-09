@@ -74,7 +74,7 @@ export const AR_OFFER_LABEL = "عرض نهاية العام";
 export const AR_OFFER_NOTES: Record<string, string> = {
   launch: "SEO كامل مجانًا",
   business: "SEO كامل مجانًا",
-  "seo-pro": "وفّر 500 درهم",
+  "seo-pro": "SEO كامل مشمول",
   signature: "SEO كامل مجانًا",
 };
 
@@ -115,6 +115,7 @@ export const AR_WEBSITE_PLANS: Record<string, { name: string; kind: string; note
     kind: "حتى 20 صفحة",
     note: "موقع متعدد المستويات ومحسَّن لمحركات البحث.",
     features: [
+      "إعداد SEO كامل مشمول (عرض نهاية العام، حتى 31 ديسمبر 2026)",
       "حتى 20 صفحة مع قائمة متعددة المستويات",
       "كل ما في خطة الأعمال، إضافةً إلى:",
       "بحث الكلمات المفتاحية وSEO داخلي لكل صفحة",

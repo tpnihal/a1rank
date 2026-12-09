@@ -424,10 +424,12 @@ export const WEBSITE_PLANS: WebsitePlan[] = [
     kind: "Up to 20 pages",
     price: 1999,
     oldPrice: 2499,
-    offerNote: "Save AED 500",
+    seoFree: true,
+    offerNote: "Complete SEO included",
     priceNote: "One-time",
     audience: "A multi-level, SEO-integrated website with room for every service you offer.",
     inclusions: [
+      "Complete SEO setup included (Year-End Offer, until 31 Dec 2026)",
       "Up to 20 pages with a multi-level menu",
       "Everything in Business, plus:",
       "Keyword research and on-page SEO for every page",
