@@ -113,7 +113,7 @@ export default function ArabicHome() {
             <p className="mt-4 max-w-[36rem] leading-loose text-a1-ash">أسعار دفعة واحدة، بالدرهم الإماراتي، وبدون دفع إلكتروني: نرسل لك عرضًا واضحًا لخطتك.</p>
           </Reveal>
           <ul className="mt-12 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {WEBSITE_PLANS.map((p) => {
+            {WEBSITE_PLANS.filter((p) => p.group !== "store").map((p) => {
               const ar = AR_WEBSITE_PLANS[p.slug];
               if (!ar) return null;
               const hot = p.slug === "business";
@@ -145,6 +145,11 @@ export default function ArabicHome() {
               );
             })}
           </ul>
+          <p className="mt-6 text-[0.95rem] leading-loose text-a1-ash">
+            للبيع عبر الإنترنت: المتاجر الإلكترونية من {Math.min(...WEBSITE_PLANS.filter((p) => p.group === "store").map((p) => p.price)).toLocaleString("en-US")} إلى{" "}
+            {Math.max(...WEBSITE_PLANS.map((p) => p.price)).toLocaleString("en-US")} درهمًا: الأساسي والاحترافي والمتقدم.{" "}
+            <Link href="/ar/contact" className="font-semibold text-a1-coral underline-offset-4 hover:underline">اطلب متجرك</Link>
+          </p>
           <CustomPackageNote kind="website" lang="ar" className="mt-6" />
         </div>
       </section>

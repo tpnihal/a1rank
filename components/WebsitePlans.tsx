@@ -1,16 +1,32 @@
 import Link from "next/link";
 import { WEBSITE_PLANS, formatAed } from "@/lib/site";
+
+const SITE_PLANS = WEBSITE_PLANS.filter((p) => p.group !== "store");
+const STORE_PLANS = WEBSITE_PLANS.filter((p) => p.group === "store");
 import { ArrowRight } from "./Icons";
 import { CustomPackageNote } from "./CustomPackageNote";
 import { PlanCard, PlanFeatureList, OfferBadge } from "./PlanCard";
 import { Reveal } from "./Reveal";
 
-/** The four one-time website plans as full cards. */
+/** The one-time website plans as full cards, with the online store plans in their own row. */
 export function WebsitePlanCards() {
   return (
     <>
-    <ul className="grid gap-x-4 gap-y-7 sm:grid-cols-2 xl:grid-cols-4">
-      {WEBSITE_PLANS.map((p, i) => {
+    <PlanGrid plans={SITE_PLANS} cols="xl:grid-cols-4" />
+    <div className="mb-8 mt-16">
+      <p className="eyebrow text-a1-coral">Online stores</p>
+      <h2 className="section-title mt-3 max-w-[22ch]">Ready to sell online? Pick your store.</h2>
+    </div>
+    <PlanGrid plans={STORE_PLANS} cols="xl:grid-cols-3" />
+    <CustomPackageNote kind="website" className="mt-8" />
+    </>
+  );
+}
+
+function PlanGrid({ plans, cols }: { plans: typeof WEBSITE_PLANS; cols: string }) {
+  return (
+    <ul className={`grid gap-x-4 gap-y-7 sm:grid-cols-2 ${cols}`}>
+      {plans.map((p, i) => {
         const hot = Boolean(p.badge);
         return (
           <Reveal as="li" key={p.slug} delay={i * 0.08} className="h-full">
@@ -64,8 +80,6 @@ export function WebsitePlanCards() {
         );
       })}
     </ul>
-    <CustomPackageNote kind="website" className="mt-8" />
-    </>
   );
 }
 
@@ -89,7 +103,7 @@ export function WebsitePlansTeaser() {
           </Reveal>
         </div>
         <ul className="plans-row grid grid-cols-2 items-start gap-3 lg:grid-cols-4 lg:items-stretch">
-          {WEBSITE_PLANS.map((p, i) => {
+          {SITE_PLANS.map((p, i) => {
             const hot = Boolean(p.badge);
             return (
               <Reveal as="li" key={p.slug} delay={i * 0.06} className="max-lg:has-[.is-open]:col-span-2 lg:h-full">
@@ -131,6 +145,12 @@ export function WebsitePlansTeaser() {
             );
           })}
         </ul>
+        <p className="mt-5 text-center text-[0.95rem] text-a1-ash">
+          Selling online? Online stores from AED {formatAed(Math.min(...STORE_PLANS.map((p) => p.price)))} to AED {formatAed(Math.max(...STORE_PLANS.map((p) => p.price)))}.{" "}
+          <Link href="/website-plans#ecommerce" className="font-semibold text-a1-coral underline-offset-4 hover:underline">
+            See the store plans
+          </Link>
+        </p>
         <CustomPackageNote kind="website" className="mt-4" />
       </div>
     </section>
