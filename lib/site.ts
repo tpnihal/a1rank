@@ -2,7 +2,7 @@ export const SITE = {
   name: "A1 Rank",
   tagline: "Grow smarter. Rank higher.",
   description:
-    "A1 Rank is a Dubai digital marketing agency for social media, SEO, websites, Meta and Google Ads, creative production and AI automation.",
+    "A1 Rank is a Dubai web design and digital marketing agency: fast, SEO-ready websites from AED 799, plus SEO, social media, Meta and Google Ads, creative production and AI automation.",
   url: "https://www.a1rank.com",
   domain: "www.a1rank.com",
   email: "admin@a1rank.com",

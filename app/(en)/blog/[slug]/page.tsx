@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { ArticleCard } from "@/components/ArticleCard";
 import { ArticleToc, ShareButtons } from "@/components/ArticleTools";
+import { Faq, faqJsonLd } from "@/components/Faq";
 import { ArrowRight, ArrowUpRight, Check } from "@/components/Icons";
 import { JsonLd, breadcrumbJsonLd } from "@/components/JsonLd";
 import { LogoMark } from "@/components/Logo";
@@ -83,13 +84,14 @@ export default function ArticlePage({ params }: Props) {
           description: a.description,
           image: [`${SITE.url}${a.image}`],
           datePublished: a.date,
-          dateModified: a.date,
+          dateModified: a.updated ?? a.date,
           articleSection: category,
           author: { "@type": "Organization", name: SITE.name, url: SITE.url },
           publisher: { "@type": "Organization", name: SITE.name, url: SITE.url, logo: { "@type": "ImageObject", url: `${SITE.url}/logo-mark.svg` } },
           mainEntityOfPage: { "@type": "WebPage", "@id": url },
         }}
       />
+      {a.faqs?.length ? <JsonLd data={faqJsonLd(a.faqs)} /> : null}
 
       <article>
         <header className="grain relative isolate overflow-hidden bg-a1-ink pb-28 pt-36 md:pb-44 md:pt-48">
@@ -205,6 +207,13 @@ export default function ArticlePage({ params }: Props) {
                     ) : null}
                   </section>
                 ))}
+
+                {a.faqs?.length ? (
+                  <section id="faq" className="scroll-mt-32">
+                    <h2 className="mb-4 mt-12 text-[1.6rem] font-extrabold leading-[1.15] text-a1-ink md:mt-14 md:text-[1.9rem]">Frequently asked questions</h2>
+                    <Faq items={a.faqs} />
+                  </section>
+                ) : null}
 
                 <div className="relative mt-14 overflow-hidden rounded-[1.75rem] bg-a1-ink p-7 text-white md:p-9">
                   <div className="absolute inset-y-0 left-0 w-1.5 bg-a1-gradient" aria-hidden />

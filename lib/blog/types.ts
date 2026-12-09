@@ -28,6 +28,10 @@ export type Article = {
   intro: string;
   sections: Section[];
   takeaway: string;
+  /** Optional FAQ shown at the end of the article and sent to Google as FAQPage data. */
+  faqs?: { q: string; a: string }[];
+  /** ISO date of the last real content update, when it differs from date. */
+  updated?: string;
   /** Closing internal link to the most relevant service or tool. */
   next: { label: string; href: string };
 };
