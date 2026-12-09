@@ -1,5 +1,5 @@
+import { DubaiVisual, RankVisual } from "@/components/AboutVisuals";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { ArrowRight, ServiceIcon } from "@/components/Icons";
@@ -79,14 +79,14 @@ export default function AboutPage() {
             </Reveal>
           </div>
         </div>
-        {/* Placeholder stock photos. Replace with A1 Rank office and team photography. */}
+        {/* Original brand graphics. Replace with A1 Rank office and team photography when available. */}
         <div className="wrap mt-14 grid gap-4 md:mt-20 md:grid-cols-[1.6fr_1fr]">
           <Reveal className="relative aspect-[16/9] overflow-hidden rounded-[1.75rem] bg-a1-ink">
-            <Image src="/images/stock/dubai-skyline.jpg" alt="Dubai skyline" fill sizes="(min-width: 768px) 60vw, 100vw" className="object-cover" />
+            <DubaiVisual />
             <span className="eyebrow absolute bottom-4 left-4 rounded-full bg-black/55 px-3 py-1.5 !text-[0.62rem] text-white backdrop-blur-md">Based in Dubai, UAE</span>
           </Reveal>
           <Reveal delay={0.1} className="relative aspect-[16/9] overflow-hidden rounded-[1.75rem] bg-a1-ink md:aspect-auto">
-            <Image src="/images/stock/strategy-desk.jpg" alt="Marketing strategy planning on a desk" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
+            <RankVisual />
           </Reveal>
         </div>
       </section>
