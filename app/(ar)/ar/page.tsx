@@ -128,20 +128,20 @@ export default function ArabicHome() {
                     className={`flex cursor-pointer flex-col gap-3 rounded-[1.75rem] p-6 ${hot ? "bg-a1-gradient shadow-glow" : "border border-white/12 bg-a1-coal"}`}
                     head={
                       <>
-                        <p className="text-[0.9rem] font-semibold text-white/80">{ar.kind}</p>
+                        <p className="text-[0.9rem] font-semibold text-white">{ar.kind}</p>
                         <h3 className="text-2xl font-extrabold">{ar.name}</h3>
-                        <span className="flex min-h-[1.4rem] items-center">{AR_OFFER_NOTES[p.slug] ? <OfferBadge hot={hot} label={AR_OFFER_LABEL} note={AR_OFFER_NOTES[p.slug]} /> : null}</span>
+                        <span className="flex min-h-[1.8rem] items-center">{AR_OFFER_NOTES[p.slug] ? <OfferBadge hot={hot} label={AR_OFFER_LABEL} note={AR_OFFER_NOTES[p.slug]} /> : null}</span>
                         <p className="mt-2 flex items-baseline gap-2">
                           {p.from ? <span className="text-[0.9rem]">من</span> : null}
                           {p.oldPrice ? <s className="font-display text-xl font-semibold text-a1-ash" dir="ltr">{p.oldPrice.toLocaleString("en-US")}</s> : null}
                           <span className="font-display text-4xl font-extrabold" dir="ltr">{p.price.toLocaleString("en-US")}</span>
                           <span className="font-semibold">درهم</span>
                         </p>
-                        <p className="text-[0.92rem] leading-loose text-white/80">{ar.note}</p>
+                        <p className="text-[0.92rem] leading-loose text-white">{ar.note}</p>
                       </>
                     }
                   >
-                    <PlanFeatureList items={ar.features} hot={hot} highlightFirst={p.seoFree} className="pt-1 text-[0.9rem]" />
+                    <PlanFeatureList items={ar.features} hot={hot} highlightFirst={p.seoFree} className="pt-1" />
                     <Link href={`/ar/contact`} className={`mt-5 w-full ${hot ? "btn-light" : "btn-ghost"}`}>اطلب هذه الخطة</Link>
                   </PlanCard>
                 </li>
