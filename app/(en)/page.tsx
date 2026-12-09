@@ -12,6 +12,7 @@ import { EcommerceShowcase } from "@/components/EcommerceShowcase";
 import { CircleReveal } from "@/components/CircleReveal";
 import { ClientPortfolio } from "@/components/ClientPortfolio";
 import { Industries } from "@/components/Industries";
+import { TrustedBy } from "@/components/TrustedBy";
 import { Marquee } from "@/components/Marquee";
 import { Packages } from "@/components/Packages";
 import { Process } from "@/components/Process";
@@ -46,6 +47,7 @@ export default function HomePage() {
       <JsonLd data={websiteJsonLd} />
       <JsonLd data={faqJsonLd(HOME_FAQ)} />
       <Hero />
+      <TrustedBy />
       <Marquee />
       <Services />
       <Launches />

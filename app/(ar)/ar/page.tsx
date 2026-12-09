@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ServiceIcon, ArrowRight, Check } from "@/components/Icons";
 import { TechStack } from "@/components/TechStack";
 import { LogoMark } from "@/components/Logo";
+import { TrustedBy } from "@/components/TrustedBy";
 import { Reveal } from "@/components/Reveal";
 import { AR_FAQ, AR_PACKAGE_NAMES, AR_OFFER_LABEL, AR_OFFER_NOTES, AR_PROCESS, AR_SERVICES, AR_WEBSITE_PLANS } from "@/lib/ar-content";
 import { arAlternates } from "@/lib/i18n";
@@ -79,6 +80,8 @@ export default function ArabicHome() {
           </dl>
         </div>
       </section>
+
+      <TrustedBy lang="ar" />
 
       <section className="section bg-a1-paper text-a1-ink" aria-labelledby="ar-services">
         <div className="wrap">
