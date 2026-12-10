@@ -11,15 +11,15 @@ const CLIENTS = [
 ];
 
 const LABEL = {
-  en: "Trusted by businesses across the UAE and beyond",
-  ar: "موثوق به من شركات في الإمارات وخارجها",
+  en: "Trusted by popular brands across the UAE",
+  ar: "موثوق به من علامات تجارية معروفة في الإمارات",
 };
 
 /** Slim, JS-free sliding strip right under the hero, on the same dark background as the band below it. */
 export function TrustedBy({ lang = "en" }: { lang?: "en" | "ar" }) {
   return (
-    <section className="relative z-10 border-t border-white/10 bg-a1-ink py-4 text-white" aria-label={LABEL[lang]} dir="ltr">
-      <p className="sr-only">{LABEL[lang]}</p>
+    <section className="relative z-10 border-t border-white/10 bg-a1-ink pb-4 pt-5 text-white" aria-label={LABEL[lang]} dir="ltr">
+      <p className="mb-3 px-4 text-center text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-white/70 md:text-xs">{LABEL[lang]}</p>
       <div className="flex overflow-hidden">
         <div className="flex shrink-0 animate-marquee items-center whitespace-nowrap">
           {[0, 1].map((copy) => (
