@@ -613,8 +613,3 @@ html.ai-cursor * {
 }
 .laptop-timer { animation: laptop-timer linear both; }
 @keyframes laptop-timer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-
-/* Content guard (added by ContentGuard on the client only; owner browsers and crawlers never get it). */
-html.a1-guard img { -webkit-touch-callout: none; -webkit-user-drag: none; pointer-events: none; }
-html.a1-away body > * { visibility: hidden; }
-@media print { html.a1-guard body { display: none !important; } }
