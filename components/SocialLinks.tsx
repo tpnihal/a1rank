@@ -30,11 +30,11 @@ const PATHS: Record<SocialKey, { viewBox?: string; d: string }> = {
   },
 };
 
-/** Row of round social icons for the footer. Links live in SOCIALS (lib/site.ts). */
+/** Row of round social icons for the footer. Links live in SOCIALS (lib/site.ts); placeholder "#" links are hidden until the real profile exists. */
 export function SocialLinks({ on = "on" }: { on?: string }) {
   return (
     <ul className="mt-6 flex max-w-[21rem] flex-wrap gap-2.5">
-      {SOCIALS.map((s) => {
+      {SOCIALS.filter((s) => s.href.startsWith("http")).map((s) => {
         const icon = PATHS[s.key];
         const external = s.href.startsWith("http");
         return (

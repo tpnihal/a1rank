@@ -1,6 +1,101 @@
+import { WEBSITE_PLANS, formatAed } from "../../site";
 import { s, type Article } from "../types";
 
+/** Plan lines for the cost guide, read from the live plan data so prices never drift. */
+const planLines = WEBSITE_PLANS.map(
+  (p) => `${p.name} (${p.kind.toLowerCase()}): ${p.from ? "from " : ""}AED ${formatAed(p.price)}, one-time.`,
+);
+const cheapest = formatAed(Math.min(...WEBSITE_PLANS.map((p) => p.price)));
+
 export const websiteDesignDevelopment: Article[] = [
+  {
+    slug: "website-design-cost-in-dubai",
+    category: "website-design-development",
+    title: "Website Design Cost in Dubai (2026): Real Prices and What Changes Them",
+    description:
+      "How much a website costs in Dubai and the UAE in 2026: A1 Rank's fixed prices from AED " + cheapest + ", what pushes a quote up, hidden costs to ask about and how to compare agencies.",
+    image: "/images/works/rogersdenim.jpg",
+    imageAlt: "Rogers Denim website designed and built by A1 Rank",
+    date: "2026-12-09",
+    intro:
+      "Ask five Dubai agencies what a website costs and you will hear five very different numbers. This guide explains where the money goes, shows our own fixed prices in full and gives you a checklist for comparing quotes, so you can budget with confidence.",
+    sections: [
+      s(
+        "The short answer",
+        [
+          "A website in Dubai can cost from under a thousand dirhams to well over fifty thousand. The spread is real, because a one-page site for a new business and a custom online store with thousands of products are very different projects.",
+          "Published 2026 guides from other Dubai agencies quote around AED 3,500 and up for a basic website, and much higher figures for custom builds and online stores. We publish fixed one-time prices instead, so you know the cost before the first call:",
+        ],
+        planLines,
+      ),
+      s(
+        "What makes a website cost more",
+        ["Most of the price difference between quotes comes from a handful of decisions. Knowing them helps you ask for exactly what you need and nothing more."],
+        [
+          "Number of pages: every page needs layout, content and testing. A landing page and a 20-page site are different jobs.",
+          "Custom design or template: a design built around your brand takes longer than a ready-made theme with your logo on top.",
+          "Languages: a proper Arabic version with right-to-left layout is real work, not a plugin toggle.",
+          "Online selling: products, payment gateway, delivery zones and 5% UAE VAT add setup time.",
+          "Animations and interactive sections: premium motion looks great but has to be built carefully so the site stays fast.",
+          "Integrations: booking systems, CRMs, accounting or courier software are usually quoted separately.",
+          "Content: if the agency writes your text or shoots your photos, expect that to be part of the price.",
+        ],
+      ),
+      s(
+        "One-time cost versus yearly costs",
+        [
+          "The design and build is a one-time cost. After launch there are smaller running costs that are often billed separately, so ask about them before you sign.",
+        ],
+        [
+          "Domain name renewal, billed every year.",
+          "Hosting, billed monthly or yearly depending on the provider.",
+          "Paid plugins, themes or app subscriptions, if the site uses any.",
+          "Payment gateway fees on each online sale.",
+          "Maintenance and updates after the free support period ends.",
+        ],
+      ),
+      s(
+        "Hidden costs to ask about before you sign",
+        ["A low headline price can grow quickly. These are the questions that prevent surprises:"],
+        [
+          "How many rounds of design changes are included?",
+          "Is SEO setup included: titles, descriptions, schema, sitemap and Search Console?",
+          "Is the Arabic version included or extra?",
+          "Who owns the website, the domain and the content after launch?",
+          "How long is free support, and what does it cover?",
+          "Is the quote inclusive of 5% VAT?",
+        ],
+      ),
+      s(
+        "How to compare website quotes in Dubai",
+        [
+          "Put every quote side by side and check the same things: number of pages, custom design or template, languages, SEO setup, speed target, support period and delivery time. Then open two or three websites each agency has built on your phone. Slow, broken or dated examples tell you more than any sales call.",
+          "Run your shortlisted agencies' own websites through our [free website audit](/website-audit). An agency that cannot make its own site fast and well optimised will struggle to do it for yours.",
+        ],
+      ),
+      s(
+        "Which A1 Rank plan fits your business",
+        ["Use this as a starting point. If none fits, we build a custom plan around your needs."],
+        [
+          "New business, one service or a campaign: Launch.",
+          "Established company that needs service pages, gallery and a blog: Business.",
+          "Many services or several emirates to rank for on Google: SEO Pro.",
+          "A brand that wants a fully custom, animated website: Signature.",
+          "Selling products online: Store Starter, Store Professional or Store Elite, depending on catalogue size and features.",
+          "All plans and inclusions are on the [website plans page](/website-plans). If budget is the main concern, see [affordable website design in Dubai](/affordable-website-design-dubai).",
+        ],
+      ),
+    ],
+    faqs: [
+      { q: "How much does a basic website cost in Dubai?", a: `With A1 Rank a one-page Launch website costs AED ${cheapest}, one-time, with mobile-first design, WhatsApp and enquiry buttons and SEO setup. Other agencies' published guides start at around AED 3,500 for a basic website.` },
+      { q: "How much does an ecommerce website cost in the UAE?", a: "Our online store plans run from AED 2,499 for Store Starter to AED 8,999 for Store Elite, a custom multi-feature store for electronics or large catalogues. Special integrations are quoted once we understand your needs." },
+      { q: "Why are some Dubai website quotes so expensive?", a: "Large agencies include discovery workshops, custom illustration, copywriting, photography, complex integrations and big team overheads. If you do not need those, a fixed-price plan is usually the better value." },
+      { q: "Are domain and hosting included in the price?", a: "Domain and hosting are yearly running costs and are usually billed separately. Ask any agency to list them in writing before you start." },
+      { q: "How long does it take to build a website in Dubai?", a: "A one-page Launch site is delivered in 5 days. Larger sites depend on the number of pages and how quickly content and feedback are ready." },
+    ],
+    takeaway: "Compare quotes on pages, custom design, languages, SEO, support and ownership, not on the headline price alone. Fixed published prices remove the guesswork.",
+    next: { label: "See website plans and prices", href: "/website-plans" },
+  },
   {
     slug: "what-makes-a-website-convert-visitors-into-enquiries",
     category: "website-design-development",
@@ -33,6 +128,20 @@ export const websiteDesignDevelopment: Article[] = [
       s("Answer questions before they are asked", [
         "Price ranges, service areas, process and timelines are the things people want to know. A short FAQ on each page removes doubt and reduces repetitive enquiries.",
       ]),
+      s("A simple way to find what is stopping enquiries", [
+        "Open your website on your own phone and try to do what a customer wants to do: find your price range, find your location and contact you. Count the taps and the seconds. Every hesitation you feel is one a real visitor feels too, only they will not tell you, they will simply leave.",
+        "Then look at your numbers. In Google Analytics, check which pages visitors leave from most and how many people tap your WhatsApp or call button. A page with many visitors and no taps usually has a message problem, a trust problem or a speed problem, and the first screen is the best place to start.",
+      ]),
+      s("Fix in this order", [
+        "Work from the top of the page down. First the headline and the main button, then proof, then contact options, then speed. Changing everything at once makes it impossible to know what helped.",
+        "Keep a short log of each change and the date. After two to four weeks, compare enquiries before and after. Small, steady improvements beat a full redesign when the foundations are sound, and our [redesign checklist](/blog/signs-your-website-needs-a-redesign) shows when a bigger change is justified.",
+      ]),
+    ],
+    updated: "2026-12-11",
+    faqs: [
+      { q: "What is a good conversion rate for a business website?", a: "It varies widely by industry, traffic source and offer, so compare your site with its own past results rather than a general benchmark. Track enquiries per month and improve one thing at a time." },
+      { q: "Should I use a contact form or WhatsApp?", a: "Use both. In the UAE many people prefer a quick WhatsApp message, while others want to send details by form. Offer both where visitors decide, and keep the form short." },
+      { q: "How quickly can I improve conversions?", a: "Small changes such as a clearer headline, a visible WhatsApp button and real reviews can be made in days. Measure for a few weeks before and after so you know what worked." },
     ],
     takeaway: "Clear message, one action, real proof, easy contact and speed. Fix those five before you spend more on traffic.",
     next: { label: "Run a free website audit", href: "/website-audit" },
@@ -69,6 +178,20 @@ export const websiteDesignDevelopment: Article[] = [
       s("How to check your site", [
         "Google PageSpeed Insights reports both lab tests and, where available, data from real visitors. Our [free website audit](/website-audit) uses the same source and explains the results. If the fixes are beyond your current setup, a [rebuild](/services#website-design-development) is sometimes the faster route.",
       ]),
+      s("Lab data and real-visitor data are different", [
+        "Lab data comes from a test run on a simulated phone and connection. It is useful for finding problems and comparing before and after, but it varies from run to run, so a single score is not a verdict.",
+        "Real-visitor data, sometimes called field data, shows how your page behaved for actual visitors over recent weeks. Google uses this type when it assesses page experience, and it only appears once a page has enough traffic. For a new or small site, rely on repeated lab tests and look at the trend.",
+      ]),
+      s("A practical order of work", [
+        "Start with the largest image or heading at the top of the page, because that is usually what LCP measures. Compress and resize it, and make sure it loads without waiting for scripts. Then remove third-party scripts you do not need, then fix layout shifts by reserving space for images and banners.",
+        "Re-test after each change on a phone-sized profile. Stop when the three measurements are in the good range and the site feels quick on a real phone, rather than chasing a perfect score. Speed also supports your [SEO](/seo-company-dubai), because faster pages are easier for visitors to use and for search engines to crawl.",
+      ]),
+    ],
+    updated: "2026-12-11",
+    faqs: [
+      { q: "How do I check my website's Core Web Vitals?", a: "Run the page through Google PageSpeed Insights or our free website audit at a1rank.com/website-audit. Search Console also shows Core Web Vitals for your real visitors once you have enough traffic." },
+      { q: "Does website speed affect Google rankings?", a: "Page experience, including Core Web Vitals, is one of the signals Google uses. Content and relevance matter more, but between similar pages the faster one has an edge, and visitors stay longer on fast pages." },
+      { q: "What is the quickest way to speed up a slow website?", a: "Compress and resize images, remove plugins and scripts you do not need, and use good hosting with caching. Those three steps fix most slow sites." },
     ],
     takeaway: "Aim for LCP under 2.5 seconds, INP under 200 milliseconds and CLS under 0.1. Images and unused scripts are the first places to look.",
     next: { label: "Check your site speed", href: "/website-audit" },
@@ -101,6 +224,23 @@ export const websiteDesignDevelopment: Article[] = [
         "Clear content, good photography, fast hosting and regular updates decide whether a site performs. A well-built WordPress site beats a careless custom build, and the reverse is also true.",
         "We build on both and recommend based on your goals. See our [website design and development](/services#website-design-development) service.",
       ]),
+      s("Costs and ownership to think about", [
+        "WordPress sites usually cost less to build, but they carry running costs: hosting, premium plugins, updates and security. Neglected updates are the most common reason WordPress sites get hacked or slow down. Budget for maintenance, not just the build.",
+        "A custom Next.js site costs more to design and develop, but it has fewer moving parts to maintain and no plugin updates to keep up with. Changes to layout or new features are developer work, so plan how often you expect to make them. In both cases, make sure you own the domain, the hosting account and the code or content.",
+      ]),
+      s("Questions to ask before you decide", [], [
+        "Who will update the website each month, and how technical are they?",
+        "Do I need an online store now, or only later?",
+        "How important are speed and Google rankings to my business?",
+        "Do I need Arabic and English versions, and who will translate and maintain them?",
+        "What is my budget for the build and for yearly running costs?",
+      ]),
+    ],
+    updated: "2026-12-11",
+    faqs: [
+      { q: "Is WordPress good for SEO?", a: "Yes, when it is built well. Speed, clean structure and correct SEO settings matter more than the platform. A slow, plugin-heavy WordPress site will struggle; a lean one can rank very well." },
+      { q: "Is Next.js harder to update than WordPress?", a: "Content editing depends on how the site is set up. With a content system connected, your team can edit text and images easily. Without one, changes go through the developer." },
+      { q: "Which platform does A1 Rank use?", a: "Both. We choose the platform per project based on your goals, budget and who will update the site." },
     ],
     takeaway: "Pick WordPress for easy editing and Next.js for speed and custom design. The quality of the build matters more than the name of the platform.",
     next: { label: "Discuss your website", href: "/contact" },
@@ -138,6 +278,23 @@ export const websiteDesignDevelopment: Article[] = [
         "Once the page is live, test the headline first, then the offer, then the form. Change one element at a time so you know what made the difference.",
         "We review or build the landing page when we manage [Meta and Google Ads](/services#meta-google-ads), because the page decides what each click is worth.",
       ]),
+      s("What to track on a landing page", [
+        "Decide in advance what counts as a conversion: a form sent, a WhatsApp tap, a phone call or a booking. Set up each one in your ad platform and in Google Analytics, then test every one yourself before you spend any budget. An untested tracking setup is one of the most common reasons campaigns cannot be judged.",
+        "Look at conversion rate and cost per lead together. A page that converts well but costs too much per lead may have an audience problem. A page that converts badly even with a good audience usually has a message or trust problem.",
+      ]),
+      s("Common mistakes to avoid", [], [
+        "Sending every ad to the homepage.",
+        "Promising one thing in the ad and something different on the page.",
+        "Slow pages on mobile, where most clicks arrive.",
+        "A long form for a first enquiry.",
+        "Launching without a thank-you message or a quick reply plan.",
+      ]),
+    ],
+    updated: "2026-12-11",
+    faqs: [
+      { q: "Should I send ad traffic to my homepage or a landing page?", a: "A focused landing page usually works better, because it matches the ad's message and has one clear action. A homepage tries to serve everyone." },
+      { q: "How many landing pages do I need?", a: "One per offer or audience is a good rule. If you advertise two different services, give each its own page and message." },
+      { q: "How do I know if my landing page works?", a: "Track the conversions that matter, such as WhatsApp clicks, calls and form sends, in Google Analytics or your ad platform, and compare versions over a few weeks." },
     ],
     takeaway: "Match the page to the ad, remove distractions and make one action obvious. Then test and improve.",
     next: { label: "Get campaigns that convert", href: "/services#meta-google-ads" },
@@ -176,6 +333,23 @@ export const websiteDesignDevelopment: Article[] = [
         "Check forms, tracking, speed and mobile layouts on launch day. Watch Search Console for errors in the following weeks. Treat the launch as the starting point for testing and improvement.",
         "To see where your current site stands, run a [free audit](/website-audit) or read [what makes a website convert](/blog/what-makes-a-website-convert-visitors-into-enquiries).",
       ]),
+      s("Redesign or fix the current site?", [
+        "Not every problem needs a full redesign. If the structure and content still work, a speed clean-up, new photography, clearer headlines and a better contact section can improve results at a fraction of the cost. A redesign makes sense when the site is hard to edit, cannot work well on mobile, or no longer reflects the business.",
+        "A useful test: list the three biggest problems with the current site. If each one can be fixed on the existing site, fix them first and measure. If they are all caused by the way the site is built, a rebuild is likely the cheaper choice over time.",
+      ]),
+      s("What to prepare before a redesign starts", [], [
+        "A list of the pages that bring the most visitors and enquiries.",
+        "Your logo, brand colours and original photos.",
+        "Access to your domain, hosting and Google accounts.",
+        "Three websites you like and what you like about each.",
+        "A budget and a date by which you want to launch.",
+      ]),
+    ],
+    updated: "2026-12-11",
+    faqs: [
+      { q: "Will a redesign hurt my Google rankings?", a: "It can if old pages disappear. Keep the content that ranks, and redirect every old URL to its new address. Done that way, a redesign usually helps." },
+      { q: "How long does a website redesign take?", a: "It depends on the number of pages and how quickly content is ready. A small business site can be redesigned in a few weeks." },
+      { q: "Should I redesign or start from scratch?", a: "If the content and structure still work, a redesign on the same domain is usually enough. If the business has changed a lot, plan a new structure but still redirect the old pages." },
     ],
     takeaway: "Redesign when the site is losing you business, plan it around goals and redirect every old address so your rankings survive.",
     next: { label: "Plan your redesign", href: "/services#website-design-development" },

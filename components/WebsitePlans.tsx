@@ -1,16 +1,32 @@
 import Link from "next/link";
 import { WEBSITE_PLANS, formatAed } from "@/lib/site";
+
+const SITE_PLANS = WEBSITE_PLANS.filter((p) => p.group !== "store");
+const STORE_PLANS = WEBSITE_PLANS.filter((p) => p.group === "store");
 import { ArrowRight } from "./Icons";
 import { CustomPackageNote } from "./CustomPackageNote";
 import { PlanCard, PlanFeatureList, OfferBadge } from "./PlanCard";
 import { Reveal } from "./Reveal";
 
-/** The four one-time website plans as full cards. */
+/** The one-time website plans as full cards, with the online store plans in their own row. */
 export function WebsitePlanCards() {
   return (
     <>
-    <ul className="grid gap-x-4 gap-y-7 sm:grid-cols-2 xl:grid-cols-4">
-      {WEBSITE_PLANS.map((p, i) => {
+    <PlanGrid plans={SITE_PLANS} cols="xl:grid-cols-4" />
+    <div className="mb-8 mt-16">
+      <p className="eyebrow text-a1-coral">Online stores</p>
+      <h2 className="section-title mt-3 max-w-[22ch]">Ready to sell online? Pick your store.</h2>
+    </div>
+    <PlanGrid plans={STORE_PLANS} cols="xl:grid-cols-3" />
+    <CustomPackageNote kind="website" className="mt-8" />
+    </>
+  );
+}
+
+function PlanGrid({ plans, cols }: { plans: typeof WEBSITE_PLANS; cols: string }) {
+  return (
+    <ul className={`grid gap-x-4 gap-y-7 sm:grid-cols-2 ${cols}`}>
+      {plans.map((p, i) => {
         const hot = Boolean(p.badge);
         return (
           <Reveal as="li" key={p.slug} delay={i * 0.08} className="h-full">
@@ -23,35 +39,35 @@ export function WebsitePlanCards() {
               }`}
             >
               {p.badge ? (
-                <span className="eyebrow absolute -top-3 left-7 rounded-full bg-white px-3 py-1 !text-[0.64rem] font-bold text-a1-pink">{p.badge}</span>
+                <span className="eyebrow absolute -top-3 left-7 rounded-full bg-white px-3 py-1 !text-[0.78rem] font-bold text-a1-pink">{p.badge}</span>
               ) : null}
               <div>
-                <p className={`eyebrow !text-[0.66rem] ${hot ? "text-white/90" : "text-a1-coral"}`}>{p.kind}</p>
+                <p className={`eyebrow !text-[0.8rem] ${hot ? "text-white" : "text-[#ff8a8f]"}`}>{p.kind}</p>
                 <h3 className="mt-2 text-[2.1rem] font-extrabold tracking-[-0.03em]">{p.name}</h3>
                 {p.offerNote ? (
                   <p className="mt-2">
                     <OfferBadge hot={hot} note={p.offerNote} />
                   </p>
                 ) : null}
-                <p className={`mt-2 text-[0.9rem] xl:min-h-[4.9em] ${hot ? "text-white/90" : "text-a1-ash"}`}>{p.audience}</p>
+                <p className={`mt-2 text-[1rem] xl:min-h-[4.9em] ${hot ? "text-white" : "text-[#e4dcde]"}`}>{p.audience}</p>
               </div>
               <div>
-                <p className={`eyebrow mb-1.5 !text-[0.64rem] ${p.from ? "text-a1-ash" : "invisible"}`} aria-hidden={!p.from}>
+                <p className={`eyebrow mb-1.5 !text-[0.8rem] ${p.from ? "text-[#e4dcde]" : "invisible"}`} aria-hidden={!p.from}>
                   Starting from
                 </p>
                 <p className="flex items-baseline gap-1.5 tabular-nums">
-                  <span className={`font-mono text-[0.74rem] ${hot ? "text-white/90" : "text-a1-ash"}`}>AED</span>
+                  <span className={`font-mono text-[0.9rem] ${hot ? "text-white" : "text-[#e4dcde]"}`}>AED</span>
                   {p.oldPrice ? (
-                    <s className="font-display text-[1.3rem] font-semibold text-a1-ash">
+                    <s className="font-display text-[1.3rem] font-semibold text-[#d0c6c9]">
                       <span className="sr-only">Was AED </span>
                       {formatAed(p.oldPrice)}
                     </s>
                   ) : null}
                   <span className="font-display text-[2.7rem] font-bold leading-none tracking-[-0.02em]">{formatAed(p.price)}</span>
                 </p>
-                <p className={`mt-2 text-[0.78rem] ${hot ? "text-white/85" : "text-a1-stone"}`}>{p.priceNote}</p>
+                <p className={`mt-2 text-[0.9rem] ${hot ? "text-white" : "text-[#cfc5c8]"}`}>{p.priceNote}</p>
               </div>
-              <PlanFeatureList items={p.inclusions} hot={hot} highlightFirst={p.seoFree} className="flex-1 text-[0.9rem]" />
+              <PlanFeatureList items={p.inclusions} hot={hot} highlightFirst={p.seoFree} className="flex-1" />
               <Link
                 href={`/contact?plan=${p.slug}`}
                 className={hot ? "btn-light w-full" : "btn-ghost w-full"}
@@ -64,8 +80,6 @@ export function WebsitePlanCards() {
         );
       })}
     </ul>
-    <CustomPackageNote kind="website" className="mt-8" />
-    </>
   );
 }
 
@@ -89,7 +103,7 @@ export function WebsitePlansTeaser() {
           </Reveal>
         </div>
         <ul className="plans-row grid grid-cols-2 items-start gap-3 lg:grid-cols-4 lg:items-stretch">
-          {WEBSITE_PLANS.map((p, i) => {
+          {SITE_PLANS.map((p, i) => {
             const hot = Boolean(p.badge);
             return (
               <Reveal as="li" key={p.slug} delay={i * 0.06} className="max-lg:has-[.is-open]:col-span-2 lg:h-full">
@@ -100,15 +114,15 @@ export function WebsitePlansTeaser() {
                   head={
                     <>
                       {p.badge ? (
-                        <span className="eyebrow absolute -top-2.5 left-5 rounded-full bg-white px-2.5 py-0.5 !text-[0.58rem] font-bold text-a1-pink">{p.badge}</span>
+                        <span className="eyebrow absolute -top-2.5 left-5 rounded-full bg-white px-2.5 py-0.5 !text-[0.74rem] font-bold text-a1-pink">{p.badge}</span>
                       ) : null}
-                      <span className={`eyebrow !text-[0.62rem] ${hot ? "text-white/90" : "text-a1-coral"}`}>{p.kind}</span>
+                      <span className={`eyebrow !text-[0.78rem] ${hot ? "text-white" : "text-[#ff8a8f]"}`}>{p.kind}</span>
                       <span className="font-display text-[1.45rem] font-extrabold leading-tight tracking-[-0.02em] sm:text-[1.7rem]">{p.name}</span>
-                      <span className="flex min-h-[1.4rem] items-center">{p.offerNote ? <OfferBadge hot={hot} note={p.offerNote} /> : null}</span>
+                      <span className="flex min-h-[1.8rem] items-center">{p.offerNote ? <OfferBadge hot={hot} note={p.offerNote} /> : null}</span>
                       <span className="tabular-nums">
-                        <span className={`block font-mono text-[0.66rem] ${hot ? "text-white/90" : "text-a1-ash"}`}>{p.from ? "FROM AED" : "AED"}</span>
+                        <span className={`block font-mono text-[0.82rem] ${hot ? "text-white" : "text-[#e4dcde]"}`}>{p.from ? "FROM AED" : "AED"}</span>
                         {p.oldPrice ? (
-                          <s className="me-1.5 font-display text-[0.95rem] font-semibold text-a1-ash sm:text-[1.1rem]">
+                          <s className="me-1.5 font-display text-[0.95rem] font-semibold text-[#d0c6c9] sm:text-[1.1rem]">
                             <span className="sr-only">Was AED </span>
                             {formatAed(p.oldPrice)}
                           </s>
@@ -118,7 +132,7 @@ export function WebsitePlansTeaser() {
                     </>
                   }
                 >
-                  <PlanFeatureList items={p.inclusions} hot={hot} highlightFirst={p.seoFree} className="pt-1 text-[0.86rem]" />
+                  <PlanFeatureList items={p.inclusions} hot={hot} highlightFirst={p.seoFree} className="pt-1" />
                   <Link
                     href={`/contact?plan=${p.slug}`}
                     className={`mt-5 ${hot ? "btn-light" : "btn-primary"} w-full`}
@@ -131,6 +145,12 @@ export function WebsitePlansTeaser() {
             );
           })}
         </ul>
+        <p className="mt-5 text-center text-[0.95rem] text-a1-ash">
+          Selling online? Online stores from AED {formatAed(Math.min(...STORE_PLANS.map((p) => p.price)))} to AED {formatAed(Math.max(...STORE_PLANS.map((p) => p.price)))}.{" "}
+          <Link href="/website-plans#ecommerce" className="font-semibold text-a1-coral underline-offset-4 hover:underline">
+            See the store plans
+          </Link>
+        </p>
         <CustomPackageNote kind="website" className="mt-4" />
       </div>
     </section>

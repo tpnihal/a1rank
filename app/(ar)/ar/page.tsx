@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ServiceIcon, ArrowRight, Check } from "@/components/Icons";
 import { TechStack } from "@/components/TechStack";
 import { LogoMark } from "@/components/Logo";
+import { TrustedBy } from "@/components/TrustedBy";
 import { Reveal } from "@/components/Reveal";
 import { AR_FAQ, AR_PACKAGE_NAMES, AR_OFFER_LABEL, AR_OFFER_NOTES, AR_PROCESS, AR_SERVICES, AR_WEBSITE_PLANS } from "@/lib/ar-content";
 import { arAlternates } from "@/lib/i18n";
@@ -80,6 +81,8 @@ export default function ArabicHome() {
         </div>
       </section>
 
+      <TrustedBy lang="ar" />
+
       <section className="section bg-a1-paper text-a1-ink" aria-labelledby="ar-services">
         <div className="wrap">
           <Reveal>
@@ -113,7 +116,7 @@ export default function ArabicHome() {
             <p className="mt-4 max-w-[36rem] leading-loose text-a1-ash">أسعار دفعة واحدة، بالدرهم الإماراتي، وبدون دفع إلكتروني: نرسل لك عرضًا واضحًا لخطتك.</p>
           </Reveal>
           <ul className="mt-12 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {WEBSITE_PLANS.map((p) => {
+            {WEBSITE_PLANS.filter((p) => p.group !== "store").map((p) => {
               const ar = AR_WEBSITE_PLANS[p.slug];
               if (!ar) return null;
               const hot = p.slug === "business";
@@ -125,26 +128,31 @@ export default function ArabicHome() {
                     className={`flex cursor-pointer flex-col gap-3 rounded-[1.75rem] p-6 ${hot ? "bg-a1-gradient shadow-glow" : "border border-white/12 bg-a1-coal"}`}
                     head={
                       <>
-                        <p className="text-[0.9rem] font-semibold text-white/80">{ar.kind}</p>
+                        <p className="text-[0.9rem] font-semibold text-white">{ar.kind}</p>
                         <h3 className="text-2xl font-extrabold">{ar.name}</h3>
-                        <span className="flex min-h-[1.4rem] items-center">{AR_OFFER_NOTES[p.slug] ? <OfferBadge hot={hot} label={AR_OFFER_LABEL} note={AR_OFFER_NOTES[p.slug]} /> : null}</span>
+                        <span className="flex min-h-[1.8rem] items-center">{AR_OFFER_NOTES[p.slug] ? <OfferBadge hot={hot} label={AR_OFFER_LABEL} note={AR_OFFER_NOTES[p.slug]} /> : null}</span>
                         <p className="mt-2 flex items-baseline gap-2">
                           {p.from ? <span className="text-[0.9rem]">من</span> : null}
                           {p.oldPrice ? <s className="font-display text-xl font-semibold text-a1-ash" dir="ltr">{p.oldPrice.toLocaleString("en-US")}</s> : null}
                           <span className="font-display text-4xl font-extrabold" dir="ltr">{p.price.toLocaleString("en-US")}</span>
                           <span className="font-semibold">درهم</span>
                         </p>
-                        <p className="text-[0.92rem] leading-loose text-white/80">{ar.note}</p>
+                        <p className="text-[0.92rem] leading-loose text-white">{ar.note}</p>
                       </>
                     }
                   >
-                    <PlanFeatureList items={ar.features} hot={hot} highlightFirst={p.seoFree} className="pt-1 text-[0.9rem]" />
+                    <PlanFeatureList items={ar.features} hot={hot} highlightFirst={p.seoFree} className="pt-1" />
                     <Link href={`/ar/contact`} className={`mt-5 w-full ${hot ? "btn-light" : "btn-ghost"}`}>اطلب هذه الخطة</Link>
                   </PlanCard>
                 </li>
               );
             })}
           </ul>
+          <p className="mt-6 text-[0.95rem] leading-loose text-a1-ash">
+            للبيع عبر الإنترنت: المتاجر الإلكترونية من {Math.min(...WEBSITE_PLANS.filter((p) => p.group === "store").map((p) => p.price)).toLocaleString("en-US")} إلى{" "}
+            {Math.max(...WEBSITE_PLANS.map((p) => p.price)).toLocaleString("en-US")} درهمًا: الأساسي والاحترافي والمتقدم.{" "}
+            <Link href="/ar/contact" className="font-semibold text-a1-coral underline-offset-4 hover:underline">اطلب متجرك</Link>
+          </p>
           <CustomPackageNote kind="website" lang="ar" className="mt-6" />
         </div>
       </section>
