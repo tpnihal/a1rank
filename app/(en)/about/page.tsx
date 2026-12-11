@@ -1,4 +1,3 @@
-import { DubaiVisual, RankVisual } from "@/components/AboutVisuals";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
@@ -21,6 +20,13 @@ const PRINCIPLES = [
   { title: "One team, one plan", text: "Your website, content, search and ads are planned together so each one makes the others work harder." },
   { title: "AI with a human in charge", text: "We use AI to move faster and test more ideas. Strategy, taste and final decisions stay with people." },
   { title: "Plain language, always", text: "No jargon and no hidden numbers. You see what was done, what it achieved and what comes next." },
+];
+
+const STATS = [
+  { k: "Projects", v: "100+", t: "Websites, stores, content and campaigns delivered." },
+  { k: "Based in", v: "Dubai", t: "Serving businesses across the UAE." },
+  { k: "SEO setup", v: "Free", t: "Complete SEO setup with every website package." },
+  { k: "Built with", v: "Next.js", t: "Plus React, PHP and Laravel for fast, scalable sites." },
 ];
 
 const PILLARS = [
@@ -59,7 +65,7 @@ export default function AboutPage() {
 
       <section className="bg-white py-16 text-a1-ink md:py-24">
         <div className="wrap grid gap-10 lg:grid-cols-[14rem_1fr]">
-          <p className="eyebrow text-a1-pink">Why we exist</p>
+          <p className="eyebrow text-a1-pink">Who we are</p>
           <div>
             <Reveal>
               <p className="font-display text-[clamp(1.7rem,3.8vw,3.1rem)] font-bold leading-[1.12] tracking-[-0.02em]">
@@ -79,14 +85,51 @@ export default function AboutPage() {
             </Reveal>
           </div>
         </div>
-        {/* Original brand graphics. Replace with A1 Rank office and team photography when available. */}
-        <div className="wrap mt-14 grid gap-4 md:mt-20 md:grid-cols-[1.6fr_1fr]">
-          <Reveal className="relative aspect-[16/9] overflow-hidden rounded-[1.75rem] bg-a1-ink">
-            <DubaiVisual />
-            <span className="eyebrow absolute bottom-4 left-4 rounded-full bg-black/55 px-3 py-1.5 !text-[0.62rem] text-white backdrop-blur-md">Based in Dubai, UAE</span>
+        <div className="wrap mt-14 md:mt-20">
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-black/10 bg-black/10 lg:grid-cols-4">
+            {STATS.map((x) => (
+              <Reveal key={x.k} className="bg-white p-6 md:p-8">
+                <dt className="eyebrow text-a1-stone">{x.k}</dt>
+                <dd className="grad-text mt-3 font-display text-[clamp(2rem,4.5vw,3.4rem)] font-extrabold leading-none">{x.v}</dd>
+                <p className="mt-3 text-[0.92rem] text-a1-stone">{x.t}</p>
+              </Reveal>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="bg-a1-paper py-16 text-a1-ink md:py-24">
+        <div className="wrap relative grid items-center gap-12 lg:grid-cols-[22rem_1fr]">
+          <Reveal>
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-[22rem] overflow-hidden rounded-[2rem] bg-a1-gradient p-[2px]">
+              <div className="flex h-full w-full flex-col justify-between rounded-[calc(2rem-2px)] bg-a1-coal p-7">
+                <LogoMark className="h-10 w-auto" />
+                <div>
+                  <p className="grad-text font-display text-[5.5rem] font-extrabold leading-none tracking-[-0.04em]">TP</p>
+                  <p className="mt-4 font-display text-[1.6rem] font-bold leading-tight text-white">TP Nihal</p>
+                  <p className="eyebrow mt-2 text-a1-pink">Founder &amp; CEO</p>
+                </div>
+              </div>
+            </div>
           </Reveal>
-          <Reveal delay={0.1} className="relative aspect-[16/9] overflow-hidden rounded-[1.75rem] bg-a1-ink md:aspect-auto">
-            <RankVisual />
+          <Reveal delay={0.1}>
+            <p className="eyebrow text-a1-pink">Meet the founder</p>
+            <h2 className="section-title mt-4 max-w-[18ch]">
+              One accountable <span className="grad-text">person behind the work.</span>
+            </h2>
+            <div className="mt-6 grid gap-5 text-a1-stone md:max-w-[40rem]">
+              <p>
+                A1 Rank was founded in Dubai by TP Nihal, who leads the agency as Founder &amp; CEO. The idea was simple: give UAE
+                businesses one team for their website, content, search and ads, with clear packages and prices they can understand.
+              </p>
+              <p>
+                Under TP Nihal&apos;s leadership the team has completed 100+ projects, from business websites and online stores to social
+                media management and ad campaigns, built on modern technology like Next.js, React, PHP and Laravel.
+              </p>
+            </div>
+            <p className="mt-7 font-display text-[1.15rem] font-bold">
+              TP Nihal <span className="text-a1-stone">· Founder &amp; CEO, A1 Rank</span>
+            </p>
           </Reveal>
         </div>
       </section>
