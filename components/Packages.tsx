@@ -6,7 +6,7 @@ import { Reveal } from "./Reveal";
 
 export function Packages() {
   return (
-    <section id="packages" className="section grain relative overflow-hidden bg-a1-ink">
+    <section id="packages" className="section relative overflow-hidden bg-a1-ink">
       <div className="absolute left-1/2 top-24 h-[30rem] w-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(236,37,99,0.2),transparent_65%)]" aria-hidden />
       <div className="wrap relative">
         <div className="mb-14 flex flex-wrap items-end justify-between gap-x-12 gap-y-5">

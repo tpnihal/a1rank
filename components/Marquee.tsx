@@ -26,9 +26,8 @@ function Row({ reverse = false, outline = false }: { reverse?: boolean; outline?
 /** Two counter-moving bands listing every discipline. */
 export function Marquee() {
   return (
-    <div className="relative z-10 -mt-px space-y-2 border-y border-white/10 bg-a1-ink py-6" role="presentation">
+    <div className="relative z-10 -mt-px border-y border-white/10 bg-a1-ink py-8" role="presentation">
       <Row />
-      <Row reverse outline />
     </div>
   );
 }
