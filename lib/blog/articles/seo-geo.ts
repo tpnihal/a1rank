@@ -30,6 +30,20 @@ export const seoGeo: Article[] = [
       s("Support the profile with your website", [
         "Add a page for each main service and area you serve, embed a map and include your address in the footer. Local business schema helps search engines read the details. Our [SEO and Google Business Profile](/services#seo-google-business-profile) service covers both sides.",
       ]),
+      s("Posts, products and questions", [
+        "Use the Posts feature for offers, news and new work, and add your services or products with short descriptions and prices where you can. Answer the questions that appear in the Q&A section yourself, so the first answer people see is accurate.",
+        "Turn on messaging only if someone will reply quickly. A slow reply to a message hurts more than having no chat option.",
+      ]),
+      s("Check how you are doing", [
+        "The profile's performance report shows how many people found you by search or on Maps, and how many called, requested directions or visited your website. Look at it monthly and note which changes were followed by more actions.",
+        "Search your main service plus your area on a phone, from a place nearby, and see where you appear. Results differ by location, so test from more than one spot.",
+      ]),
+    ],
+    updated: "2026-12-12",
+    faqs: [
+      { q: "Is a Google Business Profile free?", a: "Yes. Creating and managing the profile costs nothing. You only pay if you hire someone to manage it or choose to run Google Ads." },
+      { q: "How long does it take to appear on Google Maps?", a: "A profile can appear soon after verification, but ranking well in your area builds over weeks to months as you add photos, reviews and consistent details. Nobody can promise a position." },
+      { q: "Can I have a profile without a shop?", a: "Yes, if you serve customers at their location you can set a service area and hide your address. Follow Google's guidelines, because false addresses can lead to suspension." },
     ],
     takeaway: "Complete the profile, pick precise categories, add fresh photos and build reviews steadily. Those four steps move most local businesses up the map.",
     next: { label: "Improve your local ranking", href: "/services#seo-google-business-profile" },
@@ -69,6 +83,19 @@ export const seoGeo: Article[] = [
       s("Measuring it", [
         "Ask the main AI tools the questions your customers would ask and note whether you appear. Watch referral traffic from AI tools in your analytics. Review monthly. We include AI search visibility in our [SEO work](/services#seo-google-business-profile).",
       ]),
+      s("Keep facts consistent everywhere", [
+        "AI tools compare what different sources say. If your website lists one set of services and a directory lists another, or your opening hours differ between your profile and your site, the answer may leave you out or get it wrong. Check your name, services, areas, prices and contact details in every place they appear.",
+      ]),
+      s("Write the page so one paragraph can be quoted", [
+        "Put a direct answer in the first lines under a clear heading, then add detail. For example, a service page can start with one plain sentence on what the service is, who it is for and where you provide it. Short, self-contained paragraphs are easier for any system to lift without losing meaning.",
+        "Add real detail only you can give: how your process works, typical timelines, and the places you serve. Generic text that any competitor could publish gives AI tools no reason to pick you.",
+      ]),
+    ],
+    updated: "2026-12-12",
+    faqs: [
+      { q: "What does GEO stand for?", a: "Generative engine optimisation: making your content clear and trustworthy enough that AI assistants and AI search features can use it when they answer questions." },
+      { q: "Is GEO different from SEO?", a: "They overlap a lot. Good SEO gives you the base: crawlable pages, clear content and links. GEO adds direct answers, structured data and consistent mentions across other sources." },
+      { q: "Can anyone guarantee a mention in ChatGPT or Google AI answers?", a: "No. These answers change and differ between tools. You can improve your chances by being clear, accurate and well referenced, but no one controls the result." },
     ],
     takeaway: "GEO is good SEO written for direct answers: clear facts, structured content and consistent mentions across the web.",
     next: { label: "Talk to us about SEO and GEO", href: "/services#seo-google-business-profile" },
@@ -103,6 +130,19 @@ export const seoGeo: Article[] = [
       s("Map one topic to one page", [
         "Group similar terms and give each group its own page. Two pages competing for the same term weaken each other. Then apply the basics in our [on-page SEO checklist](/blog/on-page-seo-checklist-for-every-page).",
       ]),
+      s("Check what is already ranking", [
+        "Search your main terms and look at the first page. If it is full of large directories, a smaller, more specific phrase is a better target. If service pages from businesses like yours appear, the term is realistic.",
+        "Note what those pages include: prices, areas, photos, FAQs. If your page covers the same points more clearly, you have a fair chance.",
+      ]),
+      s("Keep a simple keyword sheet", [
+        "Use a spreadsheet with four columns: the phrase, what the searcher wants, the page that targets it and its status. Review it every few months, because customers' wording and your services change. Search Console shows the queries that already bring people to your site, which is the most reliable source for new ideas.",
+      ]),
+    ],
+    updated: "2026-12-12",
+    faqs: [
+      { q: "Do I need a paid tool for keyword research?", a: "Not to start. Google autocomplete, People also ask, Search Console and Keyword Planner are enough for most small businesses." },
+      { q: "How many keywords should one page target?", a: "One main topic, with a few closely related phrases that mean the same thing. Separate topics deserve separate pages." },
+      { q: "Are long, specific phrases worth targeting?", a: "Usually yes. They have fewer searches, but the people searching know what they want, and there is often less competition." },
     ],
     takeaway: "Use your customers' own words, favour searches that show buying intent, add location and give every topic one clear page.",
     next: { label: "Get a keyword plan", href: "/services#seo-google-business-profile" },
@@ -142,6 +182,22 @@ export const seoGeo: Article[] = [
         "Repeating a keyword does not help and can hurt. Google is good at understanding topics and related terms. A page that genuinely answers the question, loads quickly and is easy to read will outperform one written for a formula.",
         "You can test the technical side of any page with our [free website audit](/website-audit).",
       ]),
+      s("Fix these common mistakes", [], [
+        "Several pages using the same title.",
+        "Headings chosen for size instead of structure.",
+        "Images with no alt text, or file names like IMG_2043.",
+        "Pages that no other page links to.",
+        "Thin pages with a few lines and no real answer.",
+      ]),
+      s("Re-check pages after you publish", [
+        "After a page has been live for a few weeks, open Search Console and look at its queries. If it appears for terms you did not plan, add a short section that answers them. If the click rate is low for a page with many impressions, rewrite the title and description.",
+      ]),
+    ],
+    updated: "2026-12-12",
+    faqs: [
+      { q: "How long should a title tag be?", a: "Roughly 50 to 60 characters so it is less likely to be cut off in results. Put the main term near the start and keep it readable." },
+      { q: "Do meta descriptions affect rankings?", a: "Not directly, but a clear description can raise the number of people who click your result, which helps you either way." },
+      { q: "How often should I update old pages?", a: "Review key pages every few months and whenever prices, services or contact details change. Update only when there is something real to improve." },
     ],
     takeaway: "Give every page a clear title, one topic, helpful content, described images and links to related pages. Then check it loads fast.",
     next: { label: "Audit your pages for free", href: "/website-audit" },
@@ -176,6 +232,19 @@ export const seoGeo: Article[] = [
         "Thank people for positive reviews and mention something specific. For a negative review, respond calmly, apologise for the experience and offer a way to resolve it offline. Future customers read your replies as closely as the reviews.",
         "Review requests can be automated after each job. See [marketing tasks to automate first](/blog/marketing-tasks-to-automate-first).",
       ]),
+      s("Sample message you can send", [
+        "Keep it short and personal, for example: 'Thank you for choosing us today. If you were happy with the service, would you share a quick review? It takes less than a minute and helps other customers find us.' Add the link below it. Use your own words so it does not read like a template.",
+      ]),
+      s("Handle the awkward cases", [
+        "If a customer was unhappy, solve the problem first and ask for feedback privately. You may still invite them to review, but do not pressure them and never offer something in return.",
+        "If a review is fake, abusive or about a different business, use the report option on your profile. Genuine criticism should stay and be answered politely.",
+      ]),
+    ],
+    updated: "2026-12-12",
+    faqs: [
+      { q: "Is it allowed to ask customers for Google reviews?", a: "Yes, asking is fine. What Google does not allow is paying for reviews, offering rewards for them, or posting fake ones." },
+      { q: "How many reviews do I need?", a: "There is no fixed number. A steady flow of recent, genuine reviews matters more than a large total from long ago." },
+      { q: "Should I reply to negative reviews?", a: "Yes. A calm, specific reply shows future customers how you handle problems, and it may lead to a resolution." },
     ],
     takeaway: "Ask every customer, straight after a good experience, with a one-tap link. Never pay for reviews, and reply to all of them.",
     next: { label: "Improve your Google profile", href: "/services#seo-google-business-profile" },
