@@ -2,6 +2,58 @@ import { s, type Article } from "../types";
 
 export const seoGeo: Article[] = [
   {
+    slug: "aeo-vs-seo-customers-asking-chatgpt-first",
+    category: "seo-geo",
+    title: "SEO Is Not Dead, But Your Customers Are Asking AI First: The AEO Playbook",
+    description: "AEO (answer engine optimisation) explained for UAE businesses: why people now ask ChatGPT and Google AI before clicking, and the 7 changes that get you quoted.",
+    image: "/images/stock/search-analytics.jpg",
+    imageAlt: "Search performance report on screen",
+    date: "2026-12-12",
+    intro:
+      "More Dubai customers now ask ChatGPT or Google AI for a recommendation and never open the ten blue links. If your business is not the one quoted, those customers never see you. Answer engine optimisation, or AEO, fixes that",
+    sections: [
+      s("SEO vs AEO in one minute", [
+        "SEO helps your page rank in a list of results. AEO helps your content get picked as the answer itself: the box at the top of Google, an AI Overview, or a reply from ChatGPT, Gemini or Perplexity. You still need SEO, because AI tools mostly draw on pages that already rank and load well. AEO is the layer on top that makes your page easy to quote.",
+        "If you want the wider picture first, read our guide to [what GEO is](/blog/what-is-geo-generative-engine-optimisation). This article is the practical, step-by-step version.",
+      ]),
+      s("Why this matters more in the UAE", [
+        "UAE customers are early adopters of new tech, search in both English and Arabic, and often ask for a recommendation in a single sentence: 'best AC repair in Sharjah', 'cheap website design Dubai'. Those are exactly the questions AI answers directly, and the businesses named in the answer get the call or the WhatsApp message.",
+      ]),
+      s("The 7 changes that get you quoted", [
+        "None of these are tricks. They make your content clear, specific and trustworthy, which is what both Google and AI assistants look for. Nobody can guarantee a mention, but these steps raise your chances.",
+      ], [
+        "Answer the question in the first two sentences of each section, then explain. Write the heading as the question people actually type.",
+        "Add a real FAQ to every service page, with short, direct answers of 40 to 60 words.",
+        "State specifics: prices from, timelines, areas served, what is included. Vague pages are skipped.",
+        "Use FAQ and local business schema so machines can read your details without guessing.",
+        "Keep your name, address and service details identical on your website, Google Business Profile and social profiles.",
+        "Collect genuine reviews and reply to them. AI tools lean on what customers say about you.",
+        "Update key pages regularly and show the date. Fresh, maintained pages are trusted more.",
+      ]),
+      s("Write like you are answering a customer", [
+        "Take a page that says 'We offer a wide range of digital solutions'. Replace it with 'A 5 to 10 page business website in Dubai takes about two to three weeks and starts from AED 1,499 with A1 Rank'. The second version can be lifted straight into an answer. The first cannot.",
+        "Short paragraphs, plain words, and one idea per section also help real readers, which is the point of all this.",
+      ]),
+      s("Do not forget Arabic", [
+        "Many UAE searches and AI questions are in Arabic. If you serve Arabic speakers, give your main pages a proper Arabic version, not an auto-translation, so the same clear answers exist in both languages.",
+      ]),
+      s("How to check if AI mentions you", [
+        "Once a month, ask ChatGPT, Gemini and Google a handful of questions your customers would ask, such as 'best [your service] in [your area]'. Note whether you appear, who does, and what their pages have that yours lack. Treat it as a checklist, not a score, because answers change from day to day.",
+      ]),
+      s("Where to start this week", [
+        "Pick your three most important service pages. Add a direct opening answer, a five-question FAQ, clear prices or ranges, and schema. Then update your Google Business Profile. That alone puts you ahead of most competitors, who have not started. If you want it done for you, our [SEO and AEO service](/services#seo-google-business-profile) covers every step, and our [website plans](/website-plans) include complete SEO setup.",
+      ]),
+    ],
+    faqs: [
+      { q: "What is AEO?", a: "AEO stands for answer engine optimisation. It means structuring your content so Google's answer boxes, AI Overviews and assistants like ChatGPT can quote it as a direct answer to a customer's question." },
+      { q: "Is AEO replacing SEO?", a: "No. AI answers mostly draw on pages that are already crawlable, fast and well ranked, so SEO is the foundation. AEO adds clear answers, FAQs and schema on top." },
+      { q: "Can anyone guarantee that ChatGPT will mention my business?", a: "No. Answers vary and no one controls them. You can improve your chances with clear, specific, well-structured and trusted content, and by checking regularly." },
+      { q: "How long does AEO take to work?", a: "Page changes can be picked up within weeks, but being consistently quoted usually builds over a few months as your content, reviews and authority grow." },
+    ],
+    takeaway: "Keep your SEO strong, then make every key page answer a customer's question clearly in its first lines. The business that is easiest to quote is the one that gets recommended.",
+    next: { label: "Get SEO and AEO done for you", href: "/services#seo-google-business-profile" },
+  },
+  {
     slug: "local-seo-dubai-google-business-profile",
     category: "seo-geo",
     title: "Local SEO in Dubai: How to Get Found on Google Maps",
