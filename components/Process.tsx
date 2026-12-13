@@ -3,7 +3,7 @@ import { Reveal } from "./Reveal";
 
 export function Process() {
   return (
-    <section id="process" className="section bg-a1-paper text-a1-ink">
+    <section id="process" className="section border-t border-black/5 bg-white text-a1-ink">
       <div className="wrap">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
           <Reveal>

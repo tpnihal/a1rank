@@ -62,7 +62,7 @@ export default function HomePage() {
       <Process />
       <AuditTeaser />
       <BlogTeaser />
-      <section className="bg-white py-20 text-a1-ink md:py-28">
+      <section className="bg-white pb-12 pt-4 text-a1-ink md:pb-16 md:pt-6">
         <div className="wrap max-w-[56rem]">
           <p className="eyebrow text-a1-pink">Questions</p>
           <h2 className="mb-8 mt-4 font-display text-[clamp(1.9rem,4vw,3rem)] font-extrabold">Common questions about A1 Rank</h2>

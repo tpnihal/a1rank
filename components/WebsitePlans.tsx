@@ -86,7 +86,7 @@ function PlanGrid({ plans, cols }: { plans: typeof WEBSITE_PLANS; cols: string }
 /** Compact homepage strip that points to the full Website Plans page. */
 export function WebsitePlansTeaser() {
   return (
-    <section id="website-plans" className="grain relative overflow-hidden bg-a1-ink pb-14 pt-6 md:pb-16 md:pt-8">
+    <section id="website-plans" className="relative overflow-hidden bg-a1-ink pb-14 pt-6 md:pb-16 md:pt-8">
       <div className="absolute left-1/2 top-0 h-[22rem] w-[52rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(236,37,99,0.16),transparent_65%)]" aria-hidden />
       <div className="wrap relative">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
