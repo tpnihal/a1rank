@@ -31,6 +31,18 @@ export const socialMediaMarketing: Article[] = [
       s("Review at the end of the month", [
         "Look at saves, shares, profile visits and messages, not only likes. Keep the formats that produced enquiries and replace the weakest pillar idea. Our [social media management](/services#social-media-management) clients approve the calendar before anything is posted.",
       ]),
+      s("A sample week", [
+        "To make this concrete, a clinic might post an educational tip on Monday, a team or behind-the-scenes photo on Wednesday, a patient question answered on Friday, and one Reel on the weekend. Your own mix will differ. What matters is that each post has a job: educate, build trust or invite an enquiry.",
+      ]),
+      s("Keep a bank of spare posts", [
+        "Always have two or three finished posts in reserve for busy weeks. Save photos from real jobs, customer questions and short clips as you go, so the next month's plan starts with material rather than a blank page.",
+      ]),
+    ],
+    updated: "2026-12-14",
+    faqs: [
+      { q: "How often should a business post on Instagram?", a: "As often as you can keep up with for months. Three to five good posts a week is a common aim, but a steady smaller rhythm beats bursts followed by silence." },
+      { q: "What are content pillars?", a: "Three or four recurring themes you post about, such as tips, behind the scenes, customer stories and offers. They keep your feed focused and make planning faster." },
+      { q: "Do I need a scheduling tool?", a: "It helps with batching, but it is not required. A simple calendar and the platform's own scheduling are enough to start." },
     ],
     takeaway: "Pick your pillars, set a rhythm you can sustain, batch the work and review what brought messages. Consistency does more than volume.",
     next: { label: "Let us manage your social media", href: "/services#social-media-management" },
@@ -70,6 +82,18 @@ export const socialMediaMarketing: Article[] = [
         "Tell viewers what to do next: send a message, save the tip, visit the link. One action is enough. A caption with your area and service also helps the right local people find you.",
         "When you want scripted, filmed and edited reels every month, our [photography and videography team](/services#photography-videography) can handle it.",
       ]),
+      s("Film it well with a phone", [
+        "Shoot vertically in natural light, hold the phone steady and wipe the lens. Capture clear sound for anything spoken, since people notice poor audio sooner than average video. Add captions, because many people watch with the sound off.",
+      ]),
+      s("Check what worked", [
+        "After a few weeks, look at which Reels people watched to the end and which led to profile visits or messages. Make more of those. Views alone are not the goal; messages and bookings are.",
+      ]),
+    ],
+    updated: "2026-12-14",
+    faqs: [
+      { q: "Do I need professional equipment to make Reels?", a: "No. A modern phone, natural light and clear audio are enough. Useful, honest content matters more than polish." },
+      { q: "How long should a Reel be?", a: "Short enough to keep attention, often 15 to 30 seconds. Open with the interesting part and cut anything that does not help." },
+      { q: "How many Reels should I post a week?", a: "Two to three consistent ones are better than daily posts you cannot sustain." },
     ],
     takeaway: "Film simple, useful moments from your business, open with the most interesting part and end with one clear next step.",
     next: { label: "Get reels made for you", href: "/services#photography-videography" },
@@ -102,6 +126,18 @@ export const socialMediaMarketing: Article[] = [
       s("Do not forget Google and WhatsApp", [
         "Many customers in the UAE check Google Maps reviews before they visit, and most prefer to enquire on WhatsApp. A complete [Google Business Profile](/blog/local-seo-dubai-google-business-profile) and a quick WhatsApp reply often matter more than a third social channel.",
       ]),
+      s("Examples by business type", [
+        "These are general patterns, not rules. Visual businesses such as restaurants, salons and retail often do well on Instagram and TikTok. B2B services and consultants usually find more buyers on LinkedIn. Local service businesses should treat Google Business Profile and WhatsApp as essential alongside any social channel. Check where your own customers say they found you.",
+      ]),
+      s("When to add another platform", [
+        "Add a second platform when the first has a steady routine and you have spare capacity, not simply because it is popular. Reuse content across platforms by adjusting the format, not by copying it unchanged.",
+      ]),
+    ],
+    updated: "2026-12-14",
+    faqs: [
+      { q: "How many social media platforms should a small business use?", a: "Start with one main platform and one support platform. Doing two well is better than being thin on five." },
+      { q: "Is TikTok worth it for UAE businesses?", a: "It can be, mainly for visual or consumer-facing businesses with video content to share. Check whether your customers are on it before committing time." },
+      { q: "Do I still need a website if I use social media?", a: "Yes. Social platforms change their rules and reach, while your website and Google listing are assets you own and control." },
     ],
     takeaway: "Choose the platform your customers already use, do it well, and add a second only when the first is running smoothly.",
     next: { label: "Plan your channels with us", href: "/contact" },
@@ -135,6 +171,18 @@ export const socialMediaMarketing: Article[] = [
       s("When volume grows", [
         "If messages arrive faster than your team can answer, an [AI agent](/services#ai-agents-automation) can handle first replies and pass serious enquiries to a person. Read more in our article on [AI chat for WhatsApp](/blog/ai-chatbots-for-whatsapp-lead-response).",
       ]),
+      s("Sample replies", [
+        "Keep replies short, warm and specific. For a price question: 'Thanks for asking! Prices start from the amount in our highlights, and we can give an exact figure once we know the details. Shall we continue on WhatsApp?' Adjust the wording so it sounds like your brand and avoid sending the same text to everyone.",
+      ]),
+      s("Know when to take it private", [
+        "Move to a private message or call when someone shares personal details, has a complaint that needs checking, or asks for an exact quote. Acknowledge the comment publicly first so others see you responded.",
+      ]),
+    ],
+    updated: "2026-12-14",
+    faqs: [
+      { q: "How fast should I reply to comments and messages?", a: "As quickly as you can, ideally within the same working day. Set a realistic target you can keep." },
+      { q: "Should I delete negative comments?", a: "Generally no. Reply politely and offer to fix the problem. Remove only spam, abuse or harmful content." },
+      { q: "Can I use automated replies?", a: "Yes for simple questions such as opening hours, but make sure a person follows up on anything that needs judgment." },
     ],
     takeaway: "Reply fast, answer clearly and always offer the next step. Treat the inbox as a sales channel.",
     next: { label: "See our social media service", href: "/services#social-media-management" },
@@ -168,6 +216,18 @@ export const socialMediaMarketing: Article[] = [
       s("Think beyond discounts", [
         "A charity partnership, a useful guide or an iftar for your team can earn more goodwill than a price cut. If you serve food, good [photography and video](/services#photography-videography) of your Ramadan menu is worth the investment. Restaurants can find more ideas on our [restaurants and cafés](/industries/restaurants-cafes) page.",
       ]),
+      s("A simple Ramadan timeline", [
+        "Prepare your content and offers in the weeks before Ramadan. During the month, share useful and considerate posts, and adjust your reply times to your team's working hours. Near the end, plan Eid greetings and offers. Keep your messages respectful and avoid anything that feels pushy.",
+      ]),
+      s("Check the details before you publish", [
+        "Confirm opening hours, delivery cut-offs and offer dates with your team, and keep them identical across your website, Google profile and social posts. Wrong details during a busy season cost more trust than they save.",
+      ]),
+    ],
+    updated: "2026-12-14",
+    faqs: [
+      { q: "When should I start planning Ramadan content?", a: "Several weeks before the month begins, so content, offers and approvals are ready and the team is not rushing." },
+      { q: "What tone works best during Ramadan?", a: "Respectful, helpful and generous. Lead with value and community, and keep the sales message secondary." },
+      { q: "Should I change my posting times in Ramadan?", a: "Often yes. Audience activity shifts, so review your own insights and adjust, for example towards the evening." },
     ],
     takeaway: "Plan early, post when your audience is awake, and lead with generosity and respect. The offer comes second.",
     next: { label: "Plan your campaign with us", href: "/contact" },
