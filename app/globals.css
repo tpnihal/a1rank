@@ -177,19 +177,6 @@
   color: #c9154d;
 }
 
-/* Homepage service cards: 3D tilt driven by --rx / --ry set from the cursor position. */
-.service-tilt {
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transform-style: preserve-3d;
-  transition: transform 0.25s ease-out, color 0.3s, box-shadow 0.3s;
-  will-change: transform;
-}
-@media (prefers-reduced-motion: reduce) {
-  .service-tilt {
-    transform: none;
-  }
-}
-
 @keyframes plan-sheen {
   0%,
   55% {
@@ -618,3 +605,129 @@ html.ai-cursor * {
 html.a1-guard img { -webkit-touch-callout: none; -webkit-user-drag: none; pointer-events: none; }
 html.a1-away body > * { visibility: hidden; }
 @media print { html.a1-guard body { display: none !important; } }
+
+/* Services arc: a shelf of cards bent into depth, the centre card turns to face the viewer. */
+.arc { --ease: cubic-bezier(0.2, 0.8, 0.2, 1); }
+.arc-stage {
+  --arc-h: clamp(250px, 29vw, 330px);
+  position: relative;
+  height: calc(var(--arc-h) + 100px);
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  visibility: hidden;
+}
+.arc-ready .arc-stage { visibility: visible; }
+@media (max-width: 767px) {
+  .arc-stage { --arc-h: min(66vw, 280px); }
+}
+.arc-stage:active { cursor: grabbing; }
+.arc-floor {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + var(--arc-h) * 0.47);
+  width: min(96%, calc(var(--arc-h) * 3.6));
+  height: calc(var(--arc-h) * 0.26);
+  transform: translateX(-50%);
+  background: radial-gradient(50% 50% at 50% 40%, rgba(40, 20, 30, 0.28), rgba(40, 20, 30, 0.08) 55%, transparent 72%);
+  pointer-events: none;
+}
+.arc-origin { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.arc-tape {
+  --ws: calc(var(--arc-h) * 0.169);
+  --dd: calc(var(--arc-h) * 0.527);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  display: block;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+.arc-ink { --bg: #141414; --fg: #fff; --acc: #ef5245; }
+.arc-grad { --bg: linear-gradient(160deg, #ef5245, #ec2563); --fg: #fff; --acc: #fff; }
+.arc-soft { --bg: #f1edee; --fg: #141414; --acc: #c9154d; }
+.arc-line { --bg: #fff; --fg: #141414; --acc: #c9154d; }
+.arc-face {
+  position: absolute;
+  top: calc(var(--arc-h) / -2);
+  height: var(--arc-h);
+  background: var(--bg);
+  color: var(--fg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.arc-line .arc-face { box-shadow: inset 0 0 0 1.5px #141414; }
+.arc-face::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--shade-s, 0); pointer-events: none; }
+.arc-spine { width: var(--ws); left: calc(var(--ws) / -2); transform: translateZ(calc(var(--dd) / 2)); align-items: center; padding: calc(var(--arc-h) * 0.045) 0; gap: calc(var(--arc-h) * 0.04); }
+.arc-cover {
+  width: var(--dd);
+  left: calc(var(--dd) / -2);
+  transform: rotateY(90deg) translateZ(calc(var(--ws) / 2));
+  padding: calc(var(--arc-h) * 0.07);
+  justify-content: space-between;
+  box-shadow: 0 34px 60px -30px rgba(20, 16, 10, 0.6);
+}
+.arc-cover::after { opacity: var(--shade-c, 0); }
+.arc-n, .arc-cn { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: calc(var(--arc-h) * 0.037); letter-spacing: 0.1em; color: var(--acc); }
+.arc-ic { width: 52%; aspect-ratio: 1; display: block; }
+.arc-vt {
+  writing-mode: vertical-rl;
+  font-weight: 700;
+  font-size: calc(var(--arc-h) * 0.05);
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 62%;
+  margin-top: auto;
+  letter-spacing: 0.02em;
+}
+.arc-cic { width: 42%; aspect-ratio: 1; display: block; padding: 9%; border-radius: 999px; background: var(--fg); color: var(--bg); }
+.arc-grad .arc-cic { background: #fff; color: #ec2563; }
+.arc-ink .arc-cic { background: linear-gradient(135deg, #ef5245, #ec2563); color: #fff; }
+.arc-ct { font-weight: 800; font-size: calc(var(--arc-h) * 0.085); line-height: 1.1; }
+.arc-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; max-width: 56rem; margin: 6px auto 0; }
+.arc-btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; background: #141414; color: #fff; transition: background 0.3s, transform 0.3s; }
+.arc-btn:hover { background: #ec2563; transform: scale(1.06); }
+.arc-cap { text-align: center; display: grid; gap: 8px; justify-items: center; min-width: 0; }
+.arc-mask { position: relative; overflow: hidden; width: 100%; padding: 2px 0; }
+.arc-line { display: block; }
+.arc-title { font-size: clamp(1.45rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.015em; }
+.arc-desc { font-size: 0.95rem; line-height: 1.5; color: #5b5558; }
+.arc-mask-p .arc-out { font-size: 0.95rem; line-height: 1.5; color: #5b5558; }
+.arc-mask > .arc-out:not(.arc-title) { position: absolute; left: 0; right: 0; top: 2px; }
+.arc-out { position: absolute; left: 0; right: 0; top: 2px; font-size: clamp(1.45rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.015em; animation: arc-out 0.65s var(--ease) both; }
+.arc-mask-p .arc-out { font-size: 0.95rem; font-weight: 400; letter-spacing: 0; }
+.arc-in { animation: arc-in 0.65s var(--ease) both; }
+@keyframes arc-in { from { transform: translateY(calc(var(--d, 1) * 105%)); } to { transform: none; } }
+@keyframes arc-out { from { transform: none; } to { transform: translateY(calc(var(--d, 1) * -105%)); } }
+.arc-open { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; padding: 10px 20px; border-radius: 999px; background: linear-gradient(135deg, #ef5245, #ec2563); color: #fff; font-weight: 700; font-size: 0.9rem; transition: transform 0.3s; }
+.arc-open:hover { transform: translateY(-2px); }
+.arc-rule { position: relative; height: 44px; margin: 22px 8px 0; }
+.arc-rule::before { content: ""; position: absolute; left: 0; right: 0; top: 12px; height: 1px; background: rgba(20, 20, 20, 0.35); }
+.arc-tick { position: absolute; top: 0; width: 28px; height: 40px; margin-left: -14px; display: flex; flex-direction: column; align-items: center; font-size: 10px; font-weight: 600; color: #6d6a63; }
+.arc-tick i { display: block; width: 1px; height: 12px; background: rgba(20, 20, 20, 0.5); }
+.arc-tick b { margin-top: 8px; font-weight: 600; }
+.arc-tick.on b { color: #ec2563; }
+.arc-dot { position: absolute; top: 8px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: linear-gradient(135deg, #ef5245, #ec2563); transition: left 0.6s var(--ease); z-index: 1; pointer-events: none; }
+@media (max-width: 767px) {
+  .arc-row { gap: 6px; }
+  .arc-btn { width: 38px; height: 38px; }
+  .arc-tick:nth-child(even) b { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arc-in, .arc-out { animation: none; }
+  .arc-out { display: none; }
+  .arc-dot { transition: none; }
+}
