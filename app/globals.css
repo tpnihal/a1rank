@@ -601,11 +601,6 @@ html.ai-cursor * {
 .laptop-timer { animation: laptop-timer linear both; }
 @keyframes laptop-timer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-/* Content guard (added by ContentGuard on the client only; owner browsers and crawlers never get it). */
-html.a1-guard img { -webkit-touch-callout: none; -webkit-user-drag: none; pointer-events: none; }
-html.a1-away body > * { visibility: hidden; }
-@media print { html.a1-guard body { display: none !important; } }
-
 /* Services arc: a shelf of cards bent into depth, the centre card turns to face the viewer. */
 .arc { --ease: cubic-bezier(0.2, 0.8, 0.2, 1); }
 .arc-stage {
