@@ -9,6 +9,7 @@ import { AR_FAQ, AR_PACKAGE_NAMES, AR_OFFER_LABEL, AR_OFFER_NOTES, AR_PROCESS, A
 import { arAlternates } from "@/lib/i18n";
 import { CustomPackageNote } from "@/components/CustomPackageNote";
 import { PlanCard, PlanFeatureList, OfferBadge } from "@/components/PlanCard";
+import { ServiceArc } from "@/components/ServiceArc";
 import { PACKAGES, SERVICES, WEBSITE_PLANS, SITE } from "@/lib/site";
 
 const TITLE = "A1 Rank | وكالة تسويق رقمي في دبي: SEO ومواقع وإعلانات";
@@ -88,23 +89,15 @@ export default function ArabicHome() {
           <Reveal>
             <h2 id="ar-services" className="section-title max-w-[22ch]">خدماتنا: كل ما تحتاجه للنمو من فريق واحد</h2>
           </Reveal>
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((s, i) => {
-              const ar = AR_SERVICES[s.slug];
-              if (!ar) return null;
-              return (
-                <Reveal as="li" key={s.slug} delay={(i % 3) * 0.06}>
-                  <Link href="/ar/services" className="group flex h-full flex-col gap-4 rounded-[1.75rem] border border-a1-ink/10 bg-white p-6 transition hover:-translate-y-1 hover:border-transparent hover:shadow-glow">
-                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-a1-gradient text-white">
-                      <ServiceIcon name={s.icon} className="h-6 w-6" />
-                    </span>
-                    <h3 className="text-xl font-bold">{ar.title}</h3>
-                    <p className="text-[0.95rem] leading-loose text-a1-stone">{ar.blurb}</p>
-                  </Link>
-                </Reveal>
-              );
-            })}
-          </ul>
+          <div className="mt-10">
+            <ServiceArc
+              rtl
+              open="افتح الخدمة"
+              prev="الخدمة السابقة"
+              next="الخدمة التالية"
+              items={SERVICES.filter((s) => AR_SERVICES[s.slug]).map((s) => ({ slug: s.slug, href: "/ar/services", icon: s.icon, label: AR_SERVICES[s.slug].title.split(" ").slice(0, 2).join(" "), title: AR_SERVICES[s.slug].title, line: AR_SERVICES[s.slug].blurb }))}
+            />
+          </div>
         </div>
       </section>
 
