@@ -36,6 +36,18 @@ export const aiToolsAutomation: Article[] = [
         "The main gain is speed. Leads who get an answer in seconds are far more likely to continue the conversation than those who wait hours. Your team spends its time on people who are ready to buy.",
         "We design and maintain these as part of [AI agents and automation](/services#ai-agents-automation).",
       ]),
+      s("What to prepare first", [
+        "Write down your services, prices or price ranges, opening hours, location and the ten questions customers ask most. The agent can only answer well from facts you give it, so keep this document accurate and update it when anything changes.",
+      ]),
+      s("Test before going live", [
+        "Message the agent yourself with real customer questions, including awkward ones and messages in Arabic and English. Check that it hands over to a person when it is unsure, and that the handover reaches someone who replies quickly. Review conversations weekly for the first month.",
+      ]),
+    ],
+    updated: "2026-12-15",
+    faqs: [
+      { q: "Can an AI agent replace my sales team on WhatsApp?", a: "No. It is best for first replies, common questions and booking. Pricing negotiation and sensitive cases should be handed to a person." },
+      { q: "Is it allowed to automate WhatsApp business messages?", a: "Businesses should use the official WhatsApp Business platform and follow its rules, including opt-in for messages sent first by the business." },
+      { q: "Will customers know they are talking to an AI?", a: "Be open about it. A short note that an assistant answers first, with an easy way to reach a person, builds trust." },
     ],
     takeaway: "Let an AI agent handle first replies, common questions and booking, and hand sensitive conversations to a person without delay.",
     next: { label: "Explore AI agents", href: "/services#ai-agents-automation" },
@@ -70,6 +82,21 @@ export const aiToolsAutomation: Article[] = [
         "Automate the routine and let people handle exceptions. Send alerts when something fails, check the logs weekly, and make sure customers can always reach a person.",
         "If you would like these built for you, see [AI agents and automation](/services#ai-agents-automation).",
       ]),
+      s("Measure the time you save", [
+        "Before automating, note how long each task takes per week. After a month, compare. If a workflow saves less time than it costs to maintain, simplify or drop it. Most small businesses gain most from the first two or three automations.",
+      ]),
+      s("Common mistakes", [], [
+        "Automating a process that is unclear or broken.",
+        "Sending automated messages that sound cold or repetitive.",
+        "Not checking that notifications actually reach someone.",
+        "Storing customer data in tools without checking where it goes.",
+      ]),
+    ],
+    updated: "2026-12-15",
+    faqs: [
+      { q: "Which marketing tasks are safest to automate?", a: "Lead capture, confirmation replies, reminders and reports. They follow clear rules and carry little risk." },
+      { q: "Do I need a developer to automate tasks?", a: "Not for simple ones. Many tools offer visual builders. A developer helps when you connect several systems or need custom logic." },
+      { q: "Will automation make my business feel impersonal?", a: "Not if messages are written in your own tone and a person handles anything personal or unusual." },
     ],
     takeaway: "Automate lead capture, replies, reminders and reports first. They are simple, low risk and pay back immediately.",
     next: { label: "Automate your follow-up", href: "/services#ai-agents-automation" },
@@ -104,6 +131,18 @@ export const aiToolsAutomation: Article[] = [
       s("Be careful with images and video", [
         "Do not present AI-generated images as real results, real customers or real premises. Use AI visuals for concepts and backgrounds, and real photography for proof. Our [AI video and creative content](/services#ai-video-creative-content) work follows this rule.",
       ]),
+      s("A simple prompt structure", [
+        "When you ask AI for a draft, include who the reader is, the goal of the piece, your voice guide, the facts to use and the length. A clear brief gives a draft that needs less rewriting than a one-line request.",
+      ]),
+      s("Check facts and claims", [
+        "AI can state wrong information confidently. Verify prices, dates, laws and any statistic before publishing, and remove claims you cannot support. In regulated areas such as health or finance, have a qualified person review the text.",
+      ]),
+    ],
+    updated: "2026-12-15",
+    faqs: [
+      { q: "Can I use AI to write my business content?", a: "Yes, as a drafting aid. Add your own facts and voice, and have a person edit and approve it before publishing." },
+      { q: "Does Google penalise AI-written content?", a: "Google focuses on whether content is helpful and trustworthy, not on how it was made. Thin, generic or inaccurate text performs badly whoever writes it." },
+      { q: "How do I keep my brand voice consistent with AI?", a: "Write a short voice guide with example sentences and words to use or avoid, and give it to the tool every time." },
     ],
     takeaway: "Give AI your voice and your facts, use it for drafts and variations, and have a person check and finish everything.",
     next: { label: "See AI creative services", href: "/services#ai-video-creative-content" },
@@ -137,6 +176,18 @@ export const aiToolsAutomation: Article[] = [
         "Name workflows clearly, add error alerts, store passwords and keys in the tool's credential manager and document what each workflow does. An automation nobody understands becomes a problem the day it breaks.",
         "We build and maintain n8n workflows as part of [AI agents and automation](/services#ai-agents-automation).",
       ]),
+      s("What it costs to run", [
+        "n8n can be used through a hosted plan or on your own server. A hosted plan is simpler to start with; self-hosting gives more control but needs someone to maintain it. Check current pricing on the vendor's site before deciding, as plans change.",
+      ]),
+      s("Document your workflows", [
+        "Name each workflow clearly and write one line on what it does and who owns it. When something breaks or a team member leaves, this note saves hours.",
+      ]),
+    ],
+    updated: "2026-12-15",
+    faqs: [
+      { q: "What is n8n?", a: "A workflow automation tool that connects apps and services, so a trigger such as a form submission can start a series of actions automatically." },
+      { q: "Is n8n better than Zapier?", a: "It depends on your needs. n8n offers more flexibility and self-hosting; Zapier is often simpler to start with. Compare them on your actual workflows." },
+      { q: "Can n8n connect to WhatsApp and Google Sheets?", a: "Yes, it supports both through built-in or community integrations, depending on your setup." },
     ],
     takeaway: "Start with one trigger and two or three actions on a task you do every day. Add alerts and documentation from the first workflow.",
     next: { label: "Get a workflow built", href: "/services#ai-agents-automation" },
@@ -171,6 +222,18 @@ export const aiToolsAutomation: Article[] = [
       s("Measure what the versions teach you", [
         "Test three or four openings against each other and keep the winner. The lesson, such as which problem or phrase catches attention, is as valuable as the ad. We run this process in [AI video and creative content](/services#ai-video-creative-content) alongside [paid ads](/services#meta-google-ads).",
       ]),
+      s("A small test plan", [
+        "Make three versions of one ad that differ in a single element, such as the opening line or the first image. Run them with equal small budgets for a week and compare cost per enquiry. Keep the winner and test the next element. This teaches you more than producing many unrelated videos.",
+      ]),
+      s("Keep the source files", [
+        "Save the prompts, original footage and approvals for each video. If a platform asks about a claim, or a client wants to reuse a clip, you will have the record.",
+      ]),
+    ],
+    updated: "2026-12-15",
+    faqs: [
+      { q: "Can I use AI-generated video in ads?", a: "Usually yes, but follow each platform's advertising and disclosure rules, and never mislead people about results, products or real people." },
+      { q: "Is AI video cheaper than filming?", a: "It can be for b-roll and variations, but genuine footage of your team, product and premises still builds the most trust." },
+      { q: "How many ad versions should I test?", a: "Start with two or three that differ in one element, so you can tell what made the difference." },
     ],
     takeaway: "Use AI to multiply and adapt real footage. Keep people and places genuine, and let testing decide which version runs.",
     next: { label: "Create more ad video", href: "/services#ai-video-creative-content" },
