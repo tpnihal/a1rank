@@ -31,6 +31,21 @@ export const businessGrowth: Article[] = [
       s("Improve one part each month", [
         "Find the weakest stage and work on that alone. If traffic is healthy but few people enquire, improve the offer or the page. If enquiries are healthy but sales are low, look at follow-up. Our [analytics and lead generation](/services#analytics-reporting-lead-generation) service is built around this routine.",
       ]),
+      s("A simple tracking sheet", [
+        "Create one sheet with a row per enquiry: date, source, name, what they asked for, first reply time, status and outcome. It takes a minute per lead and shows you which source brings real customers, not just messages. Review it weekly.",
+      ]),
+      s("Where businesses usually leak leads", [], [
+        "Enquiries sitting in several inboxes and chats with nobody owning them.",
+        "Slow or no reply outside office hours.",
+        "No follow-up after the first message.",
+        "No record of where each lead came from.",
+      ]),
+    ],
+    updated: "2026-12-16",
+    faqs: [
+      { q: "What is a lead generation system?", a: "A repeatable routine that brings in interested people, captures their details in one place, follows up with them and measures the results." },
+      { q: "How is a system different from a campaign?", a: "A campaign has an end date. A system keeps running and improves each month, so results do not stop when a budget does." },
+      { q: "How many times should I follow up with a lead?", a: "More than once. Many people reply on the second or third message, so plan a short, polite sequence over a few days." },
     ],
     takeaway: "Connect traffic, offer, capture, follow-up and measurement into one routine, then improve the weakest part every month.",
     next: { label: "Build your lead system", href: "/services#analytics-reporting-lead-generation" },
@@ -65,6 +80,18 @@ export const businessGrowth: Article[] = [
       s("Keep following up", [
         "If the customer goes quiet, send a short message the next day and another a few days later. Stay polite and make it easy to say no. [AI agents](/blog/ai-chatbots-for-whatsapp-lead-response) can handle this without anyone needing to remember.",
       ]),
+      s("Set a standard", [
+        "Agree an internal target for first reply, such as a few minutes in working hours and first thing in the morning outside them. Write it down, and tell the team. A target you can actually meet is better than an ambitious one that is ignored.",
+      ]),
+      s("Out-of-hours enquiries", [
+        "Many enquiries arrive in the evening. An automatic acknowledgement that says when you will reply, with a couple of useful details, keeps the person engaged until morning. Make sure someone really does reply at the time you promised.",
+      ]),
+    ],
+    updated: "2026-12-16",
+    faqs: [
+      { q: "What is speed to lead?", a: "How quickly a business responds after someone sends an enquiry. Faster, helpful replies usually win more customers." },
+      { q: "How fast should I reply to a WhatsApp enquiry?", a: "As fast as you can, ideally within minutes during working hours. Set a target your team can keep." },
+      { q: "Does an automatic reply count?", a: "It helps as an acknowledgement, but it does not replace a helpful human answer. Use it to bridge the gap, not to avoid replying." },
     ],
     takeaway: "Measure your first-reply time, give someone clear ownership and automate the acknowledgement. Being first is often the whole advantage.",
     next: { label: "Reply to every lead instantly", href: "/services#ai-agents-automation" },
@@ -97,6 +124,18 @@ export const businessGrowth: Article[] = [
       s("Show prices or not?", [
         "Publishing prices, or at least a starting price, filters out poor-fit enquiries and builds trust. Businesses with very variable projects can show a 'from' price and explain what affects the total. We publish ours on the [packages section](/services#packages) with a three-month minimum, because marketing needs time to show results.",
       ]),
+      s("A worked example of the logic", [
+        "Suppose a package takes 20 hours of work at a cost to you of AED 100 an hour, plus AED 300 of tools and fees. Your cost is AED 2,300. If you want a healthy margin and the result is worth far more to the client, a price well above cost is reasonable. These numbers are only an illustration; use your own.",
+      ]),
+      s("Review your prices yearly", [
+        "Costs, demand and your own skills change. Check each package against your real time and costs every year, and raise prices for new customers before you raise them for existing ones. Explain changes plainly and give notice.",
+      ]),
+    ],
+    updated: "2026-12-16",
+    faqs: [
+      { q: "Should I publish my prices?", a: "Publishing at least a starting price saves time for both sides and attracts serious enquiries. If work varies widely, show ranges and explain what changes the price." },
+      { q: "How many packages should I offer?", a: "Three or four clear ones are usually enough. More choices make decisions harder." },
+      { q: "What is the difference between a package and a retainer?", a: "A package is a defined set of work for a fixed price. A retainer is a recurring monthly arrangement for ongoing work." },
     ],
     takeaway: "Offer a small number of clearly defined packages, state what is included and price them to cover good work.",
     next: { label: "See how we package our work", href: "/services#packages" },
@@ -131,6 +170,21 @@ export const businessGrowth: Article[] = [
       s("Track repeat business", [
         "Count how many customers buy again within a set period and watch the trend. Reminders and review requests can run automatically. Salons, clinics and restaurants gain the most from this; see our pages for [beauty and salons](/industries/beauty-salons) and [healthcare and clinics](/industries/healthcare-clinics).",
       ]),
+      s("Messages worth sending", [], [
+        "A thank-you and a request for feedback soon after the purchase.",
+        "A helpful tip on using what they bought.",
+        "A reminder when a service or product is due again.",
+        "An occasional offer for existing customers only.",
+      ]),
+      s("Respect permission", [
+        "Only message people who agreed to hear from you, make it easy to opt out, and do not overdo it. A short, useful message once or twice a month keeps goodwill. Follow the rules for messaging and data in the markets where you operate.",
+      ]),
+    ],
+    updated: "2026-12-16",
+    faqs: [
+      { q: "Why is customer retention important?", a: "Winning a new customer usually costs more than keeping an existing one, and repeat customers often refer others." },
+      { q: "How do I build a customer list?", a: "Ask for contact details with permission at the point of sale, on bookings and in enquiry forms, and store them securely." },
+      { q: "How often should I message past customers?", a: "Often enough to stay familiar, rarely enough to stay welcome. Once or twice a month with something useful is a sensible start." },
     ],
     takeaway: "Collect customer details with permission, stay in touch, and give people a timely reason to come back.",
     next: { label: "Set up retention automation", href: "/services#ai-agents-automation" },
@@ -161,6 +215,18 @@ export const businessGrowth: Article[] = [
       s("Build the base that supports everything", [
         "A credible website, a complete Google profile, reviews and consistent branding make every channel work better, because people check you out before they call. Contractors and trades can read more on our [construction and contracting](/industries/construction-contracting) page, or start with a [growth strategy](/services#digital-marketing-strategy).",
       ]),
+      s("Ask for referrals at the right moment", [
+        "The best time is right after a customer says thank you or praises the result. Ask simply: 'Do you know anyone else who could use this?' Make it easy by giving them a short message they can forward. Thank every person who refers someone, whether or not it leads to a sale.",
+      ]),
+      s("Review every quarter", [
+        "Every three months, look at where new customers came from, what they cost, and what you could not handle. Decide one thing to start, one to stop and one to improve. Small, regular reviews keep growth steady without losing quality.",
+      ]),
+    ],
+    updated: "2026-12-16",
+    faqs: [
+      { q: "How can a small business grow beyond referrals?", a: "Keep referrals, then add one channel you control, such as Google Business Profile, a website with local pages or a modest ad budget, and give it a few months." },
+      { q: "How do I know if my business can handle more customers?", a: "Check your delivery time, quality and team capacity at the current volume. Fix bottlenecks before adding more demand." },
+      { q: "What numbers should I track?", a: "Enquiries, conversion to customers, average sale, repeat purchases and where each customer came from." },
     ],
     takeaway: "Keep referrals, make them systematic, then add one channel you control and give it three months of steady effort.",
     next: { label: "Plan your next stage", href: "/services#digital-marketing-strategy" },
