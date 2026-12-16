@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@/components/Analytics";
-import { ContentGuardLazy } from "@/components/ContentGuardLazy";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { PackagesDock } from "@/components/PackagesDock";
@@ -81,7 +80,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <PackagesDock />
         <WhatsAppButton />
-        <ContentGuardLazy />
         <Analytics />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation) }} />
       </body>
