@@ -8,15 +8,10 @@ import { BlogTeaser } from "@/components/BlogTeaser";
 import { LensCta } from "@/components/LensCta";
 import { Hero } from "@/components/Hero";
 import { Launches } from "@/components/Launches";
-import { EcommerceShowcase } from "@/components/EcommerceShowcase";
-import { CircleReveal } from "@/components/CircleReveal";
-import { ClientPortfolio } from "@/components/ClientPortfolio";
 import { Industries } from "@/components/Industries";
 import { TrustedBy } from "@/components/TrustedBy";
-import { Marquee } from "@/components/Marquee";
 import { Packages } from "@/components/Packages";
 import { Process } from "@/components/Process";
-import { ReviewCta } from "@/components/ReviewCta";
 import { Services } from "@/components/Services";
 import { Statement } from "@/components/Statement";
 import { WebsitePlansTeaser } from "@/components/WebsitePlans";
@@ -48,12 +43,8 @@ export default function HomePage() {
       <JsonLd data={faqJsonLd(HOME_FAQ)} />
       <Hero />
       <TrustedBy />
-      <Marquee />
       <Services />
       <Launches />
-      <ClientPortfolio onlyNew />
-      <EcommerceShowcase />
-      <CircleReveal />
       <WebsitePlansTeaser />
       <TechStack />
       <Statement />
@@ -69,7 +60,6 @@ export default function HomePage() {
           <Faq items={HOME_FAQ} />
         </div>
       </section>
-      <ReviewCta />
       <LensCta />
       <GlowCursorLazy />
     </>

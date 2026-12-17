@@ -714,4 +714,12 @@ export const LAUNCHES: Launch[] = [
     display: "rogersdenim.com",
     url: "https://rogersdenim.com",
   },
+  {
+    title: "Souq Online Store",
+    sector: "Electronics · Online store",
+    summary: "Full online electronics shop with category menus, deals carousels, product pages, cart and a dedicated mobile layout.",
+    image: "/images/works/portfolio/souq-desktop.webp",
+    display: "souqonlinestore.com",
+    url: "https://souqonlinestore.com",
+  },
 ];
