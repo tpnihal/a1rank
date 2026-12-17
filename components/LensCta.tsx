@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { SITE } from "@/lib/site";
 import { ArrowRight } from "./Icons";
 
 const ZOOM = 1.45;
@@ -157,6 +158,9 @@ export function LensCta() {
           <Link href="/website-audit" className="inline-flex items-center gap-2.5 rounded-full border border-white/20 px-5 py-2.5 text-[0.86rem] font-semibold text-a1-ash transition hover:border-a1-coral hover:text-white">
             <i className="h-1.5 w-1.5 rounded-full bg-a1-coral" aria-hidden /> Or run a free website audit first
           </Link>
+          <a href={SITE.googleReviewUrl} target="_blank" rel="noopener noreferrer" className="text-[0.86rem] font-semibold text-a1-ash underline-offset-4 transition hover:text-white hover:underline">
+            Worked with us? Leave a Google review
+          </a>
         </div>
       </div>
     </section>

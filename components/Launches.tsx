@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import Image from "next/image";
 import { useRef } from "react";
@@ -101,6 +102,9 @@ export function Launches() {
             <LaunchCard key={l.title} launch={l} index={i} total={LAUNCHES.length} progress={scrollYProgress} />
           ))}
         </ul>
+        <p className="mt-10 text-center">
+          <Link href="/works" className="font-semibold text-a1-coral underline-offset-4 hover:underline">See all our work</Link>
+        </p>
       </div>
     </section>
   );
