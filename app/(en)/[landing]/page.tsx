@@ -110,6 +110,16 @@ export default function LandingPage({ params }: Props) {
         </ul>
       </section>
 
+      {l.answer && (
+        <section className="border-b border-black/10 bg-white py-10 text-a1-ink">
+          <div className="wrap max-w-[56rem]">
+            <p className="eyebrow text-a1-pink">Short answer</p>
+            <h2 className="mt-3 font-display text-[1.35rem] font-bold leading-snug">{l.answer.q}</h2>
+            <p className="mt-3 text-[1.06rem] leading-relaxed text-a1-stone">{l.answer.a}</p>
+          </div>
+        </section>
+      )}
+
       {/* Intro + price panel */}
       <section className="bg-white py-16 text-a1-ink md:py-24">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_22rem] lg:gap-16">
