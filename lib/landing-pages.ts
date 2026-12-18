@@ -27,6 +27,8 @@ export type Landing = {
   service: string;
   serviceType: string;
   facts: string[];
+  /** Direct question and plain answer shown under the facts strip (for answer engines and featured snippets). */
+  answer?: { q: string; a: string };
   introHeading: string;
   intro: string[];
   includesHeading: string;
@@ -72,6 +74,7 @@ export const LANDINGS: Landing[] = [
     service: "website-design-development",
     serviceType: "Website design and development",
     facts: ["Mobile-first design", "SEO setup included", "English and Arabic"],
+    answer: { q: "How much does web design cost in Dubai with A1 Rank?", a: "A1 Rank builds websites at fixed one-time prices, starting from AED 799 for a one-page Launch site, with larger business and store plans priced on the Website Plans page. Every website includes mobile-first design and SEO setup, and can be delivered in English and Arabic." },
     introHeading: "A website is your first meeting with most customers.",
     intro: [
       "In Dubai, people check a business online before they call, visit or reply to a quote. They open your site on a phone, usually from Google or Instagram, and decide in a few seconds whether you look trustworthy. A slow page, an outdated layout or a missing WhatsApp button is enough to send them to the next result.",
@@ -299,6 +302,7 @@ export const LANDINGS: Landing[] = [
     service: "website-design-development",
     serviceType: "Ecommerce website development",
     facts: ["UAE payment gateways", "VAT-ready checkout", "Stock and order dashboard"],
+    answer: { q: "How much does an online store cost to build in Dubai?", a: "A1 Rank online stores start from AED 2,499 for the Starter plan, with Professional and Elite plans for larger catalogues and custom features. The final price depends on the number of products and features, and you receive a written quote first." },
     introHeading: "Selling online in the UAE has its own rules.",
     intro: [
       "Shoppers in the Emirates are used to very good online stores. They expect to pay by card, Apple Pay or in instalments, to see delivery times for their emirate, and to track an order without calling anyone. A store that misses one of these loses the sale at checkout, after you have already paid to bring the visitor in.",
@@ -412,6 +416,7 @@ export const LANDINGS: Landing[] = [
     service: "seo-google-business-profile",
     serviceType: "Search engine optimisation",
     facts: ["Technical, content and local SEO", "Google Business Profile", "Monthly plain-language reports"],
+    answer: { q: "What does an SEO company in Dubai actually do?", a: "An SEO company improves how your business appears on Google through technical fixes, helpful page content and local listings such as Google Business Profile. A1 Rank covers all three and sends plain-language monthly reports, so you can see what changed." },
     introHeading: "Ranking is useful only when the right people are searching.",
     intro: [
       "Plenty of agencies promise the first page. Fewer ask which searches are worth winning. Ranking first for a phrase nobody types brings nothing, while a top-three position for 'dental clinic in JLT' or 'villa renovation Dubai' can fill a diary.",
@@ -469,6 +474,7 @@ export const LANDINGS: Landing[] = [
     service: "social-media-management",
     serviceType: "Social media marketing and management",
     facts: ["Monthly content calendar", "Reels and designed posts", "Clear monthly packages"],
+    answer: { q: "What is included in social media marketing for a Dubai business?", a: "Monthly social media marketing normally covers a content calendar, designed posts, reels and publishing on the platforms your customers use. A1 Rank packages start from AED 999 a month on a three-month minimum, and differ by posts, reels and platforms." },
     introHeading: "Your profile is checked before your price is.",
     intro: [
       "The UAE has one of the highest rates of social media use in the world. Before a customer books a table, a treatment or a site visit, they open your Instagram. An empty grid or a last post from eight months ago tells them the business may not be active, whatever your website says.",
@@ -752,6 +758,7 @@ export const LANDINGS: Landing[] = [
     service: "ai-agents-automation",
     serviceType: "AI agents and business automation",
     facts: ["WhatsApp and website chatbots", "English and Arabic replies", "Connected to your CRM"],
+    answer: { q: "What can AI automation do for a small business in Dubai?", a: "AI automation can answer common WhatsApp and website questions, capture leads, send reminders and pass sensitive cases to your team. A1 Rank quotes each project after a short discovery call and explains any third-party platform fees up front." },
     introHeading: "The first reply often wins the customer.",
     intro: [
       "A customer who messages three companies usually goes with the one that answers first. In a city where enquiries arrive at 11 pm on WhatsApp, on Instagram and through website forms at the same time, even a good team misses some of them.",
