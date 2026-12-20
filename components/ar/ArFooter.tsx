@@ -37,7 +37,7 @@ export function ArFooter() {
         </div>
       </div>
       <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/10 py-8 text-[0.82rem] text-a1-stone">
-        <p>© {new Date().getFullYear()} A1 Rank. جميع الحقوق محفوظة. المحتوى والتصاميم والصور في هذا الموقع محمية بحقوق النشر ولا يجوز نسخها أو إعادة استخدامها دون إذن كتابي.</p>
+        <p>© {new Date().getFullYear()} A1 Rank. جميع الحقوق محفوظة.</p>
         <ul className="flex flex-wrap gap-x-6 gap-y-2">
           <li><Link href="/privacy-policy" hrefLang="en" lang="en" className={link}>Privacy Policy</Link></li>
           <li><Link href="/terms" hrefLang="en" lang="en" className={link}>Terms of Use</Link></li>
