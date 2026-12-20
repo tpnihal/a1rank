@@ -354,4 +354,133 @@ export const websiteDesignDevelopment: Article[] = [
     takeaway: "Redesign when the site is losing you business, plan it around goals and redirect every old address so your rankings survive.",
     next: { label: "Plan your redesign", href: "/services#website-design-development" },
   },
+  {
+    slug: "shopify-or-custom-website-for-uae-store",
+    category: "website-design-development",
+    title: "Shopify or a Custom Store: Which Is Right for Your UAE Business?",
+    description: "How to choose between a hosted platform like Shopify and a custom-built online store, with the questions that decide it.",
+    image: "/images/stock/dashboard-laptop.jpg",
+    imageAlt: "Laptop showing an online store dashboard",
+    date: "2026-12-20",
+    intro:
+      "Both Shopify and a custom-built store can sell well. The better choice depends on how many products you have, how unusual your needs are and how much control you want over costs and features. Here is a plain way to decide.",
+    sections: [
+      s("What Shopify does well", [
+        "Shopify is a hosted platform: the store software, hosting and security are looked after for a monthly fee. It is quick to launch, has a large library of apps, and your team can manage products and orders without a developer. For many small and medium shops with a standard catalogue, that is the fastest route to selling.",
+      ]),
+      s("Where a custom store makes sense", [
+        "A custom-built store suits businesses with unusual requirements: complex pricing, special product options, integration with an in-house system, or a very large catalogue. You control every feature and are not tied to a platform's rules or monthly app fees, but it takes longer to build and needs someone to maintain it.",
+      ]),
+      s("Questions that decide it", [
+      ], [
+        "How many products do you sell now, and how many in a year?",
+        "Do you need anything beyond a standard checkout, such as quote requests or special product options?",
+        "Who will manage products and orders every day?",
+        "Do you need Arabic and English versions?",
+        "Which UAE payment methods and delivery partners must connect?",
+      ]),
+      s("Think about total cost", [
+        "Compare more than the build price. A hosted platform has monthly fees, transaction costs and paid apps. A custom store has a higher build cost and a maintenance cost. Add them up over two or three years and compare with your expected sales. Check each platform's current pricing yourself, as it changes.",
+      ]),
+      s("Do not forget search and speed", [
+        "Either route can be fast and search-friendly if it is built carefully. Heavy themes and many apps can slow a hosted store, and a poorly built custom store can be slower still. Ask to see real stores on a phone before you decide. Our [store plans](/website-plans) and [Shopify development](/shopify-developer-dubai) page explain how we build both.",
+      ]),
+    ],
+    faqs: [
+      { q: "Is Shopify good for a business in the UAE?", a: "Yes, for many businesses. It is quick to launch and easy to manage, and it can be set up in English and Arabic. Check that your payment and delivery needs are supported before you commit." },
+      { q: "Is a custom online store more expensive?", a: "The build usually costs more, but you may avoid some monthly fees. Compare the total cost over a few years, not just the first invoice." },
+      { q: "Can I move from Shopify to a custom store later?", a: "Yes. Products, customers and orders can usually be exported and imported, though the move needs planning to protect your search rankings." },
+    ],
+    takeaway: "Choose a hosted platform for speed and simplicity with a standard catalogue, and a custom build when your needs are unusual. Compare the total cost over a few years.",
+    next: { label: "See our store plans", href: "/website-plans" },
+  },
+  {
+    slug: "how-long-does-it-take-to-build-a-website",
+    category: "website-design-development",
+    title: "How Long Does It Take to Build a Website in the UAE?",
+    description: "Typical timelines for landing pages, business websites and online stores, and what usually causes delays.",
+    image: "/images/stock/team-desk.jpg",
+    imageAlt: "Team planning a website project at a desk",
+    date: "2026-12-20",
+    intro:
+      "The honest answer is that it depends on the size of the site and how quickly content and feedback arrive. A one-page site can be live in days; a store with many products takes weeks. Here is what drives the timeline.",
+    sections: [
+      s("Rough timelines by type of site", [
+        "These are general ranges, not promises, since each project differs. A single landing page can often be built in about a week or less. A business website with several pages usually takes a few weeks. An online store or custom system takes longer, depending on the number of products and features. Our Launch plan, for example, is planned for delivery in about five working days once we have your content.",
+      ]),
+      s("What takes the time", [
+      ], [
+        "Agreeing the design direction.",
+        "Collecting text, photos and logos from you.",
+        "Building and connecting forms, tracking and payments.",
+        "Rounds of feedback and changes.",
+        "Testing on real phones and browsers.",
+      ]),
+      s("The biggest cause of delay", [
+        "Content. Websites wait most often for text, photos and approvals, not for development. If you prepare your logo, service descriptions, prices and photos before the project starts, the build moves much faster.",
+      ]),
+      s("How to speed things up", [
+        "Name one person who can approve decisions. Send content in one go, in an organised folder. Give feedback in a single list per round instead of piece by piece. Decide early whether you need Arabic as well as English, because translation adds time.",
+      ]),
+      s("After launch", [
+        "The site goes live, but the work continues: connect Google Search Console, set up your Google Business Profile and track enquiries. See our [launch checklist](/blog/website-launch-checklist-for-uae-business) for the full list.",
+      ]),
+    ],
+    faqs: [
+      { q: "How long does a simple business website take?", a: "A simple site with a few pages is usually completed in a few weeks, depending on how quickly you provide content and feedback." },
+      { q: "Can a website be built in a week?", a: "A one-page site often can, if the content is ready and decisions are quick. Larger sites need more time." },
+      { q: "Why do website projects get delayed?", a: "Most delays come from waiting for content, photos or approvals, rather than from the development itself." },
+    ],
+    takeaway: "Plan for days for a landing page, weeks for a business site and longer for stores. Prepare your content early to avoid the most common delay.",
+    next: { label: "See website plans", href: "/website-plans" },
+  },
+  {
+    slug: "website-launch-checklist-for-uae-business",
+    category: "website-design-development",
+    title: "Website Launch Checklist for a UAE Business",
+    description: "Everything to check before and right after your new website goes live, from forms and speed to Google setup.",
+    image: "/images/stock/strategy-desk.jpg",
+    imageAlt: "Checklist and notes on a desk before a website launch",
+    date: "2026-12-20",
+    intro:
+      "A website is not finished when it looks good. Before you announce it, check the details that affect enquiries and search. Use this list on launch day.",
+    sections: [
+      s("Content and details", [
+      ], [
+        "Business name, phone, WhatsApp and email are correct everywhere.",
+        "Prices, services and opening hours are current.",
+        "Every page has a clear heading and a next step.",
+        "Images are your own, sized for the web and described in alt text.",
+        "Privacy policy and terms pages are present.",
+      ]),
+      s("Forms and tracking", [
+      ], [
+        "Send a test enquiry through every form and confirm it arrives.",
+        "Tap the WhatsApp and call buttons on a real phone.",
+        "Set up analytics and track form submissions and button taps.",
+        "Check that thank-you messages appear.",
+      ]),
+      s("Speed and mobile", [
+        "Open the site on a phone using mobile data, not just on your office wifi. Run it through [PageSpeed Insights](/website-audit) and fix the biggest problems. Check that text is readable and buttons are easy to tap.",
+      ]),
+      s("Search setup", [
+      ], [
+        "A title and description on every main page.",
+        "A sitemap submitted to Google Search Console.",
+        "Your Google Business Profile verified and linked to the site.",
+        "Old page addresses redirected if you replaced an earlier site.",
+        "No leftover setting that blocks search engines.",
+      ]),
+      s("After launch", [
+        "Check Search Console after a week for errors. Ask for your first reviews. Share the site on your social profiles and update links everywhere. Review your enquiries after a month and fix the page that loses most visitors.",
+      ]),
+    ],
+    faqs: [
+      { q: "What should I check before launching a website?", a: "Contact details, forms, mobile speed, search settings and your Google Business Profile. Test every form and button on a real phone." },
+      { q: "How do I make sure Google can find my new site?", a: "Submit the sitemap in Google Search Console, make sure nothing blocks search engines, and link the site from your Google Business Profile and social profiles." },
+      { q: "Should I redirect my old website pages?", a: "Yes, if page addresses change. Redirects send visitors and search engines to the new pages instead of error pages." },
+    ],
+    takeaway: "Test every form and button on a real phone, check speed and search settings, then set up Search Console and your Google profile on launch day.",
+    next: { label: "Audit your website for free", href: "/website-audit" },
+  },
 ];

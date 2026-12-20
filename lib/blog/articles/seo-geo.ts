@@ -301,4 +301,79 @@ export const seoGeo: Article[] = [
     takeaway: "Ask every customer, straight after a good experience, with a one-tap link. Never pay for reviews, and reply to all of them.",
     next: { label: "Improve your Google profile", href: "/services#seo-google-business-profile" },
   },
+  {
+    slug: "arabic-and-english-website-seo-uae",
+    category: "seo-geo",
+    title: "Arabic and English SEO for a UAE Website: What to Get Right",
+    description: "How to set up a bilingual website so both Arabic and English searchers can find the right page, without duplicate content problems.",
+    image: "/images/stock/search-analytics.jpg",
+    imageAlt: "Search performance report on screen",
+    date: "2026-12-20",
+    intro:
+      "People in the UAE search in Arabic, English and sometimes both. A bilingual website can serve all of them, but only if each language is set up properly. Here are the basics.",
+    sections: [
+      s("Give each language its own page", [
+        "Use a separate address for each language, such as a main English page and a matching Arabic page under an Arabic folder. Do not rely on a button that changes the language on the same address, because search engines cannot index what they cannot reach.",
+      ]),
+      s("Tell Google how the pages relate", [
+        "Use language annotations (hreflang) so Google knows which Arabic page matches which English page and shows the right one to each searcher. Each page should also point to itself with a canonical address.",
+      ]),
+      s("Write Arabic properly, not by machine alone", [
+        "Machine translation often sounds unnatural and uses words people do not search for. Have a native speaker check headings, service names and the words customers actually use. Research Arabic keywords separately, since the best Arabic search terms are not always translations of the English ones.",
+      ]),
+      s("Design for right-to-left", [
+        "Arabic pages must read right to left, with mirrored layouts, suitable fonts and correct punctuation. Test forms, menus and buttons on a phone, as these often break when the direction changes.",
+      ]),
+      s("Keep your details consistent", [
+        "Your business name, address and phone number should match in both languages and across your Google Business Profile. You can add an Arabic name to your profile if you use one. Read our guide to [local SEO in Dubai](/blog/local-seo-dubai-google-business-profile) for the profile steps.",
+      ]),
+    ],
+    faqs: [
+      { q: "Do I need an Arabic version of my website?", a: "Not always, but it helps if your customers search in Arabic. Start with your most important pages if budget is limited." },
+      { q: "Can I use Google Translate for my Arabic pages?", a: "It is not recommended for pages you want to rank. Have a native speaker review or write the key pages." },
+      { q: "What is hreflang?", a: "A tag that tells search engines which language and region each version of a page is for, so the right version shows to each searcher." },
+    ],
+    takeaway: "Give each language its own address, link the versions with hreflang, write natural Arabic and test right-to-left layouts on a phone.",
+    next: { label: "Talk to us about bilingual SEO", href: "/services#seo-google-business-profile" },
+  },
+  {
+    slug: "google-business-profile-or-website-which-first",
+    category: "seo-geo",
+    title: "Google Business Profile or Website: Which Should a New Business Do First?",
+    description: "Why a free Google Business Profile is the quickest first step for local customers, and how to add a website that completes it.",
+    image: "/images/stock/retail-store.jpg",
+    imageAlt: "Inside a retail store",
+    date: "2026-12-20",
+    intro:
+      "If you can only do one thing this month, which is better: a Google Business Profile or a website? For most local businesses the profile is the fastest start, and a website is what turns that visibility into trust and enquiries.",
+    sections: [
+      s("Start with the profile", [
+        "A Google Business Profile is free and can put your business on Google Maps and in local search quickly. It shows your hours, location, photos, reviews and a call button. For a shop, clinic or service with a physical location or a service area, it is usually the first place customers see you.",
+      ]),
+      s("Why you still need a website", [
+        "A profile is limited in space and layout. A website lets you explain your services, show prices or ranges, tell your story, answer questions and collect enquiries. It also gives search engines and AI tools more to read. The website and profile support each other.",
+      ]),
+      s("A sensible order", [
+      ], [
+        "Create and verify your Google Business Profile this week.",
+        "Add accurate details, categories and real photos.",
+        "Launch a simple website with one clear page per main service.",
+        "Link the profile to the website and the website to the profile.",
+        "Ask customers for reviews and answer each one.",
+      ]),
+      s("When the website should come first", [
+        "If you sell online or have no fixed location, such as an e-commerce shop, a website or store comes first, with the profile added if you serve a local area. If you rely on paid ads, send people to a proper page, not just a profile.",
+      ]),
+      s("Keep both accurate", [
+        "Update hours, offers and contact details in both places together. Different details in different places confuse customers and search engines. Our [local SEO guide](/blog/local-seo-dubai-google-business-profile) covers the profile in detail.",
+      ]),
+    ],
+    faqs: [
+      { q: "Is a Google Business Profile free?", a: "Yes. Creating and managing the profile is free." },
+      { q: "Can a Google Business Profile replace a website?", a: "It can work for a short time, but a website gives you space to explain your services, rank for more searches and collect enquiries." },
+      { q: "How long does it take to verify a Google Business Profile?", a: "It varies by business and method, from minutes to a few days. Follow Google's prompts and use accurate details." },
+    ],
+    takeaway: "Claim your Google Business Profile first for fast local visibility, then add a website with clear service pages and link the two.",
+    next: { label: "Set up your Google profile and website", href: "/services#seo-google-business-profile" },
+  },
 ];
