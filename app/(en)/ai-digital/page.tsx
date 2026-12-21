@@ -1,3 +1,4 @@
+import { GlowCursorLazy } from "@/components/GlowCursorLazy";
 import type { Metadata } from "next";
 import { AiDigital } from "@/components/ai/AiDigital";
 import { JsonLd, breadcrumbJsonLd } from "@/components/JsonLd";
@@ -33,7 +34,10 @@ export default function AiDigitalPage() {
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "AI Digital", path: "/ai-digital" }])} />
       <JsonLd data={service} />
-      <AiDigital copy={AI_DIGITAL_EN} whatsappUrl={SITE.whatsappUrl} serviceHrefs={hrefs} />
+      <div data-glow>
+        <AiDigital copy={AI_DIGITAL_EN} whatsappUrl={SITE.whatsappUrl} serviceHrefs={hrefs} />
+      </div>
+      <GlowCursorLazy />
     </>
   );
 }

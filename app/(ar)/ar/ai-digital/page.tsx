@@ -1,3 +1,4 @@
+import { GlowCursorLazy } from "@/components/GlowCursorLazy";
 import type { Metadata } from "next";
 import { AiDigital } from "@/components/ai/AiDigital";
 import { AI_DIGITAL_AR } from "@/lib/ai-digital";
@@ -16,5 +17,12 @@ export const metadata: Metadata = {
 };
 
 export default function ArabicAiDigital() {
-  return <AiDigital copy={AI_DIGITAL_AR} whatsappUrl={SITE.whatsappUrl} serviceHrefs={{}} />;
+  return (
+    <>
+      <div data-glow>
+        <AiDigital copy={AI_DIGITAL_AR} whatsappUrl={SITE.whatsappUrl} serviceHrefs={{}} />
+      </div>
+      <GlowCursorLazy />
+    </>
+  );
 }
