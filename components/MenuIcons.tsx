@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 
 /**
- * Duotone icons for the Services mega-menu.
- * Layer A (.mi-a) is the solid shape: brand gradient at rest, white when the item is active.
- * Layer B (.mi-b) is the detail drawn on top of it: white at rest, brand pink when active.
+ * Two-layer icons for the Services mega-menu.
+ * Layer A (.mi-a) is the solid shape: dark neutral at rest, brand pink when the item is active.
+ * Layer B (.mi-b) is the white detail drawn on top of it.
  * Colours come from CSS variables set on the tile, so no state is needed per icon.
  */
 const A = { className: "mi-a" };
@@ -110,27 +110,10 @@ const ICONS: Record<string, ReactNode> = {
   ),
 };
 
-export const AI_SLUGS = new Set(["ai-agents-automation", "ai-video-creative-content"]);
-
 export function MenuIcon({ slug, className = "h-6 w-6" }: { slug: string; className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden>
       {ICONS[slug]}
-    </svg>
-  );
-}
-
-/** One shared gradient definition; render once per menu. */
-export function MenuIconDefs() {
-  return (
-    <svg width="0" height="0" className="absolute" aria-hidden focusable="false">
-      <defs>
-        <linearGradient id="a1-mi-grad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FF7A5C" />
-          <stop offset=".5" stopColor="#F04651" />
-          <stop offset="1" stopColor="#EC2563" />
-        </linearGradient>
-      </defs>
     </svg>
   );
 }
