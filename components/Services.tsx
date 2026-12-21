@@ -11,7 +11,7 @@ const ITEMS = SERVICES.map((s) => ({ slug: s.slug, href: serviceHref(s), icon: s
 /** Services as a curved shelf receding into depth: drag, swipe, arrows or keys turn the centre card to face you. */
 export function Services() {
   return (
-    <section id="services" className="bg-a1-ink px-2 py-3 md:px-4" data-glow>
+    <section id="services" className="bg-a1-ink px-2 py-3 md:px-4">
       <div className="relative overflow-clip rounded-[2rem] bg-white py-14 text-a1-ink md:rounded-[2.75rem] md:py-20">
         <div className="wrap relative">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-x-12 gap-y-4">

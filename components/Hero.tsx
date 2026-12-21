@@ -1,46 +1,18 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { ArrowRight } from "./Icons";
 import { LogoMark } from "./Logo";
 
 const StaticMark = () => (
   <div className="hero-mark-intro pointer-events-none absolute inset-x-0 top-28 flex justify-center lg:inset-y-0 lg:left-auto lg:right-[8%] lg:top-0 lg:items-center" aria-hidden>
-    <LogoMark className="h-52 w-auto animate-floaty drop-shadow-[0_30px_60px_rgba(236,37,99,0.45)] lg:h-[24rem]" />
+    <LogoMark className="h-52 w-auto opacity-90 lg:h-[24rem]" />
   </div>
 );
 
-const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false, loading: () => <StaticMark /> });
-
-/**
- * The 3D scene is the heaviest thing on the site, so it loads only on larger, capable devices
- * and only once the page is idle. Phones and low-power devices keep the light static mark.
- */
+/** Plain, flat brand mark: no glow, no 3D, no motion. */
 function HeroVisual() {
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
-    const capable =
-      window.matchMedia("(min-width: 1024px)").matches &&
-      (nav.hardwareConcurrency ?? 8) >= 4 &&
-      (nav.deviceMemory ?? 8) >= 4 &&
-      !nav.connection?.saveData;
-    if (!capable) return;
-    // WebGL start-up blocks the main thread, so it waits for the visitor's first movement:
-    // the page load itself stays light, and the scene swaps in as soon as someone is really there.
-    const events = ["pointermove", "pointerdown", "keydown", "wheel", "touchstart"] as const;
-    const start = () => {
-      events.forEach((e) => window.removeEventListener(e, start));
-      setReady(true);
-    };
-    events.forEach((e) => window.addEventListener(e, start, { passive: true, once: true }));
-    return () => events.forEach((e) => window.removeEventListener(e, start));
-  }, []);
-
-  return ready ? <HeroScene fallback={<StaticMark />} /> : <StaticMark />;
+  return <StaticMark />;
 }
 
 const FACTS = [
@@ -55,10 +27,7 @@ export function Hero() {
   const fade = (delay: number) => ({ style: { animationDelay: `${delay}s` } });
 
   return (
-    <section className="relative isolate overflow-hidden bg-a1-ink" data-glow>
-      {/* Atmosphere */}
-      <div className="absolute -right-40 -top-40 h-[46rem] w-[46rem] rounded-full bg-[radial-gradient(circle,rgba(236,37,99,0.26),rgba(239,82,69,0.06)_45%,transparent_70%)]" aria-hidden />
-
+    <section className="relative isolate overflow-hidden bg-a1-ink">
       <HeroVisual />
 
       <div className="hero-rise wrap relative z-10 flex min-h-[100svh] flex-col justify-start pb-10 pt-28 [--hero-rise:16rem] lg:min-h-[max(100svh,46rem)] lg:justify-center lg:pb-36 lg:pt-36">
