@@ -43,7 +43,7 @@ function ServicesMenu({ close }: { close: () => void }) {
   const [preview, setPreview] = useState(SERVICES[0].slug);
   const current = SERVICES.find((x) => x.slug === preview) ?? SERVICES[0];
   return (
-    <div className="grid gap-2 p-3 lg:grid-cols-[minmax(0,1fr)_18rem]">
+    <div className="grid gap-2 p-3 lg:grid-cols-[minmax(0,1fr)_19.5rem]">
       <div className="grid grid-cols-3 gap-x-3 gap-y-0.5 p-3 xl:gap-x-5">
         {SERVICE_GROUPS.map((g) => (
           <p key={g.heading} className="border-b border-black/[0.06] px-3 pb-2.5 mb-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-a1-stone">
