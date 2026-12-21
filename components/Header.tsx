@@ -9,7 +9,7 @@ import { INDUSTRIES, NAV, SERVICES, serviceHref } from "@/lib/site";
 import { LangSwitch } from "./LangSwitch";
 import { Logo } from "./Logo";
 import { MenuPreview } from "./MenuPreview";
-import { AI_SLUGS, MENU_LINES, MENU_TITLES, MenuIcon, MenuIconDefs } from "./MenuIcons";
+import { MENU_LINES, MENU_TITLES, MenuIcon } from "./MenuIcons";
 import { ArrowRight, ArrowUpRight } from "./Icons";
 
 type MenuKey = "/services" | "/industries";
@@ -41,23 +41,12 @@ function Chevron({ open }: { open: boolean }) {
 
 function ServicesMenu({ close }: { close: () => void }) {
   const [preview, setPreview] = useState(SERVICES[0].slug);
-  const panel = useRef<HTMLDivElement>(null);
-  // Soft glow that follows the pointer: written to CSS variables, so moving the mouse never re-renders.
-  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const el = panel.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    el.style.setProperty("--my", `${e.clientY - r.top}px`);
-  };
   const current = SERVICES.find((x) => x.slug === preview) ?? SERVICES[0];
   return (
-    <div ref={panel} onMouseMove={onMove} className="relative grid gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_19rem]">
-      <MenuIconDefs />
-      <div className="mm-glow-light pointer-events-none absolute inset-0" aria-hidden />
-      <div className="relative grid grid-cols-3 gap-x-4 gap-y-1 p-3 xl:gap-x-6">
+    <div className="grid gap-2 p-3 lg:grid-cols-[minmax(0,1fr)_18rem]">
+      <div className="grid grid-cols-3 gap-x-3 gap-y-0.5 p-3 xl:gap-x-5">
         {SERVICE_GROUPS.map((g) => (
-          <p key={g.heading} className="px-3 pb-2 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-a1-stone/80">
+          <p key={g.heading} className="border-b border-black/[0.06] px-3 pb-2.5 mb-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-a1-stone">
             {g.heading}
           </p>
         ))}
@@ -68,32 +57,22 @@ function ServicesMenu({ close }: { close: () => void }) {
             if (!s) return null;
             const on = preview === slug;
             return (
-              <div key={slug}>
-            <Link
-              href={serviceHref(s)}
-              onClick={close}
-              onMouseEnter={() => setPreview(slug)}
-              onFocus={() => setPreview(slug)}
-              className={`group/item flex items-start gap-3.5 rounded-2xl px-3 py-3 transition duration-200 h-full ${on ? "bg-a1-paper" : "hover:bg-a1-paper"}`}
-            >
-              <span
-                className={`mi-tile grid h-11 w-11 shrink-0 place-items-center rounded-xl transition duration-300 motion-safe:group-hover/item:-translate-y-0.5 ${
-                  on ? "mi-on bg-a1-gradient shadow-[0_10px_24px_-10px_rgba(236,37,99,0.8)]" : "bg-a1-blush/70 ring-1 ring-inset ring-a1-pink/10"
-                }`}
+              <Link
+                key={slug}
+                href={serviceHref(s)}
+                onClick={close}
+                onMouseEnter={() => setPreview(slug)}
+                onFocus={() => setPreview(slug)}
+                className={`mi-tile flex h-full items-start gap-3 rounded-xl px-3 py-2.5 transition-colors duration-150 ${on ? "mi-on bg-neutral-100" : "hover:bg-neutral-100"}`}
               >
-                <MenuIcon slug={slug} className="h-[1.4rem] w-[1.4rem]" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="flex items-center gap-2">
-                  <span className={`text-[0.95rem] font-bold leading-tight transition ${on ? "text-a1-pink" : "text-a1-ink"}`}>{MENU_TITLES[slug] ?? s.menuTitle}</span>
-                  {AI_SLUGS.has(slug) ? (
-                    <span className="rounded-full bg-a1-gradient px-1.5 py-[1px] font-mono text-[0.54rem] font-bold tracking-wider text-white">AI</span>
-                  ) : null}
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-black/[0.08] bg-white">
+                  <MenuIcon slug={slug} className="h-[1.15rem] w-[1.15rem]" />
                 </span>
-                <span className="mt-1 block text-[0.8rem] leading-snug text-a1-stone">{MENU_LINES[slug] ?? s.menuLine}</span>
-              </span>
-            </Link>
-              </div>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[0.92rem] font-semibold leading-tight text-a1-ink">{MENU_TITLES[slug] ?? s.menuTitle}</span>
+                  <span className="mt-1 block text-[0.8rem] leading-snug text-a1-stone">{MENU_LINES[slug] ?? s.menuLine}</span>
+                </span>
+              </Link>
             );
           }),
         )}
