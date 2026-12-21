@@ -159,6 +159,7 @@ export function Header() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [menu]);
+  const solid = pathname === "/blog" || pathname.startsWith("/blog/");
   const active = (href: string) => !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`));
 
   useEffect(() => {
@@ -182,7 +183,7 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5 md:pt-4" onMouseLeave={hideSoon}>
       <div
         className={`relative z-10 mx-auto flex h-[60px] max-w-site items-center justify-between gap-4 rounded-full border pl-5 pr-2.5 transition-all duration-300 ${
-          scrolled || open || menu
+          solid || scrolled || open || menu
             ? "border-white/15 bg-a1-ink/80 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)] backdrop-blur-xl"
             : "border-white/10 bg-white/[0.04] backdrop-blur-md"
         }`}

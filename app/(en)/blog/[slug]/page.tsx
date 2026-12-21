@@ -94,53 +94,40 @@ export default function ArticlePage({ params }: Props) {
       {a.faqs?.length ? <JsonLd data={faqJsonLd(a.faqs)} /> : null}
 
       <article>
-        <header className="grain relative isolate overflow-hidden bg-a1-ink pb-28 pt-36 md:pb-44 md:pt-48">
-          <div className="absolute -right-48 -top-48 h-[40rem] w-[40rem] rounded-full bg-[radial-gradient(circle,rgba(236,37,99,0.28),transparent_68%)]" aria-hidden />
-          <div className="absolute -bottom-64 -left-40 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(239,82,69,0.16),transparent_68%)]" aria-hidden />
-          <div className="wrap relative">
+        <header className="bg-white pb-8 pt-32 text-a1-ink md:pb-12 md:pt-44">
+          <div className="wrap">
             <nav aria-label="Breadcrumb">
-              <ol className="eyebrow flex flex-wrap items-center gap-x-2 gap-y-1 !text-[0.66rem] text-a1-stone">
+              <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.85rem] text-a1-stone">
                 <li>
-                  <Link href="/" className="hover:text-white">
+                  <Link href="/" className="hover:text-a1-ink">
                     Home
                   </Link>
                 </li>
                 <li className="flex items-center gap-2">
                   <span aria-hidden>/</span>
-                  <Link href="/blog" className="hover:text-white">
+                  <Link href="/blog" className="hover:text-a1-ink">
                     Blog
                   </Link>
                 </li>
                 <li className="flex items-center gap-2">
                   <span aria-hidden>/</span>
-                  <Link href={`/blog/category/${a.category}`} className="hover:text-white">
+                  <Link href={`/blog/category/${a.category}`} className="hover:text-a1-ink">
                     {category}
                   </Link>
                 </li>
               </ol>
             </nav>
-            <Link href={`/blog/category/${a.category}`} className="eyebrow mt-7 inline-flex rounded-full bg-a1-gradient px-3.5 py-1.5 !text-[0.64rem] font-bold text-white">
-              {category}
-            </Link>
-            <h1 className="mt-5 max-w-[62rem] text-[clamp(2.1rem,4.6vw,4rem)] font-extrabold leading-[1.04]">{a.title}</h1>
-            <p className="mt-5 max-w-[46rem] text-[1.12rem] leading-relaxed text-a1-ash">{a.description}</p>
-            <div className="mt-8 flex items-center gap-3.5">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/[0.07] ring-1 ring-inset ring-white/15">
-                <LogoMark className="h-5 w-auto" />
-              </span>
-              <div>
-                <p className="text-[0.95rem] font-bold text-white">{SITE.name} Team</p>
-                <p className="eyebrow mt-0.5 !text-[0.64rem] text-a1-stone">
-                  <time dateTime={a.date}>{formatDate(a.date)}</time> · {minutes} min read
-                </p>
-              </div>
-            </div>
+            <h1 className="mt-6 max-w-[22ch] text-[clamp(2.2rem,5vw,4.2rem)] font-extrabold leading-[1.04] tracking-tight">{a.title}</h1>
+            <p className="mt-5 max-w-[46rem] text-[1.12rem] leading-relaxed text-a1-stone md:text-[1.2rem]">{a.description}</p>
+            <p className="mt-6 text-[0.92rem] text-a1-stone">
+              <span className="font-bold text-a1-ink">{SITE.name} Team</span> · <time dateTime={a.date}>{formatDate(a.date)}</time> · {minutes} min read
+            </p>
           </div>
         </header>
 
         <div className="bg-white text-a1-ink">
           <div className="wrap">
-            <div className="relative -mt-16 aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-a1-ink shadow-[0_30px_80px_-30px_rgba(12,10,11,0.55)] sm:aspect-[2/1] md:-mt-28 md:rounded-[2rem] lg:aspect-[21/9]">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-a1-ink sm:aspect-[2/1] lg:aspect-[21/9]">
               <Image src={a.image} alt={a.imageAlt} fill priority sizes="(min-width: 1400px) 1320px, 100vw" className="object-cover" />
             </div>
           </div>
@@ -185,7 +172,7 @@ export default function ArticlePage({ params }: Props) {
                 {a.sections.map((x, i) => (
                   <section key={x.heading} id={sectionId(x.heading)} className="scroll-mt-32">
                     <h2 className="mt-12 flex items-baseline gap-3.5 text-[1.6rem] font-extrabold leading-[1.15] text-a1-ink md:mt-14 md:text-[1.9rem]">
-                      <span className="grad-text shrink-0 font-mono text-[0.85rem] font-bold tracking-wider">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="shrink-0 font-mono text-[0.85rem] font-bold tracking-wider text-a1-pink">{String(i + 1).padStart(2, "0")}</span>
                       {x.heading}
                     </h2>
                     {x.paragraphs.map((p, j) => (
@@ -197,7 +184,7 @@ export default function ArticlePage({ params }: Props) {
                       <ul className="mt-6 divide-y divide-a1-ink/10 border-y border-a1-ink/10">
                         {x.bullets.map((b) => (
                           <li key={b} className="grid grid-cols-[1.6rem_1fr] items-start gap-3 py-3.5">
-                            <span className="mt-[0.35rem] flex h-5 w-5 items-center justify-center rounded-full bg-a1-gradient text-white">
+                            <span className="mt-[0.35rem] flex h-5 w-5 items-center justify-center rounded-full bg-a1-pink text-white">
                               <Check className="h-3 w-3" />
                             </span>
                             <span>{rich(b)}</span>
@@ -215,7 +202,7 @@ export default function ArticlePage({ params }: Props) {
                   </section>
                 ) : null}
 
-                <div className="relative mt-14 overflow-hidden rounded-[1.75rem] bg-a1-ink p-7 text-white md:p-9">
+                <div className="relative mt-14 overflow-hidden rounded-xl bg-a1-ink p-7 text-white md:p-9">
                   <div className="absolute inset-y-0 left-0 w-1.5 bg-a1-gradient" aria-hidden />
                   <p className="eyebrow !text-[0.66rem] text-a1-coral">Key takeaway</p>
                   <p className="mt-3 font-display text-[1.25rem] font-bold leading-[1.35] md:text-[1.4rem]">{a.takeaway}</p>
@@ -298,27 +285,18 @@ export default function ArticlePage({ params }: Props) {
               </div>
 
               <div className="mt-12 lg:sticky lg:top-32 lg:mt-11">
-                <div className="grain relative isolate overflow-hidden rounded-[1.75rem] bg-a1-ink p-7 text-white">
-                  <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(236,37,99,0.5),transparent_68%)]" aria-hidden />
-                  <div className="relative">
-                    <p className="eyebrow !text-[0.64rem] text-a1-coral">Free website audit</p>
-                    <p className="mt-3 font-display text-[1.55rem] font-extrabold leading-[1.12]">
-                      Is your website <span className="grad-text">losing customers?</span>
-                    </p>
-                    <p className="mt-3 text-[0.94rem] leading-relaxed text-a1-ash">Get a free report on speed, SEO and mobile experience in about a minute.</p>
-                    <Link href="/website-audit" className="btn-primary mt-6 w-full">
-                      Run free audit <ArrowRight />
-                    </Link>
-                    <Link href="/contact" className="btn-ghost mt-3 w-full">
-                      Get a Quote
-                    </Link>
-                    <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" className="mt-5 flex items-center justify-center gap-2 text-[0.9rem] font-semibold text-a1-ash hover:text-white">
-                      <svg viewBox="0 0 32 32" className="h-4 w-4 text-[#25D366]" fill="currentColor" aria-hidden>
-                        <path d="M16.04 3C8.84 3 3 8.83 3 16.02c0 2.3.6 4.54 1.75 6.52L3 29l6.64-1.74a13 13 0 0 0 6.4 1.64h.01c7.19 0 13.03-5.84 13.03-13.03C29.08 8.84 23.23 3 16.04 3Zm0 23.7h-.01a10.8 10.8 0 0 1-5.5-1.51l-.4-.23-3.94 1.03 1.05-3.84-.26-.4a10.7 10.7 0 0 1-1.65-5.73c0-5.94 4.84-10.77 10.8-10.77 5.95 0 10.78 4.83 10.78 10.78 0 5.94-4.84 10.67-10.87 10.67Z" />
-                      </svg>
-                      Chat on WhatsApp
+                <div className="rounded-xl border border-a1-ink/10 p-6">
+                  <p className="text-[1.2rem] font-bold leading-snug text-a1-ink">Is your website losing customers?</p>
+                  <p className="mt-2 text-[0.94rem] leading-relaxed text-a1-stone">Get a free report on speed, SEO and mobile experience in about a minute.</p>
+                  <Link href="/website-audit" className="mt-5 inline-flex items-center gap-2 rounded-full bg-a1-pink px-5 py-2.5 text-[0.92rem] font-bold text-white hover:opacity-90">
+                    Run free audit <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <p className="mt-4 text-[0.85rem] text-a1-stone">
+                    Or{" "}
+                    <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-a1-ink underline underline-offset-4 hover:text-a1-pink">
+                      chat on WhatsApp
                     </a>
-                  </div>
+                  </p>
                 </div>
               </div>
             </aside>
