@@ -1,19 +1,33 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { IconKey } from "@/lib/site";
 import { ArrowUpRight, ServiceIcon } from "./Icons";
 
-export type ArcItem = { slug: string; href: string; icon: IconKey; label: string; title: string; line: string };
+export type ArcItem = { slug: string; href: string; icon: IconKey; label: string; title: string; line: string; image?: string };
 type Props = { items: ArcItem[]; open: string; prev: string; next: string; rtl?: boolean };
 
 const mod = (a: number, n: number) => ((a % n) + n) % n;
-const smooth = (t: number) => t * t * (3 - 2 * t);
-const TONES = ["arc-ink", "arc-grad", "arc-soft", "arc-line"];
+/** One relevant, different photo per service (the shared SERVICES images repeat for a few services). */
+const ARC_IMAGES: Record<string, string> = {
+  "web-app-development": "/images/stock/dashboard-laptop.jpg",
+  "digital-marketing-strategy": "/images/stock/strategy-desk.jpg",
+  "social-media-management": "/images/stock/students-laptops.jpg",
+  "graphic-design-branding": "/images/stock/brand-swatches.jpg",
+  "website-design-development": "/images/stock/code-laptop.jpg",
+  "software-development": "/images/stock/ai-abstract.jpg",
+  "seo-google-business-profile": "/images/stock/search-analytics.jpg",
+  "meta-google-ads": "/images/stock/retail-store.jpg",
+  "photography-videography": "/images/stock/photographer.jpg",
+  "ai-video-creative-content": "/images/stock/video-editing.jpg",
+  "ai-agents-automation": "/images/stock/ai-robot.jpg",
+  "analytics-reporting-lead-generation": "/images/stock/dashboard-dark.jpg",
+};
 
 /**
- * Services as a shelf bent into an arc that recedes into depth. The centre card turns to face the viewer.
+ * Services as a 3D cover-flow: photo cards, the centre one faces you, the others turn away into depth.
  * One rAF loop that only runs while the shelf is moving, CSS 3D transforms, no libraries.
  */
 export function ServiceArc({ items, open, prev, next, rtl }: Props) {
@@ -28,30 +42,25 @@ export function ServiceArc({ items, open, prev, next, rtl }: Props) {
 
   const render = useCallback(() => {
     const q = st.current;
-    const H = q.H;
-    const ws = (H * 142) / 840, d = (H * 474) / 900, gap = H * 0.035;
-    const narrow = window.innerWidth < 768;
-    const U = narrow ? H * 1.05 : H * 1.3, P = 1400;
+    const cw = q.H;
     for (let i = 0; i < N; i++) {
       const el = tapeRefs.current[i];
       if (!el) continue;
-      let r = mod(i - q.s + N / 2, N) - N / 2;
+      const r = mod(i - q.s + N / 2, N) - N / 2;
       const a = Math.abs(r);
-      const B = a < 1 ? (r + Math.sin(Math.PI * r) / Math.PI) / 2 : Math.sign(r) * 0.5;
-      const u = r * (ws + gap) + (d - ws + 1.4 * gap) * B;
-      if (Math.abs(u) > U * 2.4) { el.style.visibility = "hidden"; continue; }
+      if (a > 3.3) { el.style.visibility = "hidden"; continue; }
       el.style.visibility = "visible";
-      const o = smooth(Math.max(0, 1 - a));
-      const sc = 1 / (1 + Math.pow(Math.abs(u) / U, 1.6));
-      const k = 1 / sc;
-      const z = P * (1 - k) + o * H * 0.1;
-      const x = xs(u, U) * k;
-      const y = (H * 0.5 * (1 - sc) * 0.42 + o * H * 0.012) * k;
-      const ry = Math.sign(u) * Math.min(1, Math.abs(u) / U) * 26 * (1 - o) - 90 * o + q.tiy * o;
-      el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateX(${(q.tix * o).toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-      el.style.zIndex = String(Math.round(3000 + z));
-      el.style.setProperty("--shade-s", String(Math.min(0.6, o * 0.55 + (1 - sc) * 0.32).toFixed(3)));
-      el.style.setProperty("--shade-c", String(((1 - o) * 0.82).toFixed(3)));
+      const near = Math.min(a, 1), far = Math.max(0, a - 1);
+      const sg = Math.sign(r);
+      const x = sg * (near * cw * 0.74 + far * cw * 0.3);
+      const z = -near * cw * 0.55 - far * cw * 0.2;
+      const o = Math.max(0, 1 - a);
+      const ry = -sg * near * 50 + q.tiy * o;
+      const sc = 1 - Math.min(a, 2.5) * 0.045;
+      el.style.transform = `translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateX(${(q.tix * o).toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+      el.style.zIndex = String(Math.round(1000 - a * 100));
+      el.style.setProperty("--shade", Math.min(0.6, near * 0.38 + far * 0.1).toFixed(3));
+      el.style.opacity = a > 2.4 ? String(Math.max(0, 1 - (a - 2.4) / 0.9).toFixed(2)) : "1";
       el.tabIndex = a < 0.5 ? 0 : -1;
     }
     const idx = mod(Math.round(q.s), N);
@@ -92,8 +101,7 @@ export function ServiceArc({ items, open, prev, next, rtl }: Props) {
     const stage = stageRef.current!;
     q.reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const measure = () => {
-      const h = parseFloat(getComputedStyle(stage).getPropertyValue("--arc-h")) || (stage.clientHeight - 100);
-      q.H = h;
+      q.H = tapeRefs.current[0]?.offsetWidth || 260;
       render();
     };
     measure();
@@ -107,7 +115,7 @@ export function ServiceArc({ items, open, prev, next, rtl }: Props) {
   useEffect(() => {
     const stage = stageRef.current!;
     const q = st.current;
-    const step = () => (q.H * 142) / 840 + q.H * 0.035;
+    const step = () => q.H * 0.74;
     const down = (e: PointerEvent) => { q.dragging = true; q.moved = false; q.x0 = e.clientX; q.T0 = q.T; };
     const move = (e: PointerEvent) => {
       const r = stage.getBoundingClientRect();
@@ -176,23 +184,20 @@ export function ServiceArc({ items, open, prev, next, rtl }: Props) {
               href={s.href}
               aria-label={s.title}
               draggable={false}
-              className={`arc-tape ${TONES[i % TONES.length]}`}
+              className="arc-tape"
               onClick={(e) => {
                 const q = st.current;
                 if (q.moved) { e.preventDefault(); return; }
                 if (mod(Math.round(q.T), N) !== i) { e.preventDefault(); goTo(i); }
               }}
             >
-              <span className="arc-face arc-spine">
-                <span className="arc-n">{String(i + 1).padStart(2, "0")}</span>
-                <span className="arc-ic"><ServiceIcon name={s.icon} className="h-full w-full" /></span>
-                <span className="arc-vt" dir={rtl ? "rtl" : "ltr"}>{s.label}</span>
-              </span>
-              <span className="arc-face arc-cover">
-                <span className="arc-cic"><ServiceIcon name={s.icon} className="h-full w-full" /></span>
+              <Image src={ARC_IMAGES[s.slug] ?? s.image ?? "/images/stock/team-desk.jpg"} alt="" fill sizes="(max-width: 768px) 72vw, 330px" quality={70} draggable={false} className="arc-img" />
+              <span className="arc-shade" aria-hidden />
+              <span className="arc-meta">
                 <span className="arc-cn">{String(i + 1).padStart(2, "0")}</span>
-                <span className="arc-ct" dir={rtl ? "rtl" : "ltr"}>{s.label}</span>
+                <span className="arc-cic"><ServiceIcon name={s.icon} className="h-full w-full" /></span>
               </span>
+              <span className="arc-ct" dir={rtl ? "rtl" : "ltr"}>{s.label}</span>
             </Link>
           ))}
         </div>
@@ -231,21 +236,4 @@ export function ServiceArc({ items, open, prev, next, rtl }: Props) {
       </div>
     </div>
   );
-}
-
-/** Screen-space x for arc length u: integral of the depth scale, packs far tapes tighter. Cached table, 2px steps. */
-let XS: Float32Array | null = null;
-let XU = 0;
-function xs(u: number, U: number) {
-  if (!XS || XU !== U) {
-    XU = U;
-    const n = Math.ceil((U * 3) / 2) + 2;
-    XS = new Float32Array(n);
-    let acc = 0;
-    for (let i = 1; i < n; i++) { acc += 2 / (1 + Math.pow((i * 2) / U, 1.6)); XS[i] = acc; }
-  }
-  const idx = Math.min(XS.length - 1, Math.abs(u) / 2);
-  const lo = Math.floor(idx), f = idx - lo;
-  const v = XS[lo] + (XS[Math.min(XS.length - 1, lo + 1)] - XS[lo]) * f;
-  return Math.sign(u) * v;
 }
