@@ -65,11 +65,11 @@ export function Hero() {
           </div>
         </div>
 
-        <dl {...fade(0.7)} className="hero-fade mt-14 grid max-w-[46rem] grid-cols-1 gap-x-8 gap-y-4 border-t border-white/10 pt-6 sm:grid-cols-3 lg:mt-20">
+        <dl {...fade(0.7)} className="hero-fade mt-10 grid max-w-[46rem] grid-cols-3 gap-x-3 border-t border-white/10 pt-5 sm:mt-14 sm:gap-x-8 sm:pt-6 lg:mt-20">
           {FACTS.map((f) => (
-            <div key={f.v} className="flex items-baseline gap-3 sm:block">
-              <dt className="font-display text-3xl font-extrabold tabular-nums text-white md:text-4xl">{f.k}</dt>
-              <dd className="text-[0.86rem] text-a1-ash sm:mt-1">{f.v}</dd>
+            <div key={f.v} className="min-w-0 border-l border-white/10 pl-3 first:border-l-0 first:pl-0 sm:border-0 sm:pl-0">
+              <dt className="font-display text-2xl font-extrabold tabular-nums text-white sm:text-3xl md:text-4xl">{f.k}</dt>
+              <dd className="mt-1 text-[0.72rem] leading-snug text-a1-ash sm:text-[0.86rem]">{f.v}</dd>
             </div>
           ))}
         </dl>
