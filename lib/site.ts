@@ -691,6 +691,14 @@ export type Launch = {
 /** The three newest finished websites, shown as stacked cards on the homepage. */
 export const LAUNCHES: Launch[] = [
   {
+    title: "Lassi Home",
+    sector: "Food & beverage · UAE",
+    summary: "Brand website for a lassi, falooda and fresh juice chain, with menu, signature drinks and a branch finder.",
+    image: "/images/works/portfolio/lassi-home-desktop.webp",
+    display: "lassihome.com",
+    url: "https://lassihome.com",
+  },
+  {
     title: "Al Rawabi Dairy",
     sector: "Food & beverage · Dubai",
     summary: "Brand website for a Dubai dairy, with product pages, the company story and a sustainability section.",

@@ -28,6 +28,15 @@ const P = "/images/works/portfolio";
 
 export const PROJECTS: Project[] = [
   {
+    slug: "lassi-home",
+    name: "Lassi Home",
+    category: "Food & beverage",
+    display: "lassihome.com",
+    url: "https://lassihome.com",
+    summary: "Brand website for a lassi, falooda and fresh juice chain, with menu, signature drinks and a branch finder across 9 branches.",
+    desktop: `${P}/lassi-home-desktop.webp`,
+  },
+  {
     slug: "seven-lines-luxury-cars",
     name: "7 Lines Luxury Cars",
     category: "Car Rentals",
