@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArticleRow } from "@/components/ArticleRow";
-import { BlogHeader } from "@/components/BlogHeader";
-import { BlogSidebar } from "@/components/BlogSidebar";
+import { ArticleCard } from "@/components/ArticleCard";
 import { BlogCategories } from "@/components/BlogCategories";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd, breadcrumbJsonLd } from "@/components/JsonLd";
+import { PageHero } from "@/components/PageHero";
 import { articlesIn, categoryBySlug } from "@/lib/blog";
 import { BLOG_CATEGORIES } from "@/lib/site";
 
@@ -36,19 +35,18 @@ export default function BlogCategoryPage({ params }: Props) {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Blog", path: "/blog" }, { name: c.name, path: `/blog/category/${c.slug}` }])} />
-      <BlogHeader eyebrow={`${list.length} articles`} title={c.name} lede={c.text} />
-      <section className="bg-white pb-16 text-a1-ink md:pb-24">
+      <PageHero eyebrow={`${list.length} articles`} crumbs={[{ label: "Blog", href: "/blog" }, { label: c.name }]} title={c.name} lede={c.text} />
+      <section className="bg-a1-paper py-12 text-a1-ink md:py-16">
         <div className="wrap">
           <BlogCategories active={c.slug} />
-          <div className="mt-2 grid gap-x-16 lg:grid-cols-[minmax(0,1fr)_19rem]">
-            <div>
-              <h2 className="sr-only">Articles</h2>
-              {list.map((a) => (
-                <ArticleRow key={a.slug} article={a} />
-              ))}
-            </div>
-            <BlogSidebar active={c.slug} />
-          </div>
+          <h2 className="sr-only">Articles</h2>
+          <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {list.map((a) => (
+              <li key={a.slug}>
+                <ArticleCard article={a} />
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
       <CtaBand title="Want this done for you?" text="Tell us your goal and we will turn the advice into a plan for your business." />
