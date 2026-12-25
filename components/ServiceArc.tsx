@@ -225,13 +225,9 @@ export function ServiceArc({ items, open, prev, next, rtl }: Props) {
         </button>
       </div>
 
-      <div className="arc-rule" role="tablist" aria-hidden>
-        <span className="arc-dot" style={{ left: `${(active / (N - 1)) * 100}%` }} />
+      <div className="arc-dots" role="tablist" aria-label={open}>
         {items.map((s, i) => (
-          <button key={s.slug} type="button" tabIndex={-1} className={`arc-tick ${i === active ? "on" : ""}`} style={{ left: `${(i / (N - 1)) * 100}%` }} onClick={() => goTo(i)}>
-            <i />
-            <b>{i + 1}</b>
-          </button>
+          <button key={s.slug} type="button" role="tab" aria-selected={i === active} aria-label={s.label} tabIndex={-1} className={`arc-pip ${i === active ? "on" : ""}`} onClick={() => goTo(i)} />
         ))}
       </div>
     </div>
